@@ -76,7 +76,8 @@ Korisnik ne bira broj sobe, samo pogled tipa prema moru itd.
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---Zapisnik 24.10.2025.---
-Prisutni: Noa, Mateo, Josip
+
+Prisutni: Noa, Mateo, Josip, Nino
 
 - komentiramo kako treba detaljno pisati komentare na Trellu s checkistama i opisima kako bi se mogla pratiti aktivnost za završnu tablicu koju će možda trebati pisati (u srijedu 29.10. ćemo saznati od Krhena)
 - treba pisati u komentarima na karticama datume kad je tko što završio kako se ne bi desilo da Trello iztrippa i obriše aktivnosti + aktivnosti se jako nakrcaju jer svaki pomak kartice iz liste u listu, tipa Doing u Done se broji kao aktivnost
