@@ -1,0 +1,1 @@
+**Za praćenje promjena koristimo Trello workspace (https://trello.com/w/roomrently).**
