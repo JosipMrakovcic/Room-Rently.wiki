@@ -1,7 +1,7 @@
 # Programsko inženjerstvo ak.god 2024./2025
 ## Sveučilište u Zagrebu
 ## Fakultet elektrotehnike i računarstva
-# Naziv projekta
+# Room-Rently
 Tim: <TG03.2>
 
 Ime tima: OpenReservations
