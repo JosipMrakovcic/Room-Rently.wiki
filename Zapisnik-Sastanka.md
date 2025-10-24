@@ -17,3 +17,52 @@ ZA SUTRA @everyone
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
+---Zapisnik 11.10.2025.---
+
+- prošli smo HOWTO kanal
+- vizualno objašnjavali kako Github Desktop koristiti
+- updateali Matea i Nina koji prošli sastanak nisu bili
+- gledali napredak u frontendu koji je Jakov napravio
+- Jakov mora zapisati svoju implementaciju u Trello karticu i draft
+- gledali smo dijagram baze podataka koju je Noa napravio
+- treba predati dokument s funkcionalnostima do kraja sljedećeg tjedna (imamo sastanak u srijedu za prokomentirat napisane funkcionalnosti)
+
+
+DO SRIJEDE 15.10. @everyone 
+- svaka ekipa će napisati u Trello Megakarticu funkcionalnosti i u opis kartice raspisati funkcionalnosti koje istraže online s prioritetima, imajte na umu da moramo to formatirati za predaju do kraja tjedna pa kvalitetno to istražite i zapišite
+- Jakov će zapisati i urediti svoje kartice na Trellu o onome što je implementirao kroz Youtube tutorial, također će linkati Youtube tutorial u komentare kartice
+- Jakov će raspisati draft što je radio konkretno kroz Youtube kanal kako bi mogao s Karlom napisati profesionalan final dokument sa snippetima i objašnjenjima koda
+- Jakov i Karlo će napisati final dokument koji je već na Githubu s markdown uređenjem teksta kako bi netko mogao replicirati što je Jakov implementirao, koristit će howto kako bi formatirali taj dokument u obliku problem/rješenje
+- Josip i tko bude voljan će ići na labos konzultacije u srijedu 15.10. kako bi saznao informacije o formatiranju dokumenta za predaju
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+---Zapisnik Krhen 15.10.2025.---
+@everyone 
+
+**Pitanje: Chat na stranici?**
+
+Bilo bi lijepo imati chat. Komentari pri rezervaciji barem. Zahtjevi. Međusobno nema potrebe chatat. Eventualno chat bot, ali ne treba.
+
+
+**Pitanje: Funkcijske jesu dobro zapisane?**
+
+Sruk wiki kao primjer.
+
+
+**Pitanje: Prezentacije samo dokument ili uživo prezentirati?**
+Rok srijeda 22.10. sljedeći termin kreće od 8 ako namjesti Krhen, prezentacija plus uživo pričati. Ono iz zahtjeva treba prezentirati na lijepi način da je interesantno, ne sve raspisati. Preza i govor.
+
+Pitanje: Github username Krhen, demos?
+mkrhen, demos ivogabud
+
+Pitanje: Statistika?
+Prosjek rezervacija, broj dana, broj ljudi, od kud ljudi dolaze, traže li posebne usluge, ako 80% i više ljudi traže parking da staviš parking kao standardnu opciju, koliko sam imao praznog hoda usred sezone, kad sam imao najviše slobodnih soba. Staviti se u ulogu ugostitelja i razmišljati.
+
+Pitanje: Razlike u administratoru, vlasniku hotela i korisniku?
+Ovisi kako zamislimo da ćemo to napraviti. Vlasnik može biti i admin. To dajemo hotelu JEDNOM.
+
+
+BITNO
+RADIMO APIKACIJU NE BOOKING COM NEGO ZA JEDAN HOTEL DI IMA VLASNIKA, ADMINA ITD. PRIMJER RJEŠENJA: https://www.bluesunhotels.com/booking/hotel-elaphusa?adults=2&loyalty=true
+Korisnik ne bira broj sobe, samo pogled tipa prema moru itd.
