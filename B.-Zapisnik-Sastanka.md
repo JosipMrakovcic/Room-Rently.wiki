@@ -72,3 +72,29 @@ Ovisi kako zamislimo da ćemo to napraviti. Vlasnik može biti i admin. To dajem
 **BITNO
 RADIMO APIKACIJU NE BOOKING COM NEGO ZA JEDAN HOTEL DI IMA VLASNIKA, ADMINA ITD. PRIMJER RJEŠENJA: https://www.bluesunhotels.com/booking/hotel-elaphusa?adults=2&loyalty=true**
 Korisnik ne bira broj sobe, samo pogled tipa prema moru itd.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+---Zapisnik 24.10.2025.---
+Prisutni: Noa, Mateo, Josip
+
+- komentiramo kako treba detaljno pisati komentare na Trellu s checkistama i opisima kako bi se mogla pratiti aktivnost za završnu tablicu koju će možda trebati pisati (u srijedu 29.10. ćemo saznati od Krhena)
+- treba pisati u komentarima na karticama datume kad je tko što završio kako se ne bi desilo da Trello iztrippa i obriše aktivnosti + aktivnosti se jako nakrcaju jer svaki pomak kartice iz liste u listu, tipa Doing u Done se broji kao aktivnost
+- gledamo bazu podataka koju je Noa napravio i komentiramo
+- stavljamo Noin napredak na Github
+- Noa i Mateo syncaju što su napravili kako bi Noa mogao na Github objaviti svoje
+
+Za napraviti sljedeće
+- @Baza podataka do **nedjelje 26.10. (uključujući)** istražiti kako staviti na Github bazu podataka i napisati kako je mi drugi možemo koristiti
+- @Backend  kad baza bude stavljena na Github treba nastaviti s pretvorbom frontenda u backend što znači da se većina toga povlači sa servera kao na labosu iz WEBa
+- @Baza podataka i @Backend trebaju komunicirati kako bi sve bilo syncano jedno s drugim i **oba tima rade na branchu bazepod!!!!!**
+- @Baza podataka i @Backend trebaju do **srijede 29.10.** imati gotov login s Google Sign Inom, znači treba sve bitne informacije povući s OAuth2 i spremiti u bazu i te informacije se moraju moći funkcijom izvlačiti iz baze **(FUNKCIJE MOGU BITI NAPRAVLJENE IAKO NEMA FRONTEND DIJELA KOJIM IH SE POKREĆE)**
+- @Baza podataka i @Backend trebaju do **nedjelje 2.11.** postaviti sve funkcije za pretraživanje smještajnih jedinica (filtere i samo pretraživanje mora funkcionirati)
+
+**JAKO BITNO**
+@everyone
+- ** KOMUNICIRAJTE S DRUGIMA KAD RADITE, POGOTOVO S VAŠIM TIMOM. **
+
+- **DOKUMENTIRAJTE SVE KONTINUIRANO I ISPRAVNO POGOTOVO U TRELLO I WIKI "TIJEK IMPLEMENTIRANJA X", SVA AKTIVNOST U TRELLU ĆE BITI TEMELJ DONOŠENJA BODOVA POJEDINCU NA KRAJU PROJEKTA. **
+
+- **BILO KAKAV PROBLEM PITAJTE KOLEGU IZ TIMA, AKO OBOJE NE ZNATE ILI SAMI RADITE PITAJTE @Vođa/fullstack. POTRUDITE SE PRONAĆI ODGOVOR SAMI UZ CHATGPT, GOOGLE, ITD. PRIJE NEGO DRUGU OSOBU PITATE, ALI ČIM VIDITE DA PREVIŠE VREMENA TROŠITE NA TRAŽENJE BEZ NAPRETKA PITAJTE!**
