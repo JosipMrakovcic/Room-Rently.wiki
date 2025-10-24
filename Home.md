@@ -2,7 +2,7 @@
 ## Sveučilište u Zagrebu
 ## Fakultet elektrotehnike i računarstva
 # Naziv projekta
-Tim: <TG03.2>
+Tim: <TG03.2>\n
 Ime tima: OpenReservations
 Nastavnik: Vlado Sruk
 Asistent: Miljenko Krhen
