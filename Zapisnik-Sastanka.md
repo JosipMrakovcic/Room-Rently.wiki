@@ -51,18 +51,24 @@ Sruk wiki kao primjer.
 
 
 **Pitanje: Prezentacije samo dokument ili uživo prezentirati?**
+
 Rok srijeda 22.10. sljedeći termin kreće od 8 ako namjesti Krhen, prezentacija plus uživo pričati. Ono iz zahtjeva treba prezentirati na lijepi način da je interesantno, ne sve raspisati. Preza i govor.
 
-Pitanje: Github username Krhen, demos?
+
+**Pitanje: Github username Krhen, demos?**
+
 mkrhen, demos ivogabud
 
-Pitanje: Statistika?
+
+**Pitanje: Statistika?**
+
 Prosjek rezervacija, broj dana, broj ljudi, od kud ljudi dolaze, traže li posebne usluge, ako 80% i više ljudi traže parking da staviš parking kao standardnu opciju, koliko sam imao praznog hoda usred sezone, kad sam imao najviše slobodnih soba. Staviti se u ulogu ugostitelja i razmišljati.
 
-Pitanje: Razlike u administratoru, vlasniku hotela i korisniku?
+
+**Pitanje: Razlike u administratoru, vlasniku hotela i korisniku?**
 Ovisi kako zamislimo da ćemo to napraviti. Vlasnik može biti i admin. To dajemo hotelu JEDNOM.
 
 
-BITNO
-RADIMO APIKACIJU NE BOOKING COM NEGO ZA JEDAN HOTEL DI IMA VLASNIKA, ADMINA ITD. PRIMJER RJEŠENJA: https://www.bluesunhotels.com/booking/hotel-elaphusa?adults=2&loyalty=true
+**BITNO
+RADIMO APIKACIJU NE BOOKING COM NEGO ZA JEDAN HOTEL DI IMA VLASNIKA, ADMINA ITD. PRIMJER RJEŠENJA: https://www.bluesunhotels.com/booking/hotel-elaphusa?adults=2&loyalty=true**
 Korisnik ne bira broj sobe, samo pogled tipa prema moru itd.
