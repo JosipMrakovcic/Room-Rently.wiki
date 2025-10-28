@@ -232,7 +232,7 @@ Koristi gradijentnu pozadinu u žuto-narančastim tonovima te ima zaobljene rubo
 ```
 Automatski prilagođava veličine fontova i padding gumba za manje ekrane.
 Dio CSS koda u ovom repozitoriju je unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda cssa tako da ima plavo obojanu animaciju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu primjerice ".landing" ,radi redundancije ne navodim. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda cssa tako da ima plavo obojanu animaciju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu primjerice ".landing", radi redundancije ne navodim. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-11   
 **Svrha:** Unapređenje CSS-a refaktor, optimizacija selektora, poboljšanje responsivnosti.
@@ -418,7 +418,7 @@ Zatim se koristi React hook `useState()` za stvaranje stanja user koje će čuva
 Kako bi se omogućilo da korisnik ostane prijavljen i nakon što osvježi stranicu, početna vrijednost user nije prazna, već se dohvaća iz localStorage-a odsnosno trajna pohrana u pregledniku.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda cssa tako da ima plavu boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu primjerice "navButton", ostatak je gore u kodu radi redundancije ne navodim, kao i na prethodnom primjeru. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda cssa tako da ima plavu boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu primjerice "navButton", ostatak je gore u kodu radi redundancije ne navodim, kao i na prethodnom primjeru. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-12   
 **Svrha:** Unapređenje CSS-a refaktor, poboljšanje responsivnosti.
@@ -613,7 +613,7 @@ Elementi apartmana i soba poravnati su u sredinu te su poredani slijedno po lini
 Zasada nepostojeća ikona udaljena je od odgovarajućih opisa (Apartments i Rooms) 12 pixela, elementi su poravnati u sredinu te se prelaskom mišem prikazuje pointer. Napravljen je i CSS za ikone kojih trenutno nema te veličina slova i debljina za span elemente Apartments i Rooms. Prelaskom preko njih, boja teksta se mijenja u plavu te se elementi povećavaju 1.1 puta. Apartments koji je active ima svoj padding sa svih strana. Granica mu je kružnog oblika sivo-bijele boje te ima sjenu i zamućena je.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima svijetlo plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima svijetlo plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-12   
 **Svrha:** Unapređenje CSS-a refaktor.
@@ -1222,7 +1222,7 @@ Ime apartmana ili sobe se mijenja pomoću promjene u kodu za input:
 Nakon svake promjene input-a, destination(ime apartmana/sobe) se postavlja na upisanu vrijednost.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima svijetlo plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"headerBTN" ali zbog redundancije necu navoditi sve klase. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima svijetlo plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"headerBTN" ali zbog redundancije necu navoditi sve klase. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-12   
 **Svrha:** Unapređenje CSS-a refaktor.
@@ -1314,7 +1314,7 @@ Radi jednostavnosti, za sada ćemo dodati 3 statična elementa sa svojim slikama
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 ```
-Svaki element ima relativnu poziciju, visinu od 260 piksela te mu je omogućeno povećanje ako ima mjesta, smanjenje ako nema mjesta te mu je početna širina tećina div-a featured umanjena za 24 piksela zbog razmaka od 24 piksela između elemenata. Tekst je bijele boje te svaki element ima zaobljene rubove i ako su elementi preveliki onda se taj overflow sakrije. Kursor je pokazivač što implicira da se elementi mogu kliknuti. Promjene pozicije i sjene traju 0.3 sekunde, a početna sjena je pomaknuta 4 piksela ispod elementa s zamućenjem radijusa 12 piksela te navedenom bojom sjene. Prelaskom preko elementa mišem, element se pomakne prema gore za 6 piksela te postaje veća i tamnija.
+Svaki element ima relativnu poziciju, visinu od 260 piksela te mu je omogućeno povećanje ako ima mjesta, smanjenje ako nema mjesta te mu je početna širina tećina div-a featured umanjena za 24 piksela zbog razmaka od 24 piksela između elemenata. Tekst je bijele boje te svaki element ima zaobljene rubove i ako su elementi preveliki onda se taj overflow sakrije. Kursor je pokazivač što implicira da se elementi mogu kliknuti. Promjene pozicije i sjene traju 0.3 sekunde, a početna sjena je pomaknuta 4 piksela ispod elementa s zamućenjem radijusa 12 piksela te navedenom bojom sjene. Prelaskom preko elementa mišem, element se pomakne prema gore za 6 piksela te sjena postaje veća i neprozirnija.
 ```css
 .featuredimg {
   width: 100%;
@@ -1535,7 +1535,7 @@ Glavni container kao i njegovi elementi(itemi) i slike imaju standardni stil koj
 Budući da je visina fiksna, ovdje naslovi neće biti preko nego ispod slike. Naslovi imaju padding sa svih strana, poravnat tekst u lijevo te bijelu pozadinu. Veći naslov ima određen veći i deblji font tamnije boje te je donjom marginom odvojen od manjeg naslova. Za manje ekrane određena su dva elementa liste u svakome redu, a za najmanje ekrane imamo samo jedan element u redu te je visina slike umanjena za 20 piksela.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima bolji izgled, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"plistItem" ali zbog redundancije necu navoditi sve klase. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima bolji izgled, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"plistItem" ali zbog redundancije necu navoditi sve klase. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-12   
 **Svrha:** Unapređenje CSS-a refaktor,poboljšanje responzivnosti.
@@ -1718,7 +1718,7 @@ Za ime apartmana/sobe, lokaciju te cijenu definirani su padding, veličina fonta
 Gumbovima je definirana pozadinska boja, boja teksta, zakrivljena nevidljiva granica, padding sa svih strana te desna margina. Tekst je podebljan te se pokazivačem miša implicira da se gumb može stisnuti. Kada stavimo miš na gumb, boja gumba također lagano prelazi u svjetliju plavu boju. Također, definirani su veličina fonta te boja za span element(ocjenu). Za manje ekrane, prikazuje se dva odnosno jedan element u svakome redu.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima tamnije plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"fpitem" ali zbog redundancije necu navoditi sve klase. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima tamnije plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"fpitem" ali zbog redundancije necu navoditi sve klase. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-12   
 **Svrha:** Unapređenje CSS-a refaktor, poboljsanje u responzivnosti.
@@ -1855,7 +1855,7 @@ Gumb je iste visine kao i input element te mu je sadržaj pomaknut od granica el
 Za manje ekrane(480 piksela i manje) umanjeni su padding elemenata glavnog containera te veličina fonta naslova i span elementa. Također, gumb je prebačen u novi red jer mu je širina ista širini ekrana, kako bi bilo više mjesta za unos korisnikovog e-maila.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima plavu boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"mailinputcontainer" ali zbog redundancije necu navoditi sve klase. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima plavu boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"mailinputcontainer" ali zbog redundancije necu navoditi sve klase. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-13   
 **Svrha:** Unapređenje CSS-a refaktor, poboljsanje u responzivnosti.
@@ -1947,7 +1947,7 @@ Podnožju je potrebno dodati CSS stil:
 Podnožje će biti širine cijelog zaslona s ograničenjem na 1024 piksela, što znači da će za ekrane veće od 1024 piksela, širina podnožja ostati(biti ograničena) na 1024 piksela. Veličina fonta postavljena je na 15 piksela. Container koji sadrži neporedane liste će zauzimati cijelu širinu containera podnožja te će neporedane liste unutar njega imati razmak među sobom. Za sadržaj toga containera, još je definirana i donja margina od 50 piksela. Neporedane liste nemaju nikakve bullete ispred teksta, kao ni padding između svakog elementa liste. Svaki element neporedanih lista ima postavljenu donju marginu od 10 piksela te je boja teksta plava i kursor miša postaje pointer kada ga držimo ispred elementa liste.
 
 Dio CSS koda u ovom repozitoriju je također unaprijeđen pomoću ChatGPT (OpenAI).  
-Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"flistitem" ali zbog redundancije necu navoditi sve klase. Ai mi je poboljsao moj css te nadogradio tako da vizualno ljepse izgleda naspram mog pocetnog koda.
+Upit korišten za dobijanje komponenti cssa je dobiven upitom "Potrebno mi je poboljšanje i unaprijeđenje izgleda CSS-a tako da ima plavo boju, prilažem ti html klase koje je potrebno koristiti" te su naredane klase navedene gore u kodu kao i na prethodnom primjeru primjerice klasa"flistitem" ali zbog redundancije necu navoditi sve klase. AI mi je poboljšao moj css te nadogradio tako da vizualno ljepše izgleda naspram mog početnog koda.
 **Alat:** ChatGPT (OpenAI)  
 **Datum pristupa:** 2025-10-13   
 **Svrha:** Unapređenje CSS-a refaktor.
@@ -2368,7 +2368,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 ```
-
+Elementi containera(slika, opis i detalji) imaju razmak među sobom od 24 piksela. Granica containera je sive boje s zakrivljenim rubovima. Sadržaj containera pomaknut je od granica za 16 piksela te container ima donju marginu od 24 piksela i bijelu pozadinsku boju. Osim toga, definirana je crna sjena ispod containera s neprozirnosti 5% koja hoverom postaje manje neprozirna te je veća i više ispod elementa. Kada hoveramo container, također, on se pomakne za 4 piksela prema gore.
 ```css
 .siimg {
   width: 200px;
@@ -2395,7 +2395,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   text-align: right;
 }
 ```
-
+Slika zauzima 200 piksela širine i visine te je višak odrezan. Rubovi slike su zakrivljeni te nije dopušteno smanjenje slike. Opis zauzima duplo više mjesta od detalja te je svaki njegov element u svome redu s razmakom od 8 piksela. Elementi detalja su također svaki u svome redu s razmakom između njih te se oni nalaze na desnoj strani containera kao i njihov tekst koji je poravnat udesno.
 ```css
 .siTitle {
   font-size: 20px;
@@ -2412,9 +2412,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   font-size: 14px;
   color: #555;
 }
-```
 
-```css
 .siTaxiOp {
   background-color: #00b341;
   color: #fff;
@@ -2424,7 +2422,9 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   font-weight: 500;
   width: fit-content;
 }
-
+```
+Naslovu opisa definirane su veličina, debljina te boja fonta kao i donja margina. Ostalim elementima opisa, zajedno su definirani veličina te boja fonta. Opciji koja prikazuje informacije o tome je li taxi s aerodroma besplatan određeni su pozadinska te boja teksta, padding sa svih strana, zaobljeni rubovi, veličina i debljina fonta te će širina elementa odgovarati njenome sadržaju.
+```css
 .siSubtitle {
   font-weight: 600;
   color: #333;
@@ -2445,7 +2445,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   font-size: 13px;
 }
 ```
-
+Podnaslovu su definirane debljina i boja fonta, a značajkama samo boja. Opcijama otkazivanja definirane su veličina, debljina te boja fonta, dok njenome podnaslovu nije definirana debljina fonta.
 ```css
 .sirating {
   display: flex;
@@ -2475,7 +2475,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   background-color: #001a80;
 }
 ```
-
+Elementi ocjene(opis i gumb), nalaze se na desnoj strani njihovog containera, centrirane visine te s razmakom među njima od 8 piksela. Opisu su definirane debljina, veličina i boja teksta, dok gumbu nije definirana veličina fonta. Gumb osim toga ima tamno plavu pozadinu bez granice te padding sa svih strana. Kutevi su mu zaobljeni, a hoverom kursor postaje pointer te pozadinska boja svjetlija.
 ```css
 .sidetailtexts {
   display: flex;
@@ -2491,12 +2491,12 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   color: #111;
 }
 
-.sitax {
+.sitaxop {
   font-size: 13px;
   color: #888;
 }
 ```
-
+Span elementi cijene i poreza te gumb su svaki u svome redu s razmakom od 6 piksela te su poravnati udesno kao i njihov tekst. Cijeni su definirani veličina, debljina te boja fonta, dok porezu nije definirana debljina.
 ```css
 .sicheckbutton {
   background-color: #00a2ff;
@@ -2514,7 +2514,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   transform: translateY(-2px);
 }
 ```
-
+Gumb ima definirane standardne stvari kao što su pozadinska te boja fonta, debljina fonta, padding sa svih strana, zakrivljeni rubovi te nevidljiva granica. Na hover, kursor postaje pointer, pozadinska boja tamnija te se gumb pomakne za 2 piksela prema gore.
 ```css
 /* Enhanced Responsive Design */
 @media (max-width: 1024px) {
@@ -2537,7 +2537,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   }
 }
 ```
-
+Za ekrane širine manje ili jednake 1024 piksela, elementi containera imaju manji razmak među sobom te padding. Slika je također manja, kao i veličina fonta glavnog naslova te cijene.
 ```css
 @media (max-width: 768px) {
   .searchitem {
@@ -2571,7 +2571,6 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
 
   .sirating {
     justify-content: space-between;
-    order: -1;
     margin-bottom: 8px;
   }
 
@@ -2580,7 +2579,7 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   }
 }
 ```
-
+Za ekrane širine manje ili jednake 768 piksela, svaki element containera je u svome redu, tekst je poravnat ulijevo, razmak između elemenata je 16 piksela te razmak sadržaja containera od njegovih granica sa svih strana iznosi 16 piksela. Slika zauzima cijelu širinu containera te je visoka 220 piksela i ima donju marginu od 8 piksela. Elementi opisa imaju razmak među sobom od 12 piksela što je više nego prije, budući da sada svaki zauzima cijeli red. Detaljima je tekst poravnat ulijevo te imaju razmak među sobom od 16 piksela. Cijena, porez te gumb su također poravnati ulijevo kao i opcije za taxi. Span i gumb ocjene imaju razmak među sobom(nalaze se na krajnje lijevoj odnosno desnoj poziciji) te donju marginu od 8 piksela.
 ```css
 @media (max-width: 480px) {
   .searchitem {
@@ -2615,17 +2614,13 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
     width: 100%;
   }
 
-  .sirating {
-    flex-wrap: wrap;
-  }
-
   .sirating > button {
     padding: 8px 12px;
     font-size: 14px;
   }
 }
 ```
-
+Za ekrane širine manje ili jednake 480 piksela, razmak među elementima containera je manji kao i padding te donja margina containera. Također, manja je visina slike te font naslova. Ostalim elementima opisa smanjena je veličina fonta, kao i cijeni. Gumbu za raspoloživost, definirana je veličina fonta, povećan je gornji i donji padding, a smanjen lijevi i desni te sada gumb zauzima cijelu širinu containera. Gumbu ocjene povećan je padding te je definirana veličina fonta. 
 ```css
 @media (max-width: 360px) {
   .searchitem {
@@ -2646,18 +2641,40 @@ Dakle, div container imati će sliku apartmana te sve potrebne informacije vezan
   }
 }
 ```
+Za ekrane širine manje ili jednake 360 piksela, containeru je smanjen padding te zakrivljenost rubova. Slici je smanjena visina, a glavnom naslovu te cijeni veličina fonta.
 
-```css
-/* Print styles */
-@media print {
-  .searchitem {
-    border: 1px solid #000;
-    box-shadow: none;
-    break-inside: avoid;
-  }
-  
-  .sicheckbutton {
-    display: none;
-  }
-}
+# Google maps
+
+Inspiracija izrade i integracije Google maps servisa napravljena je korištenjem [Tutorial videozapisa](https://youtu.be/oP-0wi0CRzc?si=EEQ6gW1SnbTN21bL) 
+Za samu izradu elementa koristila se webstranica [Generator maps html koda](https://www.maps.ie/create-google-map) koja nam unosom potrebnih parametara za našu stranicu
+stvori div/IFrame komponentu koja se onda ubaci u naš Hotel.jsx kod. Parametri koje sam unio u stranicu pod Enter your settings su ->
+Title : Apartman Ani ,  Address: Odranska Ulica 8, Coordinates -> program automatski popunio, Height: 600 , Width: 100%, te ostali parametri poput views, Zoom su se automatski default vrijednosti na Map, 400 m (district), Auto-fit Width je uključen te on omogućuje da se expanda na veličinu Containera.
+Nakon unosa željenih parametara možemo s desne strane prekopirati iFrame kod koji koristimo na Hotel.jsx fileu.
+Nije bilo potrebno instalirati vanjske pakete niti povezivati se s Gooogle maps Api-em što omogućuje lakše integriranje u stranicu.
+```jsx
+
+<div className="gmap-frame">
+<iframe width="100%" height="600" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Odranska%20Ulica%208+(Apartman%20Ani)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+</div>
+
 ```
+
+### Inline css objašnjenja:
+
+* `width="100%"` - Širina <iframe> elementa - 100% znači da će iframe zauzeti cijelu širinu roditeljskog elementa.
+* `height="600"` - Visina iframea u pikselima. U ovom slučaju 600px.
+* `frameborder="0"` - Stari HTML atribut koji uklanja okvir (border) oko iframea. Vrijednost 0 znači nema okvira.
+* `scrolling="no"` - Kontrolira da li iframe prikazuje scroll barove. no znači da scroll bar neće biti prikazan, čak ako sadržaj iframea prelazi veličinu.
+* `marginheight="0"` i `marginwidth="0"` - Definiraju vanjske margine (padding) unutar iframea. Vrijednost 0 znači da nema margina.
+
+### Objašnjenje parametara u URL-u:
+
+* `width=100%25` - širina mape (100%, %25 je URL encoding za %)
+* `height=600` - visina mape (600px)
+* `hl=hr` - jezik sučelja mape (hr - hrvatski)
+* `q=Odranska Ulica 8 (Apartman Ani)` - lokacija koju mapa prikazuje
+* `t=` - tip mape (m = standard, k = satelit, h = teren itd.); ovdje prazan = standard
+* `z=14` - zoom razina (1 = cijeli svijet, 20 = ulica)
+* `ie=UTF8v` - encoding za URL, UTF-8
+* `iwloc=B` - inicijalna pozicija info window-a (oznaka B na mapi)
+* `output=embed` - vraća mapu u embed formatu za iframe
