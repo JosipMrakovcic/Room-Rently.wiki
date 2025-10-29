@@ -5,6 +5,12 @@
 Tim: <TG03.2>
 
 Ime tima: OpenReservations
+- Jakov Zekić
+- Josip Mrakovčić
+- Karlo Živković
+- Mateo Cerčić
+- Nino Strčić
+- Noa Rešetar
 
 Nastavnik: Vlado Sruk
 
