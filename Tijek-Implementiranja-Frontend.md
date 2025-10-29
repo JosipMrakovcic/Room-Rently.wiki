@@ -542,7 +542,7 @@ import axios from "axios";
 `axios` je HTTP klijent koji se koristi za dohvat korisničkih podataka s Google-ovog API-ja nakon što korisnik potvrdi prijavu. Ispod `const navigate = useNavigate();` dodan je sljedeći kod:
 
 ```jsx
-// LOadanje usera iz local storeagea
+// Loadanje usera iz local storeagea
 const [user, setUser] = useState(() => {
   const savedUser = localStorage.getItem("googleUser");
   return savedUser ? JSON.parse(savedUser) : null;
