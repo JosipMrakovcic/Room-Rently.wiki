@@ -86,10 +86,7 @@ Zatim sam u mapi src stvorio novu mapu screens u kojoj sam napravio datoteke Lan
 GoogleOAuthProvider je React komponenta koja dolazi iz biblioteke
  @react-oauth/google.
 
-Paket se instalirava naredbom u terminalu:
-```bash
-   npm install @react-oauth/google
-```
+Instalacija samog paketa objašnjena je u [poglavlju o dodavanju Google prijave/odjave u navigacijsku traku](#dodavanje-google-prijaveodjave-u-navigacijsku-traku).
 
 Ona služi kao omotač koji omogućava cijeloj React aplikaciji pristup Google OAuth autentifikacijskom kontekstu.
 To znači da svi dijelovi aplikacije unutar nje (npr.  Home, List, Hotel, itd.) mogu koristiti Google prijavu (Sign In with Google) bez potrebe da se svaki put ručno konfigurira.
