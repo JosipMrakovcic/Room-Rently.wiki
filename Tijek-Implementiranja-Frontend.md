@@ -211,6 +211,16 @@ h1 ima animaciju fadeInUp, lagano izlazi odozdo te h2 ima animaciju slidedown sp
     transform: translateY(0);
   }
 }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 ```
 
 Objašnjenje animacija:
@@ -221,6 +231,12 @@ Objašnjenje animacija:
 `opacity: 1` odnosno element postaje potpuno vidljiv te se pomoću
 `transform: translateY(0)` vraća se svoju početnu poziciju.
 Dakle, postepeno element ide prema dolje(ili gore u slučaju fadeInUp) i postaje vidljiv.
+
+Za FadeIn animaciju: 
+Kada se animacija pokrene, element:
+Krene nevidljiv i malo spušten dolje,
+Tijekom trajanja animacije postepeno se pojavljuje (opacity od 0 do 1),
+Istovremeno klizi prema gore na svoje normalno mjesto (translateY(20px → 0)).
 
 #### Gumb (“Find a Place to Stay”)
 
@@ -247,6 +263,38 @@ Dakle, postepeno element ide prema dolje(ili gore u slučaju fadeInUp) i postaje
 
 Koristi gradijentnu pozadinu u žuto-narančastim tonovima te ima zaobljene rubove i sjenu za 3D efekt.
 `::hover` dodaje efekt izbočenja, a fadeIn animacija na gumb se pojavi postepeno s lakoćom(glatko) te ostane na mjestu nakon završetka animacije.
+```
+.col-md-12 {
+  z-index: 1;
+}```
+
+Ovo osigurava da se glavni sadržaj tekst i gumb prikazuju iznad animirane pozadine jer pseudo-element ima z-index: 0.
+Nazvan je po boostrapu ali nije korišten tako.
+
+```overflow: hidden;``` u .landing
+Ova linija sprečava da rotirajući pseudo-element (::before), koji je veći od samog prozora viri izvan prozora
+Znači da se svi dijelovi pseudo-elementa koji izlaze iz granica .landing sekcije ne prikazuju.
+
+```animation: fadeIn 1.5s ease-in-out;``` u .landing
+
+Ova animacija primjenjuje efekt postepenog pojavljivanja cijelog zaslona odmah po učitavanju stranice.
+ease-in-out znači da animacija započinje i završava sporije, a brža je u sredini odnosno glatki prijelaz.
+
+```box-shadow: 0 5px 15px rgba(255, 204, 51, 0.3);```
+Dodaje sjenu ispod gumba, što daje osjećaj dubine.
+Pri hoveru se sjena povećava, što dodatno pojačava dojam da gumb “iskače” prema korisniku.
+
+```transition: all 0.3s ease;``` kod gumba
+
+Ova linija osigurava da promjene pri hoveru kao što su transform i box-shadow ne budu trenutačne, nego imaju efekt kroz vrijeme.
+Bez transitiona, efekt “iskakanja” bio bi nagao.
+
+U animacijama:
+```animation: fadeInUp 1.5s ease forwards;```
+
+forwards znači da završno stanje animacije ostaje i nakon što se animacija završi.
+Bez toga bi se elementi vratili u početno stanje odnosno opet nestali nakon animacije.
+
 
 #### Responzivnost
 
