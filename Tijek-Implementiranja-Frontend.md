@@ -62,7 +62,7 @@ import { useEffect } from 'react';
 function App() {
 
   return (
-    <GoogleOAuthProvider clientId="163730135993-4a4kfcsq2qvjgqrn5iiosgj3r5ovh25r.apps.googleusercontent.com">
+    <GoogleOAuthProvider clientId="Placeholder za github">
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingScreen />} />
