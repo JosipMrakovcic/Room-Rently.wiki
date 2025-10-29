@@ -93,7 +93,7 @@ To znači da svi dijelovi aplikacije unutar nje (npr.  Home, List, Hotel, itd.) 
 clientId je jedinstveni identifikator kojeg sam dobio sa Google Cloud Console-a
 To je ID aplikacije registrirane kod Googlea.
 GoogleOAuthProvider zatim prosljeđuje te postavke svim komponentama unutar sebe npr. gumb za prijavu GoogleLogin zna koji clientId koristiti.
-client id sam dobio ovim postupkom: 
+ClientID sam dobio ovim postupkom: 
 * Prijava na Google Cloud Console
 * Kreirao sam novi projekt 
 * Uključio OAuth consent screen
