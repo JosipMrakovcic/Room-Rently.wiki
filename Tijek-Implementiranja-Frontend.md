@@ -81,6 +81,28 @@ export default App;
 koji omogućava da na ruti http://localhost:3000/ imamo početni zaslon(LandingScreen).
 
 Zatim sam u mapi src stvorio novu mapu screens u kojoj sam napravio datoteke LandingScreen.jsx i LandingScreen.css koje će definirati izgled početne stranice.
+### GoogleOAuthProvider
+
+GoogleOAuthProvider je React komponenta koja dolazi iz biblioteke
+ @react-oauth/google.
+
+Paket se instalirava naredbom u terminalu:
+```bash
+   npm install @react-oauth/google
+```
+
+Ona služi kao omotač koji omogućava cijeloj React aplikaciji pristup Google OAuth autentifikacijskom kontekstu.
+To znači da svi dijelovi aplikacije unutar nje (npr.  Home, List, Hotel, itd.) mogu koristiti Google prijavu (Sign In with Google) bez potrebe da se svaki put ručno konfigurira.
+clientId je jedinstveni identifikator kojeg sam dobio sa Google Cloud Console-a
+To je ID aplikacije registrirane kod Googlea.
+GoogleOAuthProvider zatim prosljeđuje te postavke svim komponentama unutar sebe npr. gumb za prijavu GoogleLogin zna koji clientId koristiti.
+client id sam dobio ovim postupkom: 
+* Prijava na Google Cloud Console
+* Kreirao sam novi projekt 
+* Uključio OAuth consent screen
+* Kreirao OAuth 2.0 klijent ID
+* Saveo ga te implementirao u kod
+Nakon navedenog postupka mogao sam koristiti clientid u aplikaciji.
 
 ## React + CSS Animacija
 
@@ -276,7 +298,7 @@ Istovremeno klizi prema gore na svoje normalno mjesto (translateY(20px → 0)).
 
 Koristi gradijentnu pozadinu u žuto-narančastim tonovima te ima zaobljene rubove i sjenu za 3D efekt.
 `::hover` dodaje efekt izbočenja, a fadeIn animacija na gumb se pojavi postepeno s lakoćom(glatko) te ostane na mjestu nakon završetka animacije.
-```
+```css
 .col-md-12 {
   z-index: 1;
 }```
