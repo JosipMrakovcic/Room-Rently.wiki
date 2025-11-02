@@ -3,6 +3,8 @@
 Koristio se spring initializr za generiranje Spring Boot projekta kako se ručno ne bi trebao pisati svaki dependency. U svrhu kreiranja Baze koristili su se sljedeći: Spring Web, Spring Boot Dev Tools, Rest Reposetories, Spring Data JPA, Lombok i PostgreSQL Driver.
 Rad baze podataka pokreće se klikom tipke Run u klasi BackendApplication.
 
+# Relacijska shema u alatu ERDPlus
+<img width="2940" height="3172" alt="slika relacijske sheme" src="https://github.com/user-attachments/assets/8403676d-405c-48f2-9862-2df87cc63f41" />
 
 # Relacije
 ## Relacija Person
