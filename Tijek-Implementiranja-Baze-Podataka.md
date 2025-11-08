@@ -1,15 +1,15 @@
 ## Tijek implementiranja Baze podataka
 # Početak inicijaliziranja baze podataka (instalacije)
-Koristio se spring initializr za generiranje Spring Boot projekta kako se ručno ne bi trebao pisati svaki dependency. U svrhu kreiranja Baze koristili su se sljedeći: Spring Web, Spring Boot Dev Tools, Rest Reposetories, Spring Data JPA, Lombok i PostgreSQL Driver.
+Koristio se spring initializr za generiranje Spring Boot projekta kako se ručno ne bi trebao pisati svaki dependency. U svrhu kreiranja Baze koristili su se sljedeći: Spring Web, Spring Boot Dev Tools, Rest Reposetories, Spring Data JPA, Lombok i PostgreSQL Driver prema ovom [tutorijalu](https://youtu.be/ltvRsnka7Mo).
 Rad baze podataka pokreće se klikom tipke Run u klasi BackendApplication.
 
 # Relacijska shema u alatu ERDPlus
-<img width="774" height="832" alt="slika relacijske sheme" src="https://github.com/user-attachments/assets/527043bc-4fe2-4055-b4a4-43362f4039c3" />
+
 
 
 # Relacije
 ## Relacija Person
-```
+```java
 package com.project.backend.model;
 
 import jakarta.persistence.*;
@@ -18,6 +18,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -29,7 +30,7 @@ public class Person {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(columnDefinition = "text", nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
@@ -41,14 +42,12 @@ public class Person {
     @Column(nullable = false)
     private boolean isOwner;
 
-    @Column(nullable = false)
+    @Column(columnDefinition = "text", nullable = false)
     private String name;
 
     @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ApartmentReservation> apartmentReservations;
+    private List<UnitReservation> unitReservations;
 
-    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RoomReservation> roomReservations;
 }
 ```
 `@Data` generira gettere i settere.
@@ -64,17 +63,19 @@ Polja `isAdmin`, `isUser` i `isOwner` označavaju uloge osobe ulogirane u aplika
 
 Također, svaki stupac ima definirana svojstvo `@Column(nullable = false)` što označava da njegova vrijednost ne može biti null, a stupac `email` dodatno ima svojstvo `unique = true` što znači da svaka osoba mora imati jedinstven email.
 
-`@OneToMany` veze povezuju korisnika s njegovim rezervacijama. Jeadan korisnik može imati 0 ili više rezervacija.
+`@OneToMany` veza povezuje korisnika s njegovim rezervacijama. Jedan korisnik može imati 0 ili više rezervacija.
 
 `cascade = CascadeType.ALL` i `orphanRemoval = true` osiguravaju automatsko brisanje povezanih rezervacija kad se korisnik izbriše.
-## Relacija Apartment
-```
+
+## Relacija Unit
+```java
 package com.project.backend.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
@@ -82,45 +83,82 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "apartment")
-public class Apartment {
+@Table(name = "unit")
+public class Unit {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idApartment;
+    private Long idUnit;
 
     @Column(nullable = false)
-    private int price;
+    private Integer price;
+
+    @Column
+    private Integer numRooms;
 
     @Column(nullable = false)
-    private int numRooms;
+    private Integer capAdults;
 
     @Column(nullable = false)
-    private int capAdults;
+    private Integer capChildren;
 
     @Column(nullable = false)
-    private int capChildren;
+    private Integer numBeds;
 
-    @Column(nullable = false)
-    private int numBeds;
-
-    @Column(nullable = false)
-    private int rating;
+    @Column(nullable = true)
+    private Integer rating;
 
     @Column(nullable = false)
     private boolean hasParking;
 
     @Column(nullable = false)
-    private String name;
+    private boolean hasWifi;
 
     @Column(nullable = false)
+    private boolean hasBreakfast;
+
+    @Column(nullable = false)
+    private boolean hasTowels;
+
+    @Column(nullable = false)
+    private boolean hasShampoo;
+
+    @Column(nullable = false)
+    private boolean hasHairDryer;
+
+    @Column(nullable = false)
+    private boolean hasHeater;
+
+    @Column(nullable = false)
+    private boolean hasAirConditioning;
+
+    @Column(name = "is_apartment", nullable = false)
+    @JsonProperty("isApartment")
+    private boolean apartment;
+
+    @Column(columnDefinition = "text", nullable = false)
+    private String unitName;
+
+    @Column(columnDefinition = "text", nullable = true)
     private String location;
 
-    @OneToMany(mappedBy = "apartment", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ApartmentImg> images;
+    @Column(columnDefinition = "text", nullable = false)
+    private String mainDescName;
 
-    @OneToMany(mappedBy = "apartment", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ApartmentReservation> reservations;
+    @Column(columnDefinition = "text", nullable = false)
+    private String mainDescContent;
+
+    @Column(columnDefinition = "text", nullable = false)
+    private String secDescName;
+
+    @Column(columnDefinition = "text", nullable = false)
+    private String secDescContent;
+
+    @OneToMany(mappedBy = "unit", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UnitImg> images;
+
+    @OneToMany(mappedBy = "unit", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UnitReservation> unitReservations;
 }
 ```
 `@Data` generira gettere i settere.
@@ -129,20 +167,20 @@ public class Apartment {
 
 `@AllArgsConstructor` definira konstruktor sa svim argumentima.
 
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu apartment.
+`@Entity` i `@Table` definiraju mapiranje klase na tablicu unit.
 
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id apartmana, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem apartmana u tablicu.
+`@Id` označava primarni ključ relacije, u ovom slučaju to je id smještajne jedinice, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem smještajne jedinice u tablicu.
 
-Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
+Sva polja imaju `@Column(nullable = false)`, osim `rating`, `numRooms`, `location`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu. `numRooms` je atribut tipa optional zato što smještajna jedinica može biti soba pa za nju atribut za broj soba nema smisla, stoga se postavlja na null u tom slučaju.
 
-Atributi `price`, `numRooms`, `capAdults`, `capChildren`, `numBeds`, `rating`, `hasParking`, `name`, `location` opisuju sve karakteristike apartmana.
+Atributi `price`, `numRooms`, `capAdults`, `capChildren`, `numBeds`, `rating`, `hasParking`, `hasWifi`, `hasBreakfast`, `hasTowels`, `hasShampoo`, `hasHairDryer`, `hasHeater`, `hasAirConditioning`, `apartment`, `unitName`, `location`, `mainDescName`, `mainDescContent`, `secDescName`, `secDescContent` opisuju karakteristike apartmana. Polje `apartment` određuje je li smještajna jedinica apartman (true) ili soba (false). U bazi podataka se pohranjuje kao stupac is_apartment, dok se u JSON-u prikazuje kao isApartment (zahvaljujući anotaciji `@JsonProperty`).
 
-`@OneToMany` veze povezuju apartman s rezervacijama korisnika i slikama apartmana. Apartman može imati 0 ili više rezervacija.
-Apartman može imati 0 ili više slika.
+`@OneToMany` veze povezuju smještajnu jedinicu s rezervacijama korisnika i slikama smještajne jedinice. Smještajna jedinica može imati 0 ili više rezervacija.
+Smještajna jedinica može imati 0 ili više slika.
 
-`cascade = CascadeType.ALL` i `orphanRemoval = true` osiguravaju automatsko brisanje povezanih rezervacija kad se apartman izbriše.
-## Releacija ApartmentReservation
-```
+`cascade = CascadeType.ALL` i `orphanRemoval = true` osiguravaju automatsko brisanje povezanih rezervacija kad se smještajna jedinica izbriše.
+## Relacija UnitReservation
+```java
 package com.project.backend.model;
 
 import jakarta.persistence.*;
@@ -156,12 +194,12 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "apartmentReservation")
-public class ApartmentReservation {
+@Table(name = "unitReservation")
+public class UnitReservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idApartmentReservation;
+    private Long idUnitReservation;
 
     @Column(nullable = false)
     private LocalDate startDate;
@@ -169,7 +207,7 @@ public class ApartmentReservation {
     @Column(nullable = false)
     private LocalDate endDate;
 
-    @Column(nullable = false)
+    @Column(columnDefinition = "text", nullable = false)
     private String status;
 
     @ManyToOne
@@ -177,8 +215,8 @@ public class ApartmentReservation {
     private Person person;
 
     @ManyToOne
-    @JoinColumn(name = "idApartment", nullable = false)
-    private Apartment apartment;
+    @JoinColumn(name = "idUnit", nullable = false)
+    private Unit unit;
 }
 ```
 `@Data` generira gettere i settere.
@@ -187,20 +225,20 @@ public class ApartmentReservation {
 
 `@AllArgsConstructor` definira konstruktor sa svim argumentima.
 
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu rezervacije apartmentmana.
+`@Entity` i `@Table` definiraju mapiranje klase na tablicu rezervacije smještajne jedinice.
 
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id rezervacije apartmana, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem rezervacije apartmana u tablicu.
+`@Id` označava primarni ključ relacije, u ovom slučaju to je id rezervacije smještajne jedinice, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem smještajne jedinice u tablicu.
 
 Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
 
 `startDate` i `endDate` predstavljaju datume početka i završetka rezervacije. Koristi se tip LocalDate jer omogućuje rad s datumima.
 
-`status` Omogućuje praćenje rezervacija apartmana, je li apartman u uporabi ili nije.
+`status` Omogućuje praćenje rezervacija smještajne jedinice, je li smještajna jedinica u uporabi ili nije.
 
-`@ManyToOne` veze povezuju rezervaciju apartmana s korisnikom i apartmanom. Rezervacija apartmana može imati točno jednog korisnika koji je napravio rezervaciju.
-Rezervacija apartmana može imati točno jedan apartman nad kojim je izvršena rezervacija.
-## Relacija ApartmentImg
-```
+`@ManyToOne` veze povezuju rezervaciju smještajne jedinice s korisnikom i smještajnom jedinicom. Rezervacija smještajne jedinice može imati točno jednog korisnika koji je napravio rezervaciju.
+Rezervacija smještajne jedinice može imati točno jednu smještajnu jedinicu nad kojom je izvršena rezervacija.
+## Relacija UnitImg
+```java
 package com.project.backend.model;
 
 import jakarta.persistence.*;
@@ -212,19 +250,17 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "apartmentImg")
-public class ApartmentImg {
+@Table(name = "unitImg")
+public class UnitImg {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; 
-
-    @Column(nullable = false)
-    private String url;
+    @Column(columnDefinition = "text", nullable = false)
+    private String URL;
 
     @ManyToOne
-    @JoinColumn(name = "idApartment", nullable = false)
-    private Apartment apartment;
+    @JoinColumn(name = "idUnit", nullable = false)
+    private Unit unit;
+
 }
 ```
 `@Data` generira gettere i settere.
@@ -233,188 +269,19 @@ public class ApartmentImg {
 
 `@AllArgsConstructor` definira konstruktor sa svim argumentima.
 
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu apartmentImg.
+`@Entity` i `@Table` definiraju mapiranje klase na tablicu unitImg.
 
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id slike apartmana, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem slike apartmana u tablicu.
+`@Id` označava primarni ključ relacije, u ovom slučaju to je id slike smještajne jedinice.
 
 Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
 
 Za pohranu slike koristi se `url` direktorija gdje se nalazi slika.
 
-`ManyToOne` veza povezuje sliku apartmana s apartmanom. Slika apartmana pripada točno jednom apartmanu.
-## Relacija Room
-```
-package com.project.backend.model;
+`ManyToOne` veza povezuje sliku smještajne jedinice sa smještajnom jedinicom. Slika smještajne jedinice pripada točno jednoj smještajnoj jedinici.
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-import java.util.List;
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Entity
-@Table(name = "room")
-public class Room {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idRoom;
-
-    @Column(nullable = false)
-    private int price;
-
-    @Column(nullable = false)
-    private int numBeds;
-
-    @Column(nullable = false)
-    private int rating;
-
-    @Column(nullable = false)
-    private int capChildren;
-
-    @Column(nullable = false)
-    private int capAdults;
-
-    @Column(nullable = false)
-    private boolean hasParking;
-
-    @Column(nullable = false)
-    private String name;
-
-    @Column(nullable = false)
-    private String location;
-
-    @OneToMany(mappedBy = "room", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RoomImg> images;
-
-    @OneToMany(mappedBy = "room", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RoomReservation> reservations;
-}
-```
-`@Data` generira gettere i settere.
-
-`@NoArgsConstructor` definira konstruktor bez argumenata.
-
-`@AllArgsConstructor` definira konstruktor sa svim argumentima.
-
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu room.
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id sobe, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem sobe u tablicu.
-
-Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
-
-Atributi `price`, `capAdults`, `capChildren`, `numBeds`, `rating`, `hasParking`, `name`, `location` opisuju sve karakteristike sobe.
-
-`@OneToMany` veze povezuju sobu s rezervacijama korisnika i slikama soba. Soba može imati 0 ili više rezervacija.
-Soba može imati 0 ili više slika.
-
-`cascade = CascadeType.ALL` i `orphanRemoval = true` osiguravaju automatsko brisanje povezanih rezervacija kad se soba izbriše.
-## Relacija RoomReservation
-```
-    package com.project.backend.model;
-
-    import jakarta.persistence.*;
-    import lombok.AllArgsConstructor;
-    import lombok.Data;
-    import lombok.NoArgsConstructor;
-
-    import java.time.LocalDate;
-
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Entity
-    @Table(name = "roomReservation")
-    public class RoomReservation {
-
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long idRoomReservation;
-
-        @Column(nullable = false)
-        private LocalDate startDate;
-
-        @Column(nullable = false)
-        private LocalDate endDate;
-
-        @Column(nullable = false)
-        private String status;
-
-        @ManyToOne
-        @JoinColumn(name = "id", nullable = false)
-        private Person person;
-
-        @ManyToOne
-        @JoinColumn(name = "idRoom", nullable = false)
-        private Room room;
-    }
-```
-`@Data` generira gettere i settere.
-
-`@NoArgsConstructor` definira konstruktor bez argumenata.
-
-`@AllArgsConstructor` definira konstruktor sa svim argumentima.
-
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu rezervacije sobe.
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id rezervacije sobe, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem rezervacije sobe u tablicu.
-
-Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
-
-`startDate` i `endDate` predstavljaju datume početka i završetka rezervacije. Koristi se tip LocalDate jer omogućuje rad s datumima.
-
-`status` Omogućuje praćenje rezervacija soba, npr. li soba u uporabi ili nije.
-
-`@ManyToOne` veze povezuju rezervaciju sobe s korisnikom i sobom. Rezervacija sobe može imati točno jednog korisnika koji je napravio rezervaciju.
-Rezervacija sobe može imati točno jednu sobu nad kojim je izvršena rezervacija.
-## Relacija RoomImg
-```
-package com.project.backend.model;
-
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Entity
-@Table(name = "roomImg")
-public class RoomImg {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false)
-    private String url;
-
-    @ManyToOne
-    @JoinColumn(name = "idRoom", nullable = false)
-    private Room room;
-}
-```
-`@Data` generira gettere i settere.
-
-`@NoArgsConstructor` definira konstruktor bez argumenata.
-
-`@AllArgsConstructor` definira konstruktor sa svim argumentima.
-
-`@Entity` i `@Table` definiraju mapiranje klase na tablicu roomImg.
-
-`@Id` označava primarni ključ relacije, u ovom slučaju to je id slike sobe, a `strategy = GenerationType.IDENTITY` označava da će se id automatski inkrementirati dodavanjem slike sobe u tablicu.
-
-Sva polja imaju `@Column(nullable = false)`, što znači da nijedno od njih ne može biti null prilikom unosa podataka u tablicu.
-
-Za pohranu slike koristi se `url` direktorija gdje se nalazi slika.
-
-`ManyToOne` veza povezuje sliku sobe sa sobom. Slika sobe pripada točno jednoj sobi.
 # Repozitoriji
 ## PersonRepo
-```
+```java
 package com.project.backend.repository;
 
 import com.project.backend.model.Person;
@@ -428,96 +295,43 @@ public interface PersonRepo extends JpaRepository<Person, Long> {
     Optional<Person> findByEmail(String email);
 }
 ```
-## ApartmentRepo
-```
+## UnitRepo
+```java
 package com.project.backend.repository;
 
-import com.project.backend.model.ApartmentImg;
+import com.project.backend.model.Unit;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
-import java.util.List;
+import java.util.Optional;
 
-@RepositoryRestResource(path="apartmentImg")
-public interface ApartmentImgRepo extends JpaRepository<ApartmentImg, Long> {
-    List<ApartmentImg> findByApartment_IdApartment(Long idApartment);
+@RepositoryRestResource(path = "unit")
+public interface UnitRepo extends JpaRepository<Unit, Long> {
+    Optional<Unit> findByUnitName(String unitName);
 }
 ```
-## ApartmentReservationRepo
-```
+## UnitReservationRepo
+```java
 package com.project.backend.repository;
 
-import com.project.backend.model.ApartmentReservation;
+import com.project.backend.model.UnitReservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
-@RepositoryRestResource(path="apartmentReservation")
-public interface ApartmentReservationRepo extends JpaRepository<ApartmentReservation, Long> {
-    List<ApartmentReservation> findByPerson_Id(Long personId);
-    List<ApartmentReservation> findByApartment_IdApartment(Long apartmentId);
+@RepositoryRestResource(path = "unitReservation")
+public interface UnitReservationRepo extends JpaRepository<UnitReservation, Long> {
 }
 ```
-## ApartmentImgRepo
-```
+## UnitImgRepo
+```java
 package com.project.backend.repository;
 
-import com.project.backend.model.ApartmentImg;
+import com.project.backend.model.UnitImg;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
-import java.util.List;
-
-@RepositoryRestResource(path="apartmentImg")
-public interface ApartmentImgRepo extends JpaRepository<ApartmentImg, Long> {
-    List<ApartmentImg> findByApartment_IdApartment(Long idApartment);
-}
-```
-## RoomRepo
-```
-package com.project.backend.repository;
-
-import com.project.backend.model.Room;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-
-@RepositoryRestResource(path="room")
-public interface RoomRepo extends JpaRepository<Room, Long>, JpaSpecificationExecutor<Room> {
-}
-```
-## RoomReservationRepo
-```
-package com.project.backend.repository;
-
-import com.project.backend.model.RoomReservation;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-import org.springframework.stereotype.Repository;
-
-import java.util.List;
-
-@RepositoryRestResource(path="roomReservation")
-public interface RoomReservationRepo extends JpaRepository<RoomReservation, Long> {
-    List<RoomReservation> findByPerson_Id(Long personId);
-    List<RoomReservation> findByRoom_IdRoom(Long roomId);
-}
-```
-## RoomImgRepo
-```
-package com.project.backend.repository;
-
-import com.project.backend.model.RoomImg;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-
-import java.util.List;
-
-@RepositoryRestResource(path="roomImg")
-public interface RoomImgRepo extends JpaRepository<RoomImg, Long> {
-    List<RoomImg> findByRoom_IdRoom(Long idRoom);
+@RepositoryRestResource(path = "unitImg")
+public interface UnitImgRepo extends JpaRepository<UnitImg, String> {
 }
 ```
 Repozitoriji u Spring Bootu su sučelja koja predstavljaju sloj za pristup podacima (Data Access Layer) i koriste se za komunikaciju s bazom podataka.
@@ -540,7 +354,7 @@ Primjeri metoda koje automatski postoje:
 U kodu se nalaze i neke dodatne metode koje će se objasniti u Wikiju Tijek implementiranja Backend.
 # Kontroleri
 ## PersonController
-```
+```java
 package com.project.backend.controller;
 
 
@@ -601,14 +415,14 @@ public class PersonController {
     }
 }
 ```
-## ApartmentController
-```
+## UnitController
+```java
 package com.project.backend.controller;
 
-import com.project.backend.model.Apartment;
-import com.project.backend.repository.ApartmentRepo;
-import org.json.JSONObject;
+import com.project.backend.model.Unit;
+import com.project.backend.repository.UnitRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -616,147 +430,55 @@ import java.util.Optional;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
-public class ApartmentController {
+@RequestMapping("/unit")
+public class UnitController {
 
     @Autowired
-    ApartmentRepo repo;
+    private UnitRepo repo;
 
-    @GetMapping("/allApartments")
-    public List<Apartment> getAllApartments() {
+    @GetMapping("/all")
+    public List<Unit> getAllUnits() {
         return repo.findAll();
     }
 
-    @PostMapping("/addApartment")
-    public void addApartment(@RequestBody String apartmentInfo) {
-        JSONObject obj = new JSONObject(apartmentInfo);
-        Apartment a = new Apartment();
-        a.setName(obj.getString("name"));
-        a.setLocation(obj.getString("location"));
-        a.setPrice(obj.getInt("price"));
-        a.setNumRooms(obj.getInt("numRooms"));
-        a.setCapAdults(obj.getInt("capAdults"));
-        a.setCapChildren(obj.getInt("capChildren"));
-        a.setNumBeds(obj.getInt("numBeds"));
-        a.setRating(obj.getInt("rating"));
-        a.setHasParking(obj.getBoolean("hasParking"));
-        repo.save(a);
+    @PostMapping("/add")
+    public ResponseEntity<?> addUnit(@RequestBody Unit unit) {
+        if (repo.findByUnitName(unit.getUnitName()).isPresent()) {
+            return ResponseEntity
+                    .status(409)
+                    .body("Unit already exists");
+        }
+        repo.save(unit);
+        return ResponseEntity.ok("Unit added successfully");
     }
 
-    @GetMapping("/apartment/{id}")
-    public Optional<Apartment> getApartmentById(@PathVariable Long id) {
+    @GetMapping("/{id}")
+    public Optional<Unit> getUnitById(@PathVariable Long id) {
         return repo.findById(id);
     }
 
-    @DeleteMapping("/deleteApartment/{id}")
-    public void deleteApartment(@PathVariable Long id) {
+    @DeleteMapping("/delete/{id}")
+    public void deleteUnit(@PathVariable Long id) {
         repo.deleteById(id);
     }
-}
-```
-## ApartmentReservationController
-```
-package com.project.backend.controller;
-
-import com.project.backend.model.ApartmentReservation;
-import com.project.backend.repository.ApartmentReservationRepo;
-import com.project.backend.repository.ApartmentRepo;
-import com.project.backend.repository.PersonRepo;
-import com.project.backend.model.Apartment;
-import com.project.backend.model.Person;
-import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
-import java.util.List;
-
-@RestController
-@CrossOrigin(origins = "http://localhost:3000")
-public class ApartmentReservationController {
-
-    @Autowired
-    ApartmentReservationRepo repo;
-
-    @Autowired
-    ApartmentRepo apartmentRepo;
-
-    @Autowired
-    PersonRepo personRepo;
-
-    @GetMapping("/allApartmentReservations")
-    public List<ApartmentReservation> getAllApartmentReservations() {
-        return repo.findAll();
-    }
-
-    @PostMapping("/addApartmentReservation")
-    public void addApartmentReservation(@RequestBody String reservationInfo) {
-        JSONObject obj = new JSONObject(reservationInfo);
-        Long apartmentId = obj.getLong("idApartment");
-        Long personId = obj.getLong("idPerson");
-
-        ApartmentReservation res = new ApartmentReservation();
-        res.setStartDate(LocalDate.parse(obj.getString("startDate")));
-        res.setEndDate(LocalDate.parse(obj.getString("endDate")));
-        res.setStatus(obj.getString("status"));
-
-        apartmentRepo.findById(apartmentId).ifPresent(res::setApartment);
-        personRepo.findById(personId).ifPresent(res::setPerson);
-
-        repo.save(res);
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> updateUnit(@PathVariable Long id, @RequestBody Unit updatedUnit) {
+        return repo.findById(id).map(existingUnit -> {
+            updatedUnit.setIdUnit(id);
+            repo.save(updatedUnit);
+            return ResponseEntity.ok("Unit updated successfully");
+        }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
 ```
-## ApartmentImgController
-```
+## UnitReservationController
+```java
 package com.project.backend.controller;
 
-import com.project.backend.model.ApartmentImg;
-import com.project.backend.repository.ApartmentImgRepo;
-import com.project.backend.repository.ApartmentRepo;
-import com.project.backend.model.Apartment;
-import org.json.JSONObject;
+import com.project.backend.model.UnitReservation;
+import com.project.backend.repository.UnitReservationRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
-@RestController
-@CrossOrigin(origins = "http://localhost:3000")
-public class ApartmentImgController {
-
-    @Autowired
-    ApartmentImgRepo repo;
-
-    @Autowired
-    ApartmentRepo apartmentRepo;
-
-    @GetMapping("/allApartmentImg")
-    public List<ApartmentImg> getAllApartmentImg() {
-        return repo.findAll();
-    }
-
-    @PostMapping("/addApartmentImg")
-    public void addApartmentImg(@RequestBody String imgInfo) {
-        JSONObject obj = new JSONObject(imgInfo);
-        Long apartmentId = obj.getLong("idApartment");
-        String url = obj.getString("url");
-
-        ApartmentImg img = new ApartmentImg();
-        img.setUrl(url);
-        apartmentRepo.findById(apartmentId).ifPresent(img::setApartment);
-
-        repo.save(img);
-    }
-}
-```
-## RoomController
-```
-package com.project.backend.controller;
-
-import com.project.backend.model.Room;
-import com.project.backend.repository.RoomRepo;
-import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -764,143 +486,88 @@ import java.util.Optional;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
-public class RoomController {
+@RequestMapping("/unitReservation")
+public class UnitReservationController {
 
     @Autowired
-    RoomRepo repo;
+    private UnitReservationRepo repo;
 
-    @GetMapping("/allRooms")
-    public List<Room> getAllRooms() {
+    @GetMapping("/all")
+    public List<UnitReservation> getAllReservations() {
         return repo.findAll();
     }
 
-    @PostMapping("/addRoom")
-    public void addRoom(@RequestBody String roomInfo) {
-        JSONObject obj = new JSONObject(roomInfo);
-        Room r = new Room();
-        r.setName(obj.getString("name"));
-        r.setLocation(obj.getString("location"));
-        r.setPrice(obj.getInt("price"));
-        r.setNumBeds(obj.getInt("numBeds"));
-        r.setRating(obj.getInt("rating"));
-        r.setCapAdults(obj.getInt("capAdults"));
-        r.setCapChildren(obj.getInt("capChildren"));
-        r.setHasParking(obj.getBoolean("hasParking"));
-        repo.save(r);
+    @PostMapping("/add")
+    public ResponseEntity<?> addReservation(@RequestBody UnitReservation res) {
+        repo.save(res);
+        return ResponseEntity.ok("Reservation added successfully");
     }
 
-    @GetMapping("/room/{id}")
-    public Optional<Room> getRoomById(@PathVariable Long id) {
+    @GetMapping("/{id}")
+    public Optional<UnitReservation> getReservationById(@PathVariable Long id) {
         return repo.findById(id);
     }
 
-    @DeleteMapping("/deleteRoom/{id}")
-    public void deleteRoom(@PathVariable Long id) {
+    @DeleteMapping("/delete/{id}")
+    public void deleteReservation(@PathVariable Long id) {
         repo.deleteById(id);
     }
 }
 ```
-## RoomReservationController
-```
+## UnitImgController
+```java
 package com.project.backend.controller;
 
-import com.project.backend.model.RoomReservation;
-import com.project.backend.repository.RoomReservationRepo;
-import com.project.backend.repository.RoomRepo;
-import com.project.backend.repository.PersonRepo;
-import com.project.backend.model.Room;
-import com.project.backend.model.Person;
-import org.json.JSONObject;
+import com.project.backend.model.UnitImg;
+import com.project.backend.repository.UnitImgRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
-import java.util.List;
-
-@RestController
-@CrossOrigin(origins = "http://localhost:3000")
-public class RoomReservationController {
-
-    @Autowired
-    RoomReservationRepo repo;
-
-    @Autowired
-    RoomRepo roomRepo;
-
-    @Autowired
-    PersonRepo personRepo;
-
-    @GetMapping("/allRoomReservations")
-    public List<RoomReservation> getAllRoomReservations() {
-        return repo.findAll();
-    }
-
-    @PostMapping("/addRoomReservation")
-    public void addRoomReservation(@RequestBody String reservationInfo) {
-        JSONObject obj = new JSONObject(reservationInfo);
-        Long roomId = obj.getLong("idRoom");
-        Long personId = obj.getLong("idPerson");
-
-        RoomReservation res = new RoomReservation();
-        res.setStartDate(LocalDate.parse(obj.getString("startDate")));
-        res.setEndDate(LocalDate.parse(obj.getString("endDate")));
-        res.setStatus(obj.getString("status"));
-
-        roomRepo.findById(roomId).ifPresent(res::setRoom);
-        personRepo.findById(personId).ifPresent(res::setPerson);
-
-        repo.save(res);
-    }
-}
-```
-## RoomImgController
-```
-package com.project.backend.controller;
-
-import com.project.backend.model.RoomImg;
-import com.project.backend.repository.RoomImgRepo;
-import com.project.backend.repository.RoomRepo;
-import com.project.backend.model.Room;
-import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
-public class RoomImgController {
+@RequestMapping("/unitImg")
+public class UnitImgController {
 
     @Autowired
-    RoomImgRepo repo;
+    private UnitImgRepo repo;
 
-    @Autowired
-    RoomRepo roomRepo;
-
-    @GetMapping("/allRoomImg")
-    public List<RoomImg> getAllRoomImg() {
+    @GetMapping("/all")
+    public List<UnitImg> getAllImages() {
         return repo.findAll();
     }
 
-    @PostMapping("/addRoomImg")
-    public void addRoomImg(@RequestBody String imgInfo) {
-        JSONObject obj = new JSONObject(imgInfo);
-        Long roomId = obj.getLong("idRoom");
-        String url = obj.getString("url");
-
-        RoomImg img = new RoomImg();
-        img.setUrl(url);
-        roomRepo.findById(roomId).ifPresent(img::setRoom);
-
+    @PostMapping("/add")
+    public ResponseEntity<?> addImage(@RequestBody UnitImg img) {
+        if (repo.existsById(img.getURL())) {
+            return ResponseEntity
+                    .status(409)
+                    .body("Image already exists");
+        }
         repo.save(img);
+        return ResponseEntity.ok("Image added successfully");
+    }
+
+    @GetMapping("/{url}")
+    public Optional<UnitImg> getImageByUrl(@PathVariable String url) {
+        return repo.findById(url);
+    }
+
+    @DeleteMapping("/delete/{url}")
+    public void deleteImage(@PathVariable String url) {
+        repo.deleteById(url);
     }
 }
 ```
+
 Kontroleri su klase koje predstavljaju REST API sloj aplikacije, komuniciraju s frontendom (React na localhost:3000), koriste repozitorije za pristup bazi, vraćaju podatke u JSON formatu, koriste Spring anotacije (`@RestController`, `@Autowired`, `@GetMapping`, itd.). 
 
 Osnovne korištene anotacije su:
 + `@RestController` - kombinira `@Controller` i `@ResponseBody`. Znači da klasa služi kao REST endpoint i da sve metode automatski vraćaju podatke u JSON formatu
-+ `@CrossOrigin(origins = "http://localhost:3000") - "http://localhost:3000"`) - dozvoljava da zahtjevi s React frontenda (koji se izvršava na portu 3000) pristupaju backendu
++ `@CrossOrigin(origins = "http://localhost:3000")` - dozvoljava da zahtjevi s React frontenda (koji se izvršava na portu 3000) pristupaju backendu
 + `@Autowired` - automatski ubacuje dependency, npr. repo – Spring sam kreira instancu repozitorija
 + `@GetMapping`, `@PostMapping`, `@DeleteMapping` - označavaju HTTP metode koje kontroler sluša (GET, POST, DELETE)
 + `@RequestBody` - označava da metoda prima tijelo HTTP zahtjeva (JSON)
