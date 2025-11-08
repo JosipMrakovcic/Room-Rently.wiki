@@ -4,8 +4,7 @@ Koristio se spring initializr za generiranje Spring Boot projekta kako se ručno
 Rad baze podataka pokreće se klikom tipke Run u klasi BackendApplication.
 
 # Relacijska shema u alatu ERDPlus
-
-
+<img width="773" height="383" alt="relacija slika 2" src="https://github.com/user-attachments/assets/d523f1ca-1e9c-4b8e-b10b-ec7801f0e357" />
 
 # Relacije
 ## Relacija Person
