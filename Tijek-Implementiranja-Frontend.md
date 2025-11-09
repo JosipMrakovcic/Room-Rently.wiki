@@ -318,7 +318,7 @@ Upit korišten za dobivanje komponenti CSS-a je dobiven upitom "Potrebno mi je p
 # Dodavanje ostalih stranica te njihovih ruta
 
 Osim početne stranice potrebno je napraviti i druge stranice koje će nam biti potrebne u daljnjoj izradi projekta.
-Pratili smo YouTube tutorial koji nam je pomogao pri izradi frontenda, poveznica se nalazi ovdje : - [React Booking | Reservation App UI Design for Beginners](https://youtu.be/RkWpJ4XUHuw?si=ycO84x2sSiIvSdbB)
+Pratili smo YouTube tutorial koji nam je pomogao pri izradi frontenda, poveznica se nalazi ovdje : [React Booking | Reservation App UI Design for Beginners](https://youtu.be/RkWpJ4XUHuw?si=ycO84x2sSiIvSdbB).
 U mapi src stvorio sam novu mapu pages te u njoj mape home, list i hotel.
 U njima sam napravio odgovarajuće .jsx i .css datoteke, pa sam tako za home napravio Home.jsx i home.css te isto i za druge mape.
 S pomoću ekstenzije "ES7+ React/Redux/React-Native snippets" za VSCode, automatskom nadopunom koda, samim upisom "rafce" u Home.jsx dobio sam sljedeći predložak koda:
