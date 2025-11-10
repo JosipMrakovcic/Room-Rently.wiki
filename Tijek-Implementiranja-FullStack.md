@@ -535,7 +535,7 @@ Ovo..
 ```
     alert(id ? "Unit updated successfully!" : "Unit added successfully!");
 ```
-Datum završetka: 5.11.2025. Utrošeno vrijeme: ~8 sati
+**Datum završetka: 5.11.2025. Utrošeno vrijeme: ~8 sati**
 # Fixovi
 ## Admin profil
 
@@ -900,4 +900,4 @@ Mjenjamo neke stare dizajne i dodajemo nove.
   transform: translateY(-1px);
 }
 ```
-Datum završetka: 8.11.2025. Utrošeno vrijeme: ~6 sati
+**Datum završetka: 8.11.2025. Utrošeno vrijeme: ~6 sati**
