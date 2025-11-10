@@ -7,6 +7,8 @@ Rad baze podataka pokreće se klikom tipke Run u klasi BackendApplication.
 <img width="773" height="383" alt="relacija slika 2" src="https://github.com/user-attachments/assets/d523f1ca-1e9c-4b8e-b10b-ec7801f0e357" />
 
 # Relacije
+Relacije u Springu Bootu služe kako bi povezale entitete tako da se ponašaju kao prirodno povezani objekti u Javi, dok Spring Boot i baza podataka brinu da se te veze ispravno pohranjuju, dohvaćaju i održavaju u skladu s pravilima integriteta.
+Pokretanjem BackendApplicationa Hibernate čita entitete i kreira odgovarajuće tablice i strane ključeve prema relacijama.
 ## Relacija Person
 ```java
 package com.project.backend.model;
@@ -350,6 +352,7 @@ Primjeri metoda koje automatski postoje:
     + findById(id) – dohvaća zapis po primarnom ključu
 
     + deleteById(id) – briše zapis po primarnom ključu
+
 U kodu se nalaze i neke dodatne metode koje će se objasniti u Wikiju Tijek implementiranja Backend.
 # Kontroleri
 ## PersonController
