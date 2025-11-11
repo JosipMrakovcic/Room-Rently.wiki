@@ -243,6 +243,9 @@ Slijedeći koraci će opisati način hostanja i spajanja baze podataka s backend
  * Uđite na admin page kroz button vidljiv na /main pageu
  * Probajte dodati novu smještajnu jedinicu
  * na Supabase.com odite pod Table Editor i otvorite tablicu unit u kojoj bi trebala biti vaša nova smještajna jedinica
+
+
+
 Dio dokumentacije i objašnjenja koda izrađen je uz pomoć **ChatGPT (OpenAI)** za potrebe strukturiranja i pojašnjavanja tijeka deploymenta projekta.
 **Datum pristupa:** 2025-11-8
 **Svrha:** Dokumentacija i objašnjenje deploymenta projekta.
