@@ -99,3 +99,24 @@ Za napraviti sljedeće
 - **DOKUMENTIRAJTE SVE KONTINUIRANO I ISPRAVNO POGOTOVO U TRELLO I WIKI "TIJEK IMPLEMENTIRANJA X", SVA AKTIVNOST U TRELLU ĆE BITI TEMELJ DONOŠENJA BODOVA POJEDINCU NA KRAJU PROJEKTA.**
 
 - **BILO KAKAV PROBLEM PITAJTE KOLEGU IZ TIMA, AKO OBOJE NE ZNATE ILI SAMI RADITE PITAJTE @Vođa/fullstack. POTRUDITE SE PRONAĆI ODGOVOR SAMI UZ CHATGPT, GOOGLE, ITD. PRIJE NEGO DRUGU OSOBU PITATE, ALI ČIM VIDITE DA PREVIŠE VREMENA TROŠITE NA TRAŽENJE BEZ NAPRETKA PITAJTE!**
+
+
+---
+
+---Zapisnik Krhen 30.10.2025.---
+@everyone 
+
+**Pitanje: Slike u bazi podataka u byteovima ili samo putanja?**
+Odgovor: Putanja/URL uvijek u bazi podataka. Napraviti filesystem u kojem ćemo pohranjivati sve slike, zvukove, itd.
+
+**Pitanje: Aktivnost Wiki page treba li aktivno zapisivati ili je okej na kraju prekopirati s Trella?**
+Odgovor:  Ne vidi se kad se commita Wiki, okej je Trello i zapisujte kada tko što doda na Wiki jer se ne može pratiti. Napisati snapshot aktivnosti do međuispita na Wiki. Pišite i circa broj sati koliko ste što radili.
+
+**Pitanje: Dijagrami za zahtjeve i arhitekturu sustava, možemo li ih na kraju zaljepiti kad budemo sigurni kako će izgledati sve ili treba aktivno ih nadograđivati?**
+Odgovor: Trebalo bi raditi postepeno pa nadodavati nove elemente u dijagrame kako ih razrađujemo.
+
+**Pitanje: Dokumentacija i prototip predaja prije međuispita?**
+Odgovor: Sve u Wiki samo mora biti gotovo do roka, ne moramo ekstra raditi pdf ili što već ako se ne promjeni do tada zahtjev. Moramo imati funkcionalnost kao upisivanje smještajne jedinice, da aplikacija otvori prozor tipa i upisuješ informacije o jedinici u prozor i da se to sprema u bazu podataka i mora to iz baze aplikacija povući i prikazati tipa kao search smještajnih jedinica. Napraviti superusera/admina koji to može napraviti, napraviti fake google mail koji će biti default admin pa se može nadodavati druge.
+
+**Pitanje: Bodovanje commitovi?**
+Odgovor: Vođa dodjeljuje bodove nakon prve predaje prototipa (prije međuispita) pa će neradnici biti kažnjeni prikladnim brojem bodova.
