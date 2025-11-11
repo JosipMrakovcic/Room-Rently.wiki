@@ -120,3 +120,26 @@ Odgovor: Sve u Wiki samo mora biti gotovo do roka, ne moramo ekstra raditi pdf i
 
 **Pitanje: Bodovanje commitovi?**
 Odgovor: Vođa dodjeljuje bodove nakon prve predaje prototipa (prije međuispita) pa će neradnici biti kažnjeni prikladnim brojem bodova.
+
+---
+
+
+---Zapisnik 9.11.2025.---
+
+- diskutiranje svega što smo dokumentirali
+- Noa će zapisat što konkretno radi kod ne samo objasniti kod liniju po liniju (relacije stvaraju tablice u bazu podataka kad se backend spoji na bazu)
+- treba zapisati u Trello sve dokumentirano i zapisati sate i datume kad je napravljeno
+- gledali smo dokumentaciju backenda i dokumentaciju kako postaviti na poslužitelja
+- Mateo će zapisati kako lokalno pokrenuti backend da funkcionira s environment varijablama
+- Josip će zapisati dokumentaciju postavljanja Supabase poslužitelja
+- gledali smo dokumentaciju frontenda
+- treba nadodati sve linkove od Youtube tutoriala u Tijek Implementiranja i u Popis Literature
+- treba napisati da se koristio ChatGPT
+- provjeriti sve dijagrame koje trebamo imati i koje već imamo
+- raspodijelili smo dijagrame po osobama, dijagrame treba danas napraviti
+- provjerili smo wiki naslove ako imamo sve
+
+@everyone 
+- trebate danas napraviti dijagrame koji su vam dodjeljeni na Trello stranici
+- provjerite sve dokumentacije
+- zapišite vrijeme uloženo i datume kad je napravljeno
