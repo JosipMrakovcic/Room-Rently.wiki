@@ -220,6 +220,32 @@ Na Netlify dashboardu, idite na:
 
   Netlify će injicirati ovu varijablu u vašu frontend aplikaciju pri buildanju. Frontend će moći pristupiti ovoj varijabli kroz process.env.REACT_APP_API_URL. Ovo omogućava frontendu da dinamički prilagodi endpointove ovisno o okruženju.
 
+ # Deployment baze podataka #
+Slijedeći koraci će opisati način hostanja i spajanja baze podataka s backendom.
+## Korak 1: Stvaranje Supabase računa ##
+ * Otvorite Supabase.com
+ * Registrirajte se putem Github-a (ili alternativom)
+## Korak 2: Stvaranje baze podataka ##
+ * Nakon što ste stvorili račun dobit ćete opciju postavljanja passworda i imena za vaš projekt
+ * Nazovite projekt po želji
+## Korak 3: Spajanje Supabase baze i backenda na Render-u ##
+ * Uđite u vaš projekt na Supabase stranici
+ * Pri vrhu će biti button Connect
+ * Odaberite metodu session pooler dobit ćete nešto ovako (postgresql://postgres.gynvyeggmbgjxtrndogb:[YOUR-PASSWORD]@aws-1-eu-west-1.pooler.supabase.com:5432/postgres)
+ * Odite na Render.com projekt, lijevo na Environment tab i editajte varijable
+ * iz session pooler urla vadite sljedeće podatke (postgresql://DATASOURCE_USER:[DATASOURCE_PASSWORD]@DATASOURCE_URL)
+ * za DATASOURCE_URL stavite jdbc: + postgresql://aws-1-eu-west-1.pooler.supabase.com:5432/postgres
+ * za DATASOURCE_USER postgres.gynvyeggmbgjxtrndogb
+ * za DATASOURCE_PASSWORD vaš password koji ste postavili prilikom postavljanja projekta i baze
+## Korak 4: Provjera baze ##
+ * Pokretanjem backenda bi se na Supabase stranici pod Tables trebale pojaviti generirane tablice
+ * Ulogirajte se na stranicu putem Google accounta DefaultAdmina
+ * Uđite na admin page kroz button vidljiv na /main pageu
+ * Probajte dodati novu smještajnu jedinicu
+ * na Supabase.com odite pod Table Editor i otvorite tablicu unit u kojoj bi trebala biti vaša nova smještajna jedinica
 Dio dokumentacije i objašnjenja koda izrađen je uz pomoć **ChatGPT (OpenAI)** za potrebe strukturiranja i pojašnjavanja tijeka deploymenta projekta.
 **Datum pristupa:** 2025-11-8
 **Svrha:** Dokumentacija i objašnjenje deploymenta projekta.
+
+
+
