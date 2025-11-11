@@ -1,398 +1,239 @@
-# Backend — Spring Boot implementacija
+# Room-Rently — dokumentacija
 
-## Cilj
-
-Backend aplikacija služi za autentifikaciju korisnika putem Google računa, pohranu podataka o korisnicima u bazu podataka i omogućavanje osnovnih CRUD operacija nad entitetom `Person`. Aplikacija je izrađena pomoću Spring Boot okvira, koristi Spring Security za zaštitu ruta te podržava autentifikaciju pomoću Google OAuth 2.0 tokena.
-
-## Pokretanje backend aplikacije
-
-### Koraci za pokretanje Spring Boot backenda
-
-1. Otvori projekt u **IntelliJ IDEA**.
-2. Provjeri da su instalirane sve ovisnosti (ako nije, u terminalu projekta pokreni naredbu `mvn clean install`).
-3. Otvori glavnu klasu projekta, najčešće se nalazi u `src/main/java/springboot/backend/SpringApplication.java`.
-4. Desnim klikom na datoteku **BackendApplication.java** odaberi **Run 'BackendApplication'**.
-5. Nakon pokretanja, backend će po defaultu biti dostupan na adresi **[http://localhost:8080/](http://localhost:8080/)**.
-
-Spring Boot automatski pokreće ugrađeni Tomcat server koji sluša zahtjeve i obrađuje API pozive definirane u `PersonController` klasi.
+Video koji je korišten za postavljanje (backend/frontend/baza online): [https://www.youtube.com/watch?v=jBDTsf8jsEs&list=PLacy7j-N4DaT4yWf0v1FKDPK34Iue2y3e&index=8](https://www.youtube.com/watch?v=jBDTsf8jsEs&list=PLacy7j-N4DaT4yWf0v1FKDPK34Iue2y3e&index=8)
 
 ---
 
-## Postavljanje i pokretanje frontenda
+## Sažetak
 
-### Instalacija dodatnih paketa
+Ova dokumentacija opisuje **sve promjene i dodatke napravljene kako bi se cijeli Room‑Rently projekt uspješno postavio na internet (backend + frontend + baza + Docker)**. Uključuje postupak inicijalizacije novog Spring Boot projekta radi Maven Wrappera, ručno dodavanje getter/setter metoda u `Unit` i `UnitImg` modele, kreiranje Dockerfile-a (uz korištenje ChatGPT-a), te dodavanje lokalnih `.env` varijabli za jednostavnije konfiguriranje i deployment.
 
-U React frontend direktoriju `client`, potrebno je instalirati dodatnu biblioteku **jwt-decode** koja omogućuje dekodiranje Google ID tokena:
+---
 
-```bash
-npm install jwt-decode
+## Promjene i problemi tijekom razvoja 
+
+1. **Inicijalizacija novog Spring Boot projekta**
+
+   * Razlog: trebalo je generirati **Maven Wrapper** (`mvnw`, `mvnw.cmd`) kako bi se projekt mogao graditi i pokretati konzistentno na strojevima koji možda nemaju globalni `mvn`.
+   * Ovo je učinjeno lokalno tijekom razvoja — nakon toga su wrapper datoteke dodane u repozitorij.
+
+2. **Getteri i setteri u `Unit` i `UnitImg`**
+
+   * Problem: u originalnim model klasama `Unit` i `UnitImg` nisu bili dostupni getteri i setteri.
+   * Rješenje: ručno su ubačeni odgovarajući `getX()` i `setX()` metode kako bi JPA i serijalizacija radili ispravno.
+
+3. **Dockerfile**
+
+   * Dockerfile je izrađen korištenjem **ChatGPT**.
+
+---
+
+# Priprema backenda #
+
+  ## Dockerfile  ##
+
+```dockerfile
+# Build stage
+FROM maven:3.9.8-eclipse-temurin-21 AS build
+
+WORKDIR /app
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Run stage - using one of the alternatives
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+COPY --from=build /app/target/backend-0.0.1-SNAPSHOT.jar .
+
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/backend-0.0.1-SNAPSHOT.jar"]
 ```
 
-Ova naredba se mora pokrenuti prije `npm start`, jer frontend koristi `jwtDecode()` funkciju kako bi lokalno prikazao korisničke podatke (npr. ime i e-mail) nakon prijave putem Googlea.
+Ovaj Dockerfile koristi multi-stage build pristup. To znači da se aplikacija najprije gradi u jednom privremenom container-u (sa Mavenom), a zatim se rezultat (JAR datoteka) prenosi u drugi, manji container za pokretanje.
+Ukratko kompajlira kod i gradi JAR.
 
-### Pokretanje frontenda
+**Napomena:** Dockerfile je generiran korištenjem ChatGPT-a.
+**Datum pristupa:** 2025-11-8
+**Svrha:** Generiranje Dockerfile specifično prilagođenog mojoj Spring Boot aplikaciji.
 
-1. U terminalu idi u mapu `client`:
+  ## Konfiguracija `.env` datoteke (lokalno)
 
-   ```bash
-   cd client
-   ```
-2. Ako prvi put pokrećeš projekt, instaliraj sve ovisnosti:
+Za olakšanu konfiguraciju baze i frontenda kreirana je `.env` datoteka s lokalnim varijablama:
 
-   ```bash
-   npm install
-   ```
-3. Pokreni aplikaciju:
+```env
+DATASOURCE_URL=jdbc:postgresql://localhost:5432/BazaPROGI
+DATASOURCE_USER=postgres
+DATASOURCE_PASSWORD=bazepodataka
+FRONTEND_URL=http://localhost:3000
+```
 
-   ```bash
-   npm start
-   ```
-4. Frontend će se otvoriti u pregledniku na adresi **[http://localhost:3000/](http://localhost:3000/)**.
+Ove varijable se koriste prilikom pokretanja backenda i prilagodbe postavki za povezivanje na bazu i frontend.
 
----
+  ## Lokalno pokretanje na IntelliJ-u ##
 
-## Struktura backend dijela projekta
+Za lokalno pokretanje backenda na IntelliJ-u potrebno je ručno proslijediti env varijable. Zato što Spring Boot ne učitava automatski .env datoteke.
+To se radi na sljedeći način:
+* Otvori Run/Debug Configurations zatim "Edit Configurations..."
+* Pored Environmental variables kliknuti na "Browse for .env files and scripts"
+* Nađi .env datoteku koja se nalazi u projektu
+* Kliknuti "Apply" pa zatim "Run"
+  
+  ## Funkcija frontendUrl ##
 
-Backend je organiziran u sljedeće osnovne pakete:
+Varijabla `frontendUrl` služi za dinamičko dohvaćanje URL-a frontenda iz ili application.properties, tako da se CORS pravila automatski prilagode okruženju. Time backend dopušta zahtjeve samo s definirane frontend adrese.
 
-* **controller** – sadrži REST kontroler `PersonController` koji definira API rute.
-* **config** – sadrži konfiguraciju sigurnosti (`SecurityConfig`).
-* **model** – sadrži JPA entitet `Person` koji predstavlja korisnika u bazi.
-* **repository** – sadrži sučelje `PersonRepo` koje proširuje `JpaRepository` i omogućava komunikaciju s bazom podataka.
-
-Pojedinačne komponente sustava — controller, model i repository — već su detaljno opisane u dokumentu draftBaze.md. U ovom poglavlju naglasak je stavljen na implementacijski aspekt cjelokupnog backend sustava, s fokusom na sigurnosnu konfiguraciju, integraciju s Google OAuth2 autentifikacijom i način pokretanja aplikacije.
-
----
-
-## Person model (model/Person.java)
-
-### Funkcija
-
-Klasa `Person` predstavlja entitet korisnika u bazi podataka. Svaki red tablice `person` sadrži osnovne podatke o korisniku prijavljenom putem Google računa.
-
-### Kod i objašnjenje
+Koristi se u CORS konfiguraciji u funkciji `corsConfigurationSource` u klasi `SecurityConfig`:
 
 ```java
-@Entity
-@Table(name = "person")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class Person {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false, unique = true)
-    private String email;
-
-    @Column(nullable = false)
-    private boolean isAdmin;
-
-    @Column(nullable = false)
-    private boolean isUser;
-
-    @Column(nullable = false)
-    private boolean isOwner;
-
-    @Column(nullable = false)
-    private String name;
-
-    public Person(String email, boolean isAdmin, boolean isUser, boolean isOwner, String name) {
-        this.email = email;
-        this.isAdmin = isAdmin;
-        this.isUser = isUser;
-        this.isOwner = isOwner;
-        this.name = name;
-    }
-
-    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ApartmentReservation> apartmentReservations;
-
-    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RoomReservation> roomReservations;
-}
+config.setAllowedOrigins(List.of(frontendUrl));ž
 ```
 
-### Objašnjenje
+  ## application.properties ##
 
-Dodan je konstruktor koji omogućuje stvaranje instance klase `Person` bez potrebe za navođenjem ID-a (koji se automatski generira u bazi podataka).
-Koristi se kada se novi korisnik dodaje putem backend metode `addPerson()` u `PersonController` klasi.
+```application.properties
+spring.datasource.url=${DATASOURCE_URL}
+spring.datasource.username=${DATASOURCE_USER}
+spring.datasource.password=${DATASOURCE_PASSWORD}
 
-Parametri konstruktora predstavljaju osnovne atribute korisnika:
-
-* email — jedinstvena e-mail adresa korisnika dohvaćena iz Google JWT tokena,
-* isAdmin — označava ima li korisnik administratorske ovlasti,
-* isUser — označava je li korisnik registriran kao standardni korisnik,
-* isOwner — označava je li korisnik u ulozi vlasnika smještaja,
-* name — ime korisnika dohvaćeno iz Google JWT tokena.
-
-Ovaj konstruktor pojednostavljuje inicijalizaciju objekata prilikom registracije korisnika, omogućujući brzu i čitljivu izradu entiteta bez potrebe za dodatnim postavljanjem vrijednosti nakon stvaranja objekta.
+spring.profiles.include=docker
+frontend.url=${FRONTEND_URL}
+```
+`spring.profiles.include=docker`	Aktivira dodatni Spring profil naziva docker, što omogućuje da se određene postavke učitaju samo kada se koristi Docker okruženje.
+`frontend.url=${FRONTEND_URL}`	Postavlja URL frontend aplikacije. Vrijednost se ne upisuje ručno, već se čita iz environment varijable FRONTEND_URL 
+`spring.datasource.url=${DATASOURCE_URL}`	Definira URL baze podataka. Umjesto statičke vrijednosti koristi se environment varijabla DATASOURCE_URL 
+`spring.datasource.username=${DATASOURCE_USER}`	Korisničko ime za pristup bazi podataka, također preuzeto iz environment varijable.
+`spring.datasource.password=${DATASOURCE_PASSWORD}`	Lozinka za pristup bazi podataka, preuzeta iz environment varijable radi sigurnosti 
 
 ---
 
-## Person Controller (controller/PersonController.java)
+# Priprema frontenda #
 
-### Funkcija
+Kako bi frontend aplikacija znala s kojim backendom treba komunicirati, potrebno je dodati datoteku .env u frontend projekt s ovim sadržajem:
 
-`PersonController` je REST kontroler koji upravlja operacijama nad entitetom `Person`. Glavne funkcionalnosti:
-
-* Dohvat svih korisnika (`GET /allPersons`)
-* Dodavanje korisnika pri prijavi putem Google računa (`POST /addPerson`)
-* Dohvat korisnika prema ID-u (`GET /{id}`)
-* Brisanje korisnika (`DELETE /deletePerson/{id}`)
-
-### Kod i objašnjenje
-
-```java
-@RestController
-@CrossOrigin(origins = "http://localhost:3000")
-public class PersonController {
-
-    @Autowired
-    PersonRepo repo;
-
-    @GetMapping("/allPersons")
-    public List<Person> getAllPersons() {
-        return repo.findAll();
-    }
-
-    @PostMapping("/addPerson")
-    public ResponseEntity<?> addPerson(@AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getClaimAsString("email");
-        String name = jwt.getClaimAsString("name");
-
-        if (email == null) {
-            throw new RuntimeException("Invalid Google token: no email found.");
-        }
-
-        if (repo.findByEmail(email).isPresent()) {
-            return ResponseEntity.status(409).body("User already exists");
-        }
-
-        Person person = new Person(email, true, false, false, name);
-        repo.save(person);
-        return ResponseEntity.ok("User added successfully");
-    }
-
-    @GetMapping("/{id}")
-    public Optional<Person> getPersonById(@PathVariable Long id) {
-        return repo.findById(id);
-    }
-
-    @DeleteMapping("/deletePerson/{id}")
-    public void deletePerson(@PathVariable Long id) {
-        repo.deleteById(id);
-    }
-}
+```env
+REACT_APP_API_URL=https://room-rently-backend.onrender.com
 ```
 
-### Objašnjenje
+Za pozivanje backend API-ja bilo gdje u frontend aplikaciji moguće je koristiti:
+`${process.env.REACT_APP_API_URL}`
+Ova metoda dohvaća URL backenda iz .env datoteke, gdje je definiran parametar.
 
-U klasi `PersonController` promjenjena je metoda `addPerson()`;
-
-Ova metoda omogućuje dodavanje novog korisnika u bazu podataka nakon uspješne autentifikacije putem Google računa.
-Metoda koristi JWT token poslan iz frontenda (u Authorization zaglavlju HTTP zahtjeva) kako bi dohvatila podatke o korisniku.
-
-Detaljno objašnjenje:
- * `@PostMapping("/addPerson")` — definira REST endpoint koji prima POST zahtjeve na adresi /addPerson.
- * `@AuthenticationPrincipal Jwt jwt` — omogućuje Springu da automatski prepozna i dekodira Google JWT token te ga proslijedi metodi u obliku objekta Jwt.
- * `String email = jwt.getClaimAsString("email")` i `String name = jwt.getClaimAsString("name")` — dohvaćaju vrijednosti iz JWT tokena koje Google šalje nakon prijave (ime i e-mail korisnika).
- * U slučaju da token ne sadrži e-mail, baca se iznimka jer je e-mail obavezan podatak za registraciju.
- * Ako korisnik s istim e-mailom već postoji u bazi `(repo.findByEmail(email).isPresent())`, vraća se HTTP status 409 (Conflict) i poruka "User already exists".
- * Ako korisnik ne postoji, stvara se novi objekt klase Person pomoću konstruktora new Person(email, true, false, false, name) te se sprema u bazu putem `repo.save(person)`.
- * Nakon uspješnog dodavanja, backend vraća odgovor 200 OK s porukom "User added successfully".
- 
- Ova metoda čini ključnu poveznicu između frontend autentifikacije putem GoogleLogin komponente i backend baze podataka, čime omogućuje automatsko dodavanje korisnika prilikom njihove prve prijave.
+Nakon toga, backend se može pozivati korištenjem odgovarajućih HTTP metoda (GET, POST, PUT, DELETE, itd.).
+Primjer: fetch(`${process.env.REACT_APP_API_URL}/unit/all`);
 
 ---
 
-## PersonRepo (repository/PersonRepo.java)
+# Deployment backenda #
 
-### Funkcija
-`PersonRepo` sučelje omogućuje komunikaciju između backend aplikacije i baze podataka za entitet `Person`.
-To je sloj za pristup podacima koji koristi Spring Data JPA kako bi olakšao rad s bazom bez potrebe za pisanjem SQL upita.
+## Korak 1: Postavljanje Varijabli Okruženja ##
+Prije pakiranja aplikacije, potrebno je konfigurirati njen connection string i druge postavke. To radimo postavljanjem varijabli okruženja direktno u terminalu.
 
-### Kod i objašnjenje
-
-```java
-   package com.project.backend.repository;
-
-   import com.project.backend.model.Person;
-   import org.springframework.data.jpa.repository.JpaRepository;
-   import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-
-   import java.util.Optional;
-
-   @RepositoryRestResource(path = "person")
-   public interface PersonRepo extends JpaRepository<Person, Long> {
-      Optional<Person> findByEmail(String email);
-   }
-```
-### Objašnjenje
-
-`PersonRepo` je sučelje koje nasljeđuje `JpaRepository` i omogućuje standardne CRUD operacije (Create, Read, Update, Delete) nad entitetom Person.
-Dodavanjem metode `findByEmail(String email)` proširuje se funkcionalnost repozitorija kako bi omogućio pretragu korisnika prema njihovoj e-mail adresi.
-
----
-
-### Komunikacija s frontend dijelom (React GoogleLogin)
-
-U React komponenti `Navbar.jsx` koristi se komponenta `GoogleLogin` iz biblioteke `@react-oauth/google`. Nakon uspješne prijave, frontend dohvaća `credential` (JWT token) koji se šalje backendu:
-
-```jsx
-<GoogleLogin
-  onSuccess={async (credentialResponse) => {
-    try {
-      const idToken = credentialResponse.credential; // JWT ID token
-      if (!idToken) {
-        console.error("No ID token received from Google");
-        return;
-      }
-
-      try {
-        await axios.post(
-          "http://localhost:8080/addPerson",
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${idToken}`,
-            },
-          }
-        );
-        console.log("User successfully added to DB");
-      } catch (error) {
-        if (error.response && error.response.status === 409) {
-          console.warn("User already exists in database");
-        } else {
-          console.error("Error adding user to DB:", error);
-        }
-      }
-
-      const decoded = jwtDecode(idToken);
-      console.log("Decoded user:", decoded);
-
-      setUser(decoded);
-      localStorage.setItem("googleUser", JSON.stringify(decoded));
-    } catch (err) {
-      console.error("Error processing Google login:", err);
-    }
-  }}
-  onError={() => {
-    console.log("Login Failed");
-  }}
-/>
+```powershell
+$env:DATASOURCE_URL="jdbc:postgresql://localhost:5432/BazaPROGI"
+$env:DATASOURCE_USER="postgres"
+$env:DATASOURCE_PASSWORD="bazepodataka"
+$env:FRONTEND_URL="http://localhost:3000"
 ```
 
-### Objašnjenje
+## Korak 2: Pakiranje Aplikacije ##
+Sada kada je konfiguracija postavljena, aplikaciju trebamo pretvoriti u izvršni JAR fajl.
 
-1. Prijava — korisnik se autentificira putem Google računa.
-2. Dohvat tokena — Google vraća JWT token (idToken) koji sadrži podatke o korisniku (ime, e-mail, slika).
-3. Slanje backendu — token se šalje na POST /addPerson, gdje ga Spring Boot validira i sprema korisnika u bazu.
-4. Dekodiranje — frontend pomoću jwt-decode čita podatke iz tokena i sprema ih u localStorage.
-5. Rezultat — korisnik je prijavljen, a njegovi podaci su dostupni za prikaz u sučelju.
-
-Ovaj proces omogućuje sigurnu i brzu autentifikaciju korisnika te automatsku sinkronizaciju s backend bazom.
-
----
-
-## Security konfiguracija (config/SecurityConfig.java)
-
-### Funkcija
-
-`SecurityConfig` konfigurira pravila sigurnosti za REST API rute, onemogućava CSRF zaštitu (jer se koristi JWT) i omogućuje autentifikaciju putem Google OAuth2 JWT tokena.
-
-### Kod i objašnjenje
-
-```java
-@Configuration
-public class SecurityConfig {
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .csrf(csrf -> csrf.disable())
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/addPerson", "/deletePerson/**").authenticated()
-                .anyRequest().permitAll()
-            )
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
-
-        return http.build();
-    }
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-        config.setAllowCredentials(true);
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);
-        return source;
-    }
-}
+```powershell
+./mvnw package 
 ```
 
-### Objašnjenje sigurnosnih postavki
+Ova naredba pokreće Maven alat za upravljanje projektom. Preuzima sve potrebne biblioteke.
+Kompajlira Java kod i pakira ga u JAR fajl unutar target direktorija. Ovaj JAR fajl je samostalna, izvršna verzija vaše aplikacije.
 
-* **CSRF isključen** jer se koristi stateless autentifikacija putem JWT tokena.
-* **CORS konfiguracija** omogućava zahtjeve s frontenda (`http://localhost:3000`).
-* **Autorizacija ruta:**
+## Korak 3: Izrada Docker Slike ## 
+Sljedeći korak je umetanje naše aplikacije u "kontejner" pomoću Docker-a. Kontejner omogućuje da aplikacija radi dosljedno na bilo kojem računalu.
+Docker će slijediti upute u Dockerfileu, preuzeti službenu Java sliku, kopirati vaš JAR fajl unutar nje i konfigurirati je za pokretanje.
 
-  * `/addPerson` i `/deletePerson/**` zahtijevaju autentifikaciju.
-  * Sve ostale rute (`/allPersons`, `/id`) su javno dostupne.
-* **OAuth2 Resource Server konfiguracija:** omogućuje da backend validira Googleov JWT token poslan u `Authorization` zaglavlju.
-
-### JWT provjera
-
-Spring automatski validira JWT token pomoću Googleovog javnog ključa i, ako je token ispravan, omogućava pristup autentificiranim rutama.
-
-Dio koda za Spring Security konfiguraciju izrađen je uz pomoć **ChatGPT (OpenAI)**.
-**Datum pristupa:** 2025-10-31
-**Svrha:** Implementacija sigurnosne konfiguracije za backend sustav s OAuth2 autentifikacijom.
-
----
-
-## Datoteka application.properties
-
-U `src/main/resources/application.properties` potrebno je dodati sljedeću postavku kako bi Spring znao koristiti Googleov issuer URI prilikom provjere JWT tokena:
-
-```properties
-spring.security.oauth2.resourceserver.jwt.issuer-uri=https://accounts.google.com
+```powershell
+docker build -t demo-deployment .
 ```
 
-Ova postavka omogućuje Spring Securityju da automatski validira Google JWT tokene koristeći javne ključeve koje Google nudi na adresi `https://accounts.google.com`.
+## Korak 4: Dijeljenje Docker Slike na Docker Hubu ##
+Kako bismo aplikaciju mogli pokrenuti na serveru (npr. Render.com), potrebno je našu Docker sliku postaviti na javni registry.
+
+```powershell
+docker tag demo-deployment vase_dockerhub_ime/demo-deployment:latest
+```
+Zamijenite vase_dockerhub_ime sa svojim stvarnim Docker Hub korisničkim imenom.
+Sada je sliku moguće gurnuti na Docker Hub.
+
+```powershell
+docker push vase_dockerhub_ime/demo-deployment:latest
+```
+
+Ova naredba uploada označenu sliku na Docker Hub registry
+
+## Korak 5: Postavljanje na Render.com ##
+Sada kada je vaša slika na Docker Hubu, možete je pokrenuti na bilo kojem servisu koji podržava Docker, kao što je Render.
+ * Otvorite Render.com dashboard i kreirajte novu Web Service uslugu.
+ * Odaberite opciju "Deploy an existing image from a registry".
+ * U polje "Image URL" unesite putanju do vaše slike: vase_dockerhub_ime/demo-deployment:latest
+ * Render će preuzeti vašu sliku i pokrenuti je. Sada vam je backend aplikacija dostupna na javnoj URL adresi koju će vam Render dodijeliti.
 
 ---
 
-## Cjelokupni tijek autentifikacije (frontend ↔ backend)
+ # Deployment frontenda #
+Slijediti ove korake za uspješno postavljanje frontenda na Netlify i ažuriranje konfiguracije backenda aplikacije na Renderu.
 
-1. Korisnik klikne na **„Login with Google“** u `Navbar.jsx`.
-2. Google vraća `credential` (JWT token) nakon uspješne prijave.
-3. Frontend šalje `POST` zahtjev na `http://localhost:8080/addPerson` s JWT tokenom u zaglavlju:
+## Korak 1: Ažuriranje URL-a Backenda u Frontendu ##
+Prvo je potrebno reći frontend aplikaciji gdje se nalazi backend servis na Renderu.
+ * Otvorit .env datoteku u root direktoriju vašeg frontend projekta.
+ * Ažurirajte varijablu koja sadrži URL backend servisa:
+```env
+REACT_APP_API_URL=https://vas-backend-app.onrender.com
+```
+Frontend aplikacija mora znati točnu adresu backend servisa kako bi mogla slati zahtjeve za podacima.
 
-   ```http
-   Authorization: Bearer <JWT_TOKEN>
-   ```
-4. Backend (Spring Security) validira JWT token i dohvaća korisničke podatke (`email`, `name`).
-5. Ako korisnik ne postoji u bazi, stvara se novi zapis u tablici `person`.
-6. Ako korisnik već postoji, backend vraća HTTP status `409 Conflict`.
-7. Nakon toga, korisnik ostaje prijavljen u frontendu, a podaci se pohranjuju u `localStorage`.
+## Korak 2: Priprema Frontenda za Production ##
+Prije deploymenta, frontend aplikaciju trebamo pretvoriti u optimiziranu, production-ready verziju.
 
----
+```powershell
+cd client
+npm run build
+```
+npm run build - ova naredba:
+ * Optimizira JavaScript kod
+ * Kompajlira CSS i assets
+ * Kreira build direktorij sa statičkim fajlovima spremnima za serviranje
+ * Povećava performanse aplikacije za produkcijsko okruženje
 
-## Zaključak
+## Korak 3: Deployment Frontenda na Netlify ##
+ * Otvorite netlify.com i prijavite se
+ * Kliknite na "Add new site" → "Deploy manually"
+ * Učitajte build folder:
 
-Ovim backend dijelom projekta ostvarena je potpuna integracija između React frontenda i Spring Boot backenda putem Google OAuth2 prijave. Backend se brine za validaciju JWT tokena, kontrolu pristupa i pohranu korisnika u bazu podataka. Cjelokupna komunikacija osigurana je standardnim sigurnosnim mehanizmima, dok je frontend zadužen za vizualnu autentifikaciju i prikaz korisničkog sučelja.
+Netlify će automatski preuzeti i hostati statičke fajlove iz build direktorija
+Dobit ćete jedinstveni URL (npr. https://vas-app.netlify.app) gdje je vaš frontend sada dostupan
 
-Dio dokumentacije i objašnjenja koda izrađen je uz pomoć **ChatGPT (OpenAI)** za potrebe strukturiranja i pojašnjavanja Spring Security konfiguracije.<br>
-**Datum pristupa:** 2025-11-3<br>
-**Svrha:** Bolje formuliranje i jezično uređivanje teksta te objašnjenje funkcionalnosti backend sustava te integracija s Google OAuth2 autentifikacijom.
+## Korak 4: Ažuriranje Backenda na Renderu ##
+Sada kada je frontend deployan, trebamo reći backendu da dopusti zahtjeve s ove nove adrese.
+
+ * Otvorite vaš backend projekt na render.com
+ * U dashboardu pronađite "Environment Variables" sekciju
+ * Ažurirajte FRONTEND_URL varijablu: FRONTEND_URL=https://vas-app.netlify.app
+
+## Korak 5: Konfiguracija Environment Varijabli na Netlify ##
+Kako bi frontend znao gdje šaljati API zahtjeve, potrebno je postaviti backend URL kao environment varijablu.
+
+Na Netlify dashboardu, idite na:
+  * "Site settings" → "Environment variables"
+  * Dodajte novu varijablu:
+  REACT_APP_API_URL=https://room-rently-backend.onrender.com
+
+  Netlify će injicirati ovu varijablu u vašu frontend aplikaciju pri buildanju. Frontend će moći pristupiti ovoj varijabli kroz process.env.REACT_APP_API_URL. Ovo omogućava frontendu da dinamički prilagodi endpointove ovisno o okruženju.
+
+Dio dokumentacije i objašnjenja koda izrađen je uz pomoć **ChatGPT (OpenAI)** za potrebe strukturiranja i pojašnjavanja tijeka deploymenta projekta.<br>
+**Datum pristupa:** 2025-11-8<br>
+**Svrha:** Bolje formuliranje i jezično uređivanje teksta deploymenta projekta.
 
 Sav sadržaj dobiven uz pomoć ChatGPT-a je samostalno provjeren, analiziran i po potrebi izmijenjen od strane autora.<br>
 Alat nije korišten za generiranje cjelovitih dijelova rada bez nadzora, niti za donošenje zaključaka umjesto autora.<br>
