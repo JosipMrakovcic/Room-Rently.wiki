@@ -867,7 +867,7 @@ Mjenjamo neke stare dizajne i dodajemo nove.
 .cancel-btn {
   flex: 1;
   padding: 12px 0;
-  height: 46px; /* ✅ fiksna visina da budu identični */
+  height: 46px;
   border: none;
   border-radius: 10px;
   font-size: 16px;
@@ -877,7 +877,7 @@ Mjenjamo neke stare dizajne i dodajemo nove.
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1; /* ✅ sprječava različitu vertikalnu visinu */
+  line-height: 1; 
 }
 
 .submit-btn {
@@ -991,7 +991,6 @@ Na kraju mjenjamo return za admin dashboard jer smo morali mjenjati struktura zb
 ```
 return (
     <div className="admin-dashboard">
-      {/* Sidebar */}
       <aside className="sidebar">
         <h2>Admin Panel</h2>
         <button
@@ -1012,7 +1011,6 @@ return (
         </button>
       </aside>
 
-      {/* Main Content */}
       <main className="dashboard-content">
         {activeTab === "units" && (
           <section className="section-block">
@@ -1086,7 +1084,6 @@ export default AdminDashboard;
 ### RentalUnits.css
 Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
 ```
-/* ========== NOVO: LAYOUT ZA ADMIN DASHBOARD ========== */
 .admin-dashboard {
   display: flex;
   gap: 20px;
@@ -1095,7 +1092,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   padding: 20px;
 }
 
-/* Sidebar lijevo */
 .sidebar {
   width: 220px;
   background: #e8f4fd;
@@ -1151,7 +1147,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   background-color: #0056b3;
 }
 
-/* Glavni sadržaj desno */
 .dashboard-content {
   flex: 1;
   background: #fff;
@@ -1160,7 +1155,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   padding: 25px;
 }
 
-/* Sekcije unutar dashboarda */
 .section-block {
   background: #f9fcff;
   border-radius: 12px;
@@ -1175,7 +1169,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   text-align: left;
 }
 
-/* ========== TABLICA KORISNIKA ========== */
 .users-table {
   width: 100%;
   border-collapse: collapse;
@@ -1199,7 +1192,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   background-color: #f0faff;
 }
 
-/* Roli */
 .role-admin {
   color: #e74c3c;
   font-weight: bold;
@@ -1214,7 +1206,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   color: #2e8b57;
 }
 
-/* Gumbi unutar tablice korisnika */
 .user-actions {
   display: flex;
   justify-content: flex-end;
@@ -1235,7 +1226,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
 .delete-user-btn:hover {
   background-color: #b02a37;
 }
-/* ========== POPRAVLJEN STIL ZA RENTAL UNITS BLOK ========== */
 .rental-units-container {
   background: #f9fcff;
   border-radius: 12px;
@@ -1336,7 +1326,6 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
   background-color: #218838;
 }
 
-/* Header row with back button */
 .header-row {
   display: flex;
   justify-content: space-between;
@@ -1358,24 +1347,24 @@ Opet smo morali mjenjati stil stranice kako bi se posložilo sve ispravno.
 .back-button:hover {
   background-color: #0056b3;
 }
-/* ✅ Centriranje rental units unutar kontejnera */
+
 .rental-units-container .units-list {
-  justify-content: center; /* centrira sve jedinice */
+  justify-content: center; 
 }
 
 .unit-item {
-  flex: 0 1 280px; /* fiksna širina — izgled ujednačen */
+  flex: 0 1 280px; 
   margin: 6px;
 }
 
-/* Lagano poravnanje gumba ispod liste */
+
 .create-button {
   display: block;
-  margin: 25px auto 0 auto; /* centriran gumb */
-  width: 280px; /* isto kao jedinice */
+  margin: 25px auto 0 auto; 
+  width: 280px; 
 }
 
-/* Disable style for delete button */
+
 .disabled-btn {
   background-color: #ccc !important;
   color: #666 !important;
@@ -1476,7 +1465,7 @@ Samo dodajemo na kraju basic responzivnost
   }
 
   .sidebar h2 {
-    display: none; /* skriva naslov za manje ekrane */
+    display: none; 
   }
 
   .tab-btn {
