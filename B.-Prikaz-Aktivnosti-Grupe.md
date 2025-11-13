@@ -154,7 +154,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 |------------|:------:|:------:|:------:|:------:|:------:|:------:|
 | Upravljanje projektom | 50 | 0 | 0 | 0 | 0 | 0 | 
 | Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
-| Funkcionalni zahtjevi | 0 | 3 | 3 | 3 | 3 | 0 | 
+| Funkcionalni zahtjevi | 2 | 3 | 3 | 3 | 3 | 0 | 
 | Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
 | Dijagram obrazaca | 3 | 0 | 0 | 3 | 0 | 0 | 
 | Sekvencijski dijagrami | 0 | 0 | 3 | 0 | 0 | 0 | 
