@@ -154,27 +154,27 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 |------------|:------:|:------:|:------:|:------:|:------:|:------:|
 | Upravljanje projektom | 50 | 0 | 0 | 0 | 0 | 0 | 
 | Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
-| Funkcionalni zahtjevi | 0 | 3 | 0 | 0 | 0 | 0 | 
-| Opis pojedinih obrazaca | 4 | 0 | 0 | 0 | 0 | 0 | 
-| Dijagram obrazaca | 3 | 0 | 0 | 0 | 0 | 0 | 
+| Funkcionalni zahtjevi | 0 | 3 | 3 | 3 | 3 | 0 | 
+| Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
+| Dijagram obrazaca | 3 | 0 | 0 | 3 | 0 | 0 | 
 | Sekvencijski dijagrami | 0 | 0 | 3 | 0 | 0 | 0 | 
 | Opis ostalih zahtjeva | 1 | 2 | 2 | 0 | 0 | 0 | 
-| Arhitektura i dizajn sustava | 1 | 2 | 0 | 0 | 0 | 0 |
-| Baza podataka | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Dijagram razreda | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Arhitektura i dizajn sustava | 1 | 2 | 0 | 2 | 0 | 0 |
+| Baza podataka | 0 | 0 | 0 | 5 | 0 | 0 | 
+| Dijagram razreda | 0 | 0 | 2 | 2 | 0 | 0 | 
 | Dijagram stanja | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram aktivnosti | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram komponenti | 0 | 2 | 0 | 0 | 0 | 0 | 
 | Korištene tehnologije i alati | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Ispitivanje programskog rješenja | 3 | 2 | 0 | 0 | 0 | 0 | 
+| Ispitivanje programskog rješenja | 3 | 2 | 0 | 2 | 0 | 0 | 
 | Dijagram razmještaja | 0 | 1 | 1 | 0 | 0 | 0 | 
-| Upute za puštanje u pogon | 4 | 23 | 73 | 0 | 0 | 0 | 
+| Upute za puštanje u pogon | 4 | 23 | 73 | 18 | 0 | 0 | 
 | Dnevnik sastajanja | 7 | 0 | 0 | 0 | 0 | 0 | 
 | Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Popis literature | 0 | 1 | 0 | 0 | 0 | 0 | 
+| Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Izrada početne stranice | 0 | 20 | 0 | 0 | 0 | 0 | 
-| Izrada baze podataka | 0 | 0 | 0 | 0 | 0 | 0 |
-| Spajanje s bazom podataka | 2 | 0 | 0 | 0 | 0 | 0 | 
+| Izrada baze podataka | 0 | 0 | 0 | 28 | 0 | 0 |
+| Spajanje s bazom podataka | 2 | 0 | 0 | 5 | 5 | 0 | 
 | Izrada prezentacije | 12 | 0 | 0 | 0 | 0 | 0 | 
 | Frontend | 8 | 97 | 0 | 0 | 0 | 0 |
 | Backend | 8 | 0 | 0 | 0 | 0 | 0 |
