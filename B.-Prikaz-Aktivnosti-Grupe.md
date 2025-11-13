@@ -152,7 +152,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 
 | Aktivnost | Josip Mrakovčić | Jakov Zekić | Karlo Živković | Noa Rešetar | Mateo Cerčić | Nino Strčić | 
 |------------|:------:|:------:|:------:|:------:|:------:|:------:|
-| Upravljanje projektom | 50 | 0 | 0 | 0 | 0 | 0 | 
+| Upravljanje projektom | 50 | 0 | 0 | 0 | 0 | 0.001 | 
 | Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
 | Funkcionalni zahtjevi | 2 | 3 | 3 | 3 | 3 | 0 | 
 | Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
