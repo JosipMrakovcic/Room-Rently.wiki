@@ -157,7 +157,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Funkcionalni zahtjevi | 2 | 3 | 3 | 3 | 3 | 0 | 
 | Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
 | Dijagram obrazaca | 3 | 0 | 0 | 3 | 0 | 0 | 
-| Sekvencijski dijagrami | 0 | 0 | 3 | 0 | 0 | 0 | 
+| Sekvencijski dijagrami | 0 | 0 | 3 | 0 | 3 | 0 | 
 | Opis ostalih zahtjeva | 1 | 2 | 2 | 0 | 0 | 0 | 
 | Arhitektura i dizajn sustava | 1 | 2 | 0 | 2 | 0 | 0 |
 | Baza podataka | 0 | 0 | 0 | 5 | 0 | 0 | 
