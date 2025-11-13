@@ -168,7 +168,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Korištene tehnologije i alati | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Ispitivanje programskog rješenja | 3 | 2 | 0 | 2 | 0 | 0 | 
 | Dijagram razmještaja | 0 | 1 | 1 | 0 | 0 | 0 | 
-| Upute za puštanje u pogon | 4 | 23 | 73 | 18 | 0 | 0 | 
+| Upute za puštanje u pogon | 4 | 23 | 73 | 18 | 8 | 0 | 
 | Dnevnik sastajanja | 7 | 0 | 0 | 0 | 0 | 0 | 
 | Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 
@@ -177,6 +177,6 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Spajanje s bazom podataka | 2 | 0 | 0 | 5 | 5 | 0 | 
 | Izrada prezentacije | 12 | 0 | 0 | 0 | 0 | 0 | 
 | Frontend | 8 | 97 | 0 | 0 | 0 | 0 |
-| Backend | 8 | 0 | 0 | 0 | 0 | 0 |
-| Hostanje na Cloud | 4 | 0 | 0 | 0 | 0 | 0 |
+| Backend | 8 | 0 | 0 | 0 | 24 | 0 |
+| Hostanje na Cloud | 4 | 0 | 0 | 0 | 6 | 0 |
 
