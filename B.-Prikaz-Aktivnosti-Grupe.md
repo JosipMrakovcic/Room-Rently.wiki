@@ -143,3 +143,45 @@ Odgovor: Vođa dodjeljuje bodove nakon prve predaje prototipa (prije međuispita
 - trebate danas napraviti dijagrame koji su vam dodjeljeni na Trello stranici
 - provjerite sve dokumentacije
 - zapišite vrijeme uloženo i datume kad je napravljeno
+
+# Tablica aktivnosti
+
+**Napomena:**  
+Doprinosi u aktivnostima navedeni su u satima po članovima grupe po aktivnosti.  
+Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
+
+| Aktivnost | Josip Mrakovčić | Jakov Zekić | Karlo Živković | Noa Rešetar | Mateo Cerčić | Nino Strčić | Ukupno (h) |
+|------------|:------:|:------:|:------:|:------:|:------:|:------:|:-----------:|
+| Upravljanje projektom | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Opis projektnog zadatka | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Funkcionalni zahtjevi | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Opis pojedinih obrazaca | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram obrazaca | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sekvencijski dijagrami | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Opis ostalih zahtjeva | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Arhitektura i dizajn sustava | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Baza podataka | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram razreda | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram stanja | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram aktivnosti | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram komponenti | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Korištene tehnologije i alati | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ispitivanje programskog rješenja | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dijagram razmještaja | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Upute za puštanje u pogon | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dnevnik sastajanja | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Izrada početne stranice | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Izrada baze podataka | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Spajanje s bazom podataka | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Izrada prezentacije | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Ukupno sati po članu:**  
+- Član 1: 0  
+- Član 2: 0  
+- Član 3: 0  
+- Član 4: 0  
+- Član 5: 0  
+- Član 6: 0
+
