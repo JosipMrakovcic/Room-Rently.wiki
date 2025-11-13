@@ -169,7 +169,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Ispitivanje programskog rješenja | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram razmještaja | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Upute za puštanje u pogon | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Dnevnik sastajanja | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Dnevnik sastajanja | 7 | 0 | 0 | 0 | 0 | 0 | 
 | Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Izrada početne stranice | 0 | 0 | 0 | 0 | 0 | 0 | 
@@ -178,10 +178,10 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Izrada prezentacije | 0 | 0 | 0 | 0 | 0 | 0 | 
 
 **Ukupno sati po članu:**  
-- Član 1: 0  
-- Član 2: 0  
-- Član 3: 0  
-- Član 4: 0  
-- Član 5: 0  
-- Član 6: 0
+- Josip Mrakovčić: 7 
+- Jakov Zekić: 0  
+- Karlo Živković: 0  
+- Noa Rešetar: 0  
+- Mateo Cerčić: 0  
+- Nino Strčić: 0
 
