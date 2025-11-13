@@ -152,14 +152,14 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 
 | Aktivnost | Josip Mrakovčić | Jakov Zekić | Karlo Živković | Noa Rešetar | Mateo Cerčić | Nino Strčić | 
 |------------|:------:|:------:|:------:|:------:|:------:|:------:|
-| Upravljanje projektom | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Opis projektnog zadatka | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Upravljanje projektom | 30 | 0 | 0 | 0 | 0 | 0 | 
+| Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
 | Funkcionalni zahtjevi | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Opis pojedinih obrazaca | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Dijagram obrazaca | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Opis pojedinih obrazaca | 4 | 0 | 0 | 0 | 0 | 0 | 
+| Dijagram obrazaca | 3 | 0 | 0 | 0 | 0 | 0 | 
 | Sekvencijski dijagrami | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Opis ostalih zahtjeva | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Arhitektura i dizajn sustava | 0 | 0 | 0 | 0 | 0 | 0 |
+| Opis ostalih zahtjeva | 1 | 0 | 0 | 0 | 0 | 0 | 
+| Arhitektura i dizajn sustava | 1 | 0 | 0 | 0 | 0 | 0 |
 | Baza podataka | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram razreda | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram stanja | 0 | 0 | 0 | 0 | 0 | 0 | 
@@ -168,17 +168,19 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Korištene tehnologije i alati | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Ispitivanje programskog rješenja | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Dijagram razmještaja | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Upute za puštanje u pogon | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Upute za puštanje u pogon | 1 | 0 | 0 | 0 | 0 | 0 | 
 | Dnevnik sastajanja | 7 | 0 | 0 | 0 | 0 | 0 | 
 | Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Izrada početne stranice | 0 | 0 | 0 | 0 | 0 | 0 | 
 | Izrada baze podataka | 0 | 0 | 0 | 0 | 0 | 0 |
-| Spajanje s bazom podataka | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Spajanje s bazom podataka | 2 | 0 | 0 | 0 | 0 | 0 | 
 | Izrada prezentacije | 0 | 0 | 0 | 0 | 0 | 0 | 
-
+| Frontend | 8 | 0 | 0 | 0 | 0 | 0 |
+| Backend | 8 | 0 | 0 | 0 | 0 | 0 |
+| Hostanje na Cloud | 4 | 0 | 0 | 0 | 0 | 0 |
 **Ukupno sati po članu:**  
-- Josip Mrakovčić: 7 
+- Josip Mrakovčić: 70 
 - Jakov Zekić: 0  
 - Karlo Živković: 0  
 - Noa Rešetar: 0  
