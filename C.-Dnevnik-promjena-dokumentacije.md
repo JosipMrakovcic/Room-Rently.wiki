@@ -25,5 +25,9 @@ Svrha je praćenje napretka svake promjene na temelju njezina preispitivanja, od
 Kvalitetan dnevnik promjena sadrži i datum promjene te procjenu njezina utjecaja na projekt u smislu rizika, vremena i troškova.  
 Promjene su vidljive svim dionicima projekta. U povijest se uključuju i odbačene promjene.
 
-**Zašto?**  
-Radi olakšanog praćenja svim ključnim dionicima projekta.
+### Praćenje promjena
+
+Sve navedene promjene mogu se detaljno pratiti kroz **povijest revizija (Revisions)** svakog pojedinog Wiki dokumenta.  
+GitHub automatski evidentira svaku izmjenu zajedno s autorom, datumom i pripadajućim commit ID-em, čime se omogućuje jasan uvid u tijek razvoja dokumentacije.  
+Pregledom revizija na svakom Wiki pageu dionicima je olakšano praćenje svih izmjena, kao i razumijevanje njihovog utjecaja na projekt — uključujući rizike, vrijeme i troškove.  
+Na taj način osigurava se potpuna transparentnost i mogućnost praćenja kompletne povijesti izmjena sve do revizije **1.0**.
