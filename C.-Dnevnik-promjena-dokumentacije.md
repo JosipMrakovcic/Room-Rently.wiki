@@ -9,7 +9,7 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 0.2  | Kreirana Home stranica i prvi sadržaj | Josip Mrakovčić | 10.10.–20.10.2025
 0.3  | Dodana poglavlja: 1. Opis projektnog zadatka, 2. Analiza zahtjeva | Josip Mrakovčić | 20.10.–25.10.2025
 0.4  | Kreirana početna verzija poglavlja 3. Specifikacija zahtjeva sustava | Josip Mrakovčić | 24.10.2025
-0.5  | Višestruka ažuriranja Home, 1. Zadatak, 2. Analiza zahtjeva | Josip Mrakovčić | 24.10.–31.10.2025
+0.5  | Višestruka ažuriranja Home, 1. Opis projektnog zadatka, 2. Analiza zahtjeva | Josip Mrakovčić | 24.10.–31.10.2025
 0.6  | Kreirana početna verzija poglavlja 4. Arhitektura sustava | Josip Mrakovčić | 30.10.2025
 0.7  | Ažuriranja pogl. 3 i 4 – više iteracija | Josip / Karlo / Noa / Jakov | 31.10.–07.11.2025
 0.8  | Kreirani dokumenti implementacije: Backend, Frontend, Baza podataka, FullStack | Josip / Mateo / Noa / Jakov | 24.10.–07.11.2025
