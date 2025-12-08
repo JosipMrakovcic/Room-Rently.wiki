@@ -4468,6 +4468,13 @@ Upit korišten za dobivanje komponente jsx-a te CSS-a je dobiven upitom koj se n
 **Datum pristupa:** 2025-11-5 
 **Svrha:** Izrada osnovne stranice te CSS-a.
 
+
+
+---
+
+
+
+
 # Drugi ciklus 
 
 ## Početne instalacije
