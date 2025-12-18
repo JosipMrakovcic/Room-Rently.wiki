@@ -12,8 +12,8 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 0.5  | Višestruka ažuriranja Home, 1. Opis projektnog zadatka, 2. Analiza zahtjeva | Josip Mrakovčić | 24.10.–31.10.2025
 0.6  | Kreirana početna verzija poglavlja 4. Arhitektura sustava | Josip Mrakovčić | 30.10.2025
 0.7  | Ažuriranja pogl. 3 i 4 – više iteracija | Josip / Karlo / Noa / Jakov | 31.10.–07.11.2025
-0.8  | Kreirani dokumenti implementacije: Backend, Frontend, Baza podataka, FullStack | Josip / Mateo / Noa / Jakov | 24.10.–07.11.2025
-0.9  | Intenzivna ažuriranja implementacijskih poglavlja (Backend, Frontend, Baza, FullStack) – veliki broj nadogradnji | Mateo / Jakov / Noa / Josip | 07.11.–14.11.2025
+0.8  | Kreirani dokumenti implementacije: Backend, Frontend, Baza podataka, FullStack | Josip / Mateo / Noa / Jakov / Karlp | 24.10.–07.11.2025
+0.9  | Intenzivna ažuriranja implementacijskih poglavlja (Backend, Frontend, Baza, FullStack) – veliki broj nadogradnji | Mateo / Jakov / Noa / Josip / Karlo | 07.11.–14.11.2025
 0.95 | Dodana „Dokumentacija o objavljivanju aplikacije na javnom poslužitelju“ i višestruka ažuriranja | Mateo / Josip | 07.11.–11.11.2025
 1.0  | Finalna konsolidacija svih wiki stranica, uređivanje strukture i priprema dokumentacije za predaju | Svi članovi tima | 14.11.2025
 
