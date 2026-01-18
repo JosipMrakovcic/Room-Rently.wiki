@@ -204,6 +204,8 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Backend | 60 | 0 | 0 | 15 | 40 | 0 |
 | Hostanje na Cloud | 16 | 0 | 0 | 0 | 7 | 0 |
 
+---
+
 # Dijagrami pregleda promjena
 
 Vizualni pregled doprinosa i dinamike rada članova tima vidljiv je u sljedećim dijagramima, koji su izvučeni iz GitHub Contributors statistike.
