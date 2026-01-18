@@ -176,31 +176,34 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 
 | Aktivnost | Josip Mrakovčić | Jakov Zekić | Karlo Živković | Noa Rešetar | Mateo Cerčić | Nino Strčić | 
 |------------|:------:|:------:|:------:|:------:|:------:|:------:|
-| Upravljanje projektom | 50 | 0 | 0 | 0 | 0 | 0.001 | 
+| Upravljanje projektom | 70| 0 | 0 | 0 | 0 | 0.001 | 
 | Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
 | Funkcionalni zahtjevi | 2 | 3 | 3 | 3 | 3 | 0 | 
 | Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
 | Dijagram obrazaca | 3 | 0 | 0 | 3 | 0 | 0 | 
-| Sekvencijski dijagrami | 0 | 0 | 3 | 0 | 3 | 0 | 
+| Sekvencijski dijagrami | 0 | 0 | 4 | 0 | 3 | 1 | 
 | Opis ostalih zahtjeva | 1 | 2 | 2 | 0 | 0 | 0 | 
-| Arhitektura i dizajn sustava | 1 | 2 | 0 | 2 | 0 | 0 |
-| Baza podataka | 0 | 0 | 0 | 5 | 0 | 0 | 
+| Arhitektura i dizajn sustava | 2 | 3 | 3 | 2 | 0 | 0 |
+| Baza podataka | 0 | 0 | 0 | 20 | 0 | 0 | 
 | Dijagram razreda | 0 | 0 | 2 | 2 | 0 | 0 | 
-| Dijagram stanja | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Dijagram aktivnosti | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Dijagram komponenti | 0 | 2 | 0 | 0 | 0 | 0 | 
-| Korištene tehnologije i alati | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Ispitivanje programskog rješenja | 3 | 2 | 0 | 2 | 0 | 0 | 
-| Dijagram razmještaja | 0 | 1 | 1 | 0 | 0 | 0 | 
-| Upute za puštanje u pogon | 4 | 23 | 73 | 18 | 8 | 0 | 
-| Dnevnik sastajanja | 7 | 0 | 0 | 0 | 0 | 0 | 
-| Zaključak i budući rad | 0 | 0 | 0 | 0 | 0 | 0 | 
-| Popis literature | 0 | 0 | 0 | 0 | 0 | 0 | 
+| Dijagram stanja | 0 | 0 | 3 | 0 | 0 | 0 | 
+| Dijagram aktivnosti | 0 | 0 | 6 | 0 | 0 | 0 | 
+| Dijagram komponenti | 0 | 6 | 0 | 0 | 0 | 0 | 
+| Korištene tehnologije i alati | 1 | 0 | 0 | 2 | 2 | 0 | 
+| Ispitivanje programskog rješenja | 10 | 4 | 12 | 2 | 12 | 0 | 
+| Dijagram razmještaja | 0 | 3 | 1 | 0 | 0 | 0 | 
+| Upute za puštanje u pogon | 10 | 30 | 83 | 18 | 25 | 0 | 
+| Dnevnik sastajanja | 7 | 2 | 0 | 0 | 0 | 0 | 
+| Zaključak i budući rad | 0 | 2 | 0 | 0 | 0 | 0 | 
+| Popis literature | 1 | 1 | 1 | 1 | 1 | 0 | 
 | Izrada početne stranice | 0 | 20 | 0 | 0 | 0 | 0 | 
-| Izrada baze podataka | 0 | 0 | 0 | 28 | 0 | 0 |
-| Spajanje s bazom podataka | 2 | 0 | 0 | 5 | 5 | 0 | 
+| Izrada baze podataka | 0 | 0 | 0 | 35| 0 | 0 |
+| Spajanje s bazom podataka | 6 | 0 | 0 | 5 | 5 | 0 | 
 | Izrada prezentacije | 12 | 0 | 0 | 0 | 0 | 0 | 
-| Frontend | 8 | 97 | 11 | 0 | 0 | 0 |
-| Backend | 8 | 0 | 0 | 0 | 24 | 0 |
-| Hostanje na Cloud | 4 | 0 | 0 | 0 | 6 | 0 |
+| Frontend | 20 | 109 | 12| 2 | 15 | 0 |
+| Backend | 60 | 0 | 0 | 15 | 40 | 0 |
+| Hostanje na Cloud | 16 | 0 | 0 | 0 | 7 | 0 |
+
+# Dijagrami pregleda promjena
+
 
