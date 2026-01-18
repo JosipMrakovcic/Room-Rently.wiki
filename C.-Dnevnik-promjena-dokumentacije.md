@@ -29,8 +29,9 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 1.11 | Ispitivanje sustava |  Karlo Živković , Mateo Cerčić | 10.1.-19.1.2026
 1.12 |  Zaključak i budući rad |  Jakov Zekić | 19.1.2026
 1.13 | Ključni izazovi i rješenja |  Jakov Zekić | 19.1.2026
-1.14 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
-1.15 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
+1.14 | Dijagrami pregleda promjena |  Jakov Zekić | 19.1.2026
+1.15 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
+1.16 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
 --- 
 
 Evidencija promjena sadrži popis promjena izvršenih tijekom cijelog životnog trajanja dokumentacije.  
