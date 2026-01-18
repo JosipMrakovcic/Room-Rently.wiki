@@ -206,4 +206,6 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 
 # Dijagrami pregleda promjena
 
+Vizualni pregled doprinosa i dinamike rada članova tima vidljiv je u sljedećim dijagramima, koji su izvučeni iz GitHub Contributors statistike.
+
 
