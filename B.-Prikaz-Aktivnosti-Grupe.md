@@ -144,6 +144,30 @@ Odgovor: Vođa dodjeljuje bodove nakon prve predaje prototipa (prije međuispita
 - provjerite sve dokumentacije
 - zapišite vrijeme uloženo i datume kad je napravljeno
 
+---Zapisnik 17.12.2025.---
+
+- diskutiranje napravljenog projekta do sada
+- ako je rupa u danu npr petak i subota
+- Potrebno popraviti greške oko datuma rezervacije da nema preklapanja
+- Potrebno dodati funkcionalnlst izmjene imena za hotel i prikaz imena glavnog hotela
+- Sobe su tipa i imaju od a101 do a110, nama su sada apartmani i sobe poput a101 a102 svaka za sebe što može biti nepregledno, to je optimiranje koje piše u zadatku, da biraš tip A zgrada i da te on automatski smjesti u onaj najpovoljniji čisti ili slično.
+- Tipske sobe npr A zgrada i onda prikaze broj primjerice 12 soba i onda te raspoređuje po nekakovom redu.
+- Dodati xml u izvoz statistike i rezervacija
+- Implementirati pdf confirmationa na mail
+- Potrbeno spremati slike u bazu
+
+---Zapisnik 14.1.2026.---
+
+-Diskutiranje napravljenog projekta
+potrebno za napraviti:
+
+* Dokumentaciju dovršiti
+* aplikaciju pohraniti na github
+* Power point napraviti po templateu 
+* Potrebno napraviti 6 testiranja komponenti, 4 za cijeli sustav. 
+* Potrebno dokumentirati testiranja. 
+* Pdf staviti na točan path
+
 # Tablica aktivnosti
 
 **Napomena:**  
