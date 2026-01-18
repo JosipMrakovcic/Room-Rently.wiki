@@ -32,6 +32,7 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 1.14 | Dijagrami pregleda promjena |  Jakov Zekić | 19.1.2026
 1.15 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
 1.16 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
+2.0  | Finalna konsolidacija svih wiki stranica, uređivanje strukture i priprema dokumentacije za predaju | Svi članovi tima | 22.1.2026
 --- 
 
 Evidencija promjena sadrži popis promjena izvršenih tijekom cijelog životnog trajanja dokumentacije.  
