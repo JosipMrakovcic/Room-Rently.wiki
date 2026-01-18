@@ -209,8 +209,11 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 Vizualni pregled doprinosa i dinamike rada članova tima vidljiv je u sljedećim dijagramima, koji su izvučeni iz GitHub Contributors statistike.
 
 ![Commits over time](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/commitsovertime.png)
+<br>
 ![JM](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/JMcommits.png)
+<br>
 ![JZ](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/JZcommits.png)
+<br>
 ![KŽ](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/KZcommits.png)
 ![MC](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/MCcommits.png)
 ![NR](https://github.com/JosipMrakovcic/Room-Rently/blob/fa185152e4c4d5392e83e639cfa1461480223443/Dokumentacija/Dijagrami/Slike/NRcommits.png)
