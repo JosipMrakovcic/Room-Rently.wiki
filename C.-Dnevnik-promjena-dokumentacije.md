@@ -16,9 +16,22 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 0.9  | Intenzivna ažuriranja implementacijskih poglavlja (Backend, Frontend, Baza, FullStack) – veliki broj nadogradnji | Mateo / Jakov / Noa / Josip / Karlo | 07.11.–14.11.2025
 0.95 | Dodana „Dokumentacija o objavljivanju aplikacije na javnom poslužitelju“ i višestruka ažuriranja | Mateo / Josip | 07.11.–11.11.2025
 1.0  | Finalna konsolidacija svih wiki stranica, uređivanje strukture i priprema dokumentacije za predaju | Svi članovi tima | 14.11.2025
-
-
----
+1.1  | Dijagram stanja | Karlo Živković | 19.12.2025
+1.2  | Dijagram aktivnosti | Karlo Živković | 20.12.2025
+1.3  | Arhitektura komponenata i razmještaja |  Karlo Živković , Mateo Cerčić, Noa Rešetar, Jakov Zekić | 20.12.2025
+1.4  | Tehnologije za implementaciju aplikacije | Mateo Cerčić  | 20.12.2025
+1.5  | Ispitivanje programskog rješenja | Mateo Cerčić, Karlo Živković  | 21.12-29.12.2025
+1.6  | Promjena strukture dokumentacije za drugu reviziju |  Karlo Živković  | 4.1.2026
+1.7  | Ažuriranje informacija dokumentacije za drugu reviziju |  Karlo Živković , Mateo Cerčić, Noa Rešetar, Jakov Zekić | 4.1.-17.1.2026
+1.8  | Ažuriranje Arhitektura komponenata i razmještaja  | Jakov Zekić | 18.1.2026
+1.9  | Ažuriranje dijagrama stanja |  Karlo Živković  |  18.1.2026
+1.10 | Ažuriranje dijagrama aktivnosti |  Karlo Živković  |  18.1.2026
+1.11 | Ispitivanje sustava |  Karlo Živković , Mateo Cerčić | 10.1.-19.1.2026
+1.12 |  Zaključak i budući rad |  Jakov Zekić | 19.1.2026
+1.13 | Ključni izazovi i rješenja |  Jakov Zekić | 19.1.2026
+1.14 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
+1.15 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
+--- 
 
 Evidencija promjena sadrži popis promjena izvršenih tijekom cijelog životnog trajanja dokumentacije.  
 Svrha je praćenje napretka svake promjene na temelju njezina preispitivanja, odobrenja (ili odbijanja), provedbe i zaključenja.  
