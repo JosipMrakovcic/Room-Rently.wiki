@@ -188,7 +188,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Dijagram razreda | 0 | 0 | 2 | 2 | 0 | 0 | 
 | Dijagram stanja | 0 | 0 | 3 | 0 | 0 | 0 | 
 | Dijagram aktivnosti | 0 | 0 | 6 | 0 | 0 | 0 | 
-| Dijagram komponenti | 0 | 6 | 0 | 0 | 0 | 0 | 
+| Dijagram komponenti | 0 | 6 | 1 | 0 | 0 | 0 | 
 | Korištene tehnologije i alati | 1 | 0 | 0 | 2 | 2 | 0 | 
 | Ispitivanje programskog rješenja | 10 | 4 | 12 | 2 | 12 | 0 | 
 | Dijagram razmještaja | 0 | 3 | 1 | 0 | 0 | 0 | 
