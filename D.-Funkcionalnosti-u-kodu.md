@@ -281,6 +281,9 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 **Onemogućavanje zaštite**: CSRF zaštita je isključena (`csrf.disable()`) jer se aplikacija oslanja na JWT tokene u `Authorization` headeru. Budući da se autentifikacija ne vrši putem automatskih kolačića (cookies) preglednika, rizik od CSRF napada je eliminiran samim dizajnom komunikacije.
 
+---
+---
+
 ## Kontroleri poslovne logike
 
 Ovaj dio sustava upravlja komunikacijom između frontenda i baze podataka, provodi sigurnosne provjere te izvršava kompleksne poslovne procese poput obrade slika i automatizacije rezervacija.
@@ -347,6 +350,9 @@ Backend izračunava zauzetost u realnom vremenu:
 * Automatski postavlja status na `Completed`.
 * Ovime se omogućuje korisnicima da daju recenzije bez ručne intervencije vlasnika, čime se održava dinamika platforme.
 
+---
+---
+
 ## DTO sloj (Data Transfer Objects)
 
 DTO komponente služe kao lagani omotači za podatke koji se šalju između frontenda i backenda. Njihova glavna svrha je optimizacija prometa (slanje samo potrebnih polja) i sigurnost (skrivanje internih struktura baze podataka).
@@ -391,6 +397,9 @@ DTO komponente služe kao lagani omotači za podatke koji se šalju između fron
 **Enkapsulacija logike**: `ReservationRequest` prima listu stringova za pogodnosti, koju backend kasnije u kontroleru spaja (`String.join`) i sprema u bazu. Ovakav pristup odvaja način na koji frontend šalje podatke (kao niz) od načina na koji ih baza pohranjuje (kao tekstualni niz).
 
 **Dosljednost imenovanja**: Iako Java koristi standardno imenovanje (npr. `isApartment`), DTO-ovi su prilagođeni (`apartment`) kako bi serijalizacija u JSON bila što prirodnija za JavaScript i React na frontendu, izbjegavajući potencijalne probleme s "is" prefiksima u nekim JSON parserima.
+
+---
+---
 
 ## Modeli podataka (Database Entities)
 
@@ -437,6 +446,9 @@ Modeli predstavljaju srce aplikacije i preslikavaju se izravno u tablice baze po
 
 **Custom Column Definitions**: Polja poput `mainDescContent` ili `selectedAmenities` koriste `columnDefinition = "text"`. To omogućuje spremanje dugačkih tekstova i opisa koji nadilaze standardno ograničenje od 255 znakova koje nudi obični `String` tip u bazama podataka.
 
+---
+---
+
 ## Repozitorij sloj (Data Access Layer)
 
 Repozitoriji su "mozak" baze podataka. Ovdje se definiraju kompleksni SQL i JPQL upiti koji omogućuju da sustav bude brz i efikasan, čak i kod zahtjevnih operacija poput filtriranja dostupnosti po datumima.
@@ -480,6 +492,9 @@ Repozitoriji su "mozak" baze podataka. Ovdje se definiraju kompleksni SQL i JPQL
 **Native SQL za statistiku**: Upit `refreshUnitRating` je napisan u nativnom SQL-u (`nativeQuery = true`) jer mora raditi s agregacijskim funkcijama (`AVG`, `COALESCE`) i `DOUBLE PRECISION` tipovima podataka, što osigurava maksimalnu preciznost ocjena od 1.0 do 10.0.
 
 **Transactional Safety**: Sve operacije koje mijenjaju podatke (poput `refreshUnitRating`) označene su s `@Modifying` i `@Transactional`, što garantira da će baza ostati u konzistentnom stanju čak i ako dođe do prekida u mreži tijekom izvođenja upita.
+
+---
+---
 
 ## Servisni sloj (Business Logic & External Integrations)
 
