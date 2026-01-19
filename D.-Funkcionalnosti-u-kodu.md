@@ -13,12 +13,12 @@
 
 /hotels/:id (Detalji smještaja): Dinamička ruta (Hotel) koja prikazuje sve detalje, galeriju i mogućnost rezervacije za točno određenu jedinicu (identificiranu preko id).
 
-👤 ### Korisničke rute (Za prijavljene goste)
+### Korisničke rute (Za prijavljene goste)
 Rute namijenjene onima koji koriste sustav za rezervacije:
 
 /booked-reservations (Moje rezervacije): Prikaz svih rezervacija koje je trenutno prijavljeni korisnik napravio (UserReservations).
 
-🔑 ### Administrativne rute (Za vlasnike i admine)
+### Administrativne rute (Za vlasnike i admine)
 Rute za upravljanje objektima i poslovanjem:
 
 /admin (Upravljanje jedinicama): Pregled svih smještajnih jedinica u sustavu (RentalUnits) gdje ih admin može brisati ili odabirati za uređivanje.
