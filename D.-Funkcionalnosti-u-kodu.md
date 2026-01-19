@@ -29,7 +29,7 @@ Rute za upravljanje objektima i poslovanjem:
 
 /owner-dashboard (Vlasnička ploča): Centralno mjesto za statistiku i pregled poslovanja iz perspektive iznajmljivača (OwnerDashboard).
 
-##Objašnjenja komponenti Frontenda
+## Objašnjenja komponenti Frontenda
 
 
 
