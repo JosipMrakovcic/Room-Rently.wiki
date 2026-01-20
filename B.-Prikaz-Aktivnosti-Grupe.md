@@ -180,7 +180,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Opis projektnog zadatka | 2 | 0 | 0 | 0 | 0 | 0 | 
 | Funkcionalni zahtjevi | 2 | 3 | 3 | 3 | 3 | 0 | 
 | Opis pojedinih obrazaca | 4 | 0 | 0 | 2 | 0 | 0 | 
-| Dijagram obrazaca | 3 | 0 | 0 | 3 | 0 | 0 | 
+| Dijagram obrazaca | 3 | 0 | 0 | 7 | 0 | 0 | 
 | Sekvencijski dijagrami | 0 | 0 | 4 | 0 | 3 | 1 | 
 | Opis ostalih zahtjeva | 1 | 2 | 2 | 0 | 0 | 0 | 
 | Arhitektura i dizajn sustava | 2 | 3 | 3 | 2 | 0 | 0 |
