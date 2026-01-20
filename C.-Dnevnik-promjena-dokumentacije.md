@@ -23,15 +23,16 @@ Rev. | Opis promjene/dodatka | Autori | Datum
 1.5  | Ispitivanje programskog rješenja | Mateo Cerčić, Karlo Živković  | 21.12-29.12.2025
 1.6  | Promjena strukture dokumentacije za drugu reviziju |  Karlo Živković  | 4.1.2026
 1.7  | Ažuriranje informacija dokumentacije za drugu reviziju |  Karlo Živković , Mateo Cerčić, Noa Rešetar, Jakov Zekić | 4.1.-17.1.2026
-1.8  | Ažuriranje Arhitektura komponenata i razmještaja  | Jakov Zekić | 18.1.2026
-1.9  | Ažuriranje dijagrama stanja |  Karlo Živković  |  18.1.2026
-1.10 | Ažuriranje dijagrama aktivnosti |  Karlo Živković  |  18.1.2026
-1.11 | Ispitivanje sustava |  Karlo Živković , Mateo Cerčić | 10.1.-19.1.2026
-1.12 |  Zaključak i budući rad |  Jakov Zekić | 19.1.2026
-1.13 | Ključni izazovi i rješenja |  Jakov Zekić | 19.1.2026
-1.14 | Dijagrami pregleda promjena |  Jakov Zekić | 19.1.2026
-1.15 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
-1.16 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
+1.8 | Ažuriranje Dijagrama obrasca uporabe Vlasnik Voditelj |   Noa Rešetar | 18.1.2026
+1.9  | Ažuriranje Arhitektura komponenata i razmještaja  | Jakov Zekić | 18.1.2026
+1.10  | Ažuriranje dijagrama stanja |  Karlo Živković  |  18.1.2026
+1.11 | Ažuriranje dijagrama aktivnosti |  Karlo Živković  |  18.1.2026
+1.12 | Ispitivanje sustava |  Karlo Živković , Mateo Cerčić | 10.1.-19.1.2026
+1.13 |  Zaključak i budući rad |  Jakov Zekić | 19.1.2026
+1.14 | Ključni izazovi i rješenja |  Jakov Zekić | 19.1.2026
+1.15 | Dijagrami pregleda promjena |  Jakov Zekić | 19.1.2026
+1.16 | Upute za puštanje u pogon |  Mateo Cerčić | 18.1.-22.1.2026
+1.17 | Detaljniji opis tehnologija za implementaciju aplikacije |   Noa Rešetar | 18.1.-22.1.2026
 2.0  | Finalna konsolidacija svih wiki stranica, uređivanje strukture i priprema dokumentacije za predaju | Svi članovi tima | 1.1-22.1.2026
 --- 
 
