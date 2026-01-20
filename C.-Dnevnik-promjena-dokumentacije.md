@@ -1,7 +1,7 @@
 ## **Za praćenje promjena koristimo Trello workspace (https://trello.com/w/roomrently).**
 ---
 
-# A. Dnevnik promjena dokumentacije
+# Dnevnik promjena dokumentacije
 
 Rev. | Opis promjene/dodatka | Autori | Datum
 ---- | ---------------------- | ------ | ------
