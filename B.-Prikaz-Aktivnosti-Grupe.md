@@ -199,7 +199,7 @@ Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu.
 | Izrada početne stranice | 0 | 20 | 0 | 0 | 0 | 0 | 
 | Izrada baze podataka | 0 | 0 | 0 | 35| 0 | 0 |
 | Spajanje s bazom podataka | 6 | 0 | 0 | 5 | 5 | 0 | 
-| Izrada prezentacije | 12 | 0 | 0 | 0 | 0 | 0 | 
+| Izrada prezentacije | 12 | 0 | 0 | 12 | 0 | 0 | 
 | Frontend | 20 | 109 | 12| 2 | 35 | 0 |
 | Backend | 60 | 0 | 0 | 15 | 50 | 0 |
 | Hostanje na Cloud | 16 | 0 | 0 | 0 | 7 | 0 |
