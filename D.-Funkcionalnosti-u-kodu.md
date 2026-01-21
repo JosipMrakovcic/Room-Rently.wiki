@@ -42,21 +42,6 @@ Rute za upravljanje objektima i poslovanjem:
 
 `Featured` je React funkcionalna komponenta koja prikazuje istaknute kategorije smještajnih jedinica prema **tipu pogleda** (Sea, Village, Lake). Podaci (broj jedinica i slike) dohvaćaju se s backend API-ja, a klik na kategoriju vodi na stranicu s hotelima uz primjenu odgovarajućeg filtera.
 
-**Tehnologije**
-
-* React (`useState`, `useEffect`)
-* React Router DOM (`useNavigate`)
-* Axios
-* CSS (`featured.css`)
-
-**Konfiguracija**
-
-Komponenta koristi varijablu okruženja:
-
-```env
-REACT_APP_API_URL=<backend_api_url>
-```
-
 **Dohvat podataka**
 
 Prilikom učitavanja komponente šalje se `GET` zahtjev na:
@@ -97,145 +82,379 @@ export default Featured;
 
 ---
 
-## Kategorije pogleda
-
-Kategorije su definirane statički i povezane s backend podacima preko `label` vrijednosti:
-
-* Sea view (`sea`)
-* Village view (`village`)
-* Lake view (`lake`)
-
-Ako API ne vrati sliku ili dođe do greške, koristi se **default slika**.
-
----
-
-## Izvoz
-
-```js
-export default Featured;
-```
-
----
-
-## Sažetak
-
-`Featured` komponenta omogućuje jednostavan i dinamičan prikaz istaknutih tipova pogleda te služi kao ulazna točka za filtrirano pretraživanje smještajnih jedinica.
-
----
-
 ## Featured properties
 
-Dohvaćanje najbolje ocijenjenih jedinica (Top-Rated Fetch): Poziva backend endpoint /unit/top-rated kako bi prikazao smještaj s najboljim recenzijama.
+**Opis**
 
-Hibridno upravljanje lokacijom: Kombinira podatke o općoj adresi objekta iz /api/location s podacima pojedinačnih jedinica, osiguravajući da polje lokacije nikada ne ostane prazno.
+`Featuredproperties` je React funkcionalna komponenta koja prikazuje **najbolje ocijenjene smještajne jedinice** (top-rated). Podaci se dohvaćaju s backend API-ja, a svaka jedinica prikazana je kao kartica s osnovnim informacijama i ocjenom
 
-Inteligentna obrada slika: Koristi logiku koja detektira je li putanja slike apsolutna (npr. Amazon S3) ili relativna (lokalni server), te implementira onError handler koji automatski mijenja neispravne linkove zadanom slikom.
+**Dohvat podataka**
 
-Korisničko iskustvo (UX): Sadrži stanja za učitavanje (loading) i prazne rezultate, čime se izbjegava "skakanje" elemenata na ekranu dok podaci pristižu.
+Prilikom mountanja komponente paralelno se dohvaćaju podaci s dva endpointa:
 
-Dinamičko ocjenjivanje: Automatski formatira numeričke ocjene na jednu decimalu i dodaje tekstualne opise (npr. "Excellent") ovisno o visini ocjene, uz podršku za nove objekte bez recenzija.
+* `GET /unit/top-rated` – lista najbolje ocijenjenih jedinica (DTO)
+* `GET /api/location` – globalna adresa objekta
+
+Podaci se spremaju u state varijable `units` i `globalAddress`, dok se `loading` koristi za UX.
+
+**Uvjetno renderiranje**
+
+* Tijekom dohvaćanja podataka prikazuje se loading poruka
+* Ako nema dostupnih ocjena, prikazuje se informativna poruka
+
+**Prikaz jedinica**
+
+Za svaku jedinicu prikazuju se:
+
+* Slika (apsolutni ili relativni URL, uz fallback)
+* Naziv jedinice
+* Lokacija (globalna adresa ili fallback vrijednost)
+* Cijena po noćenju
+* Ocjena (ili oznaka `NEW` ako ne postoji)
+
+Ako slika ne postoji, prikazuje se placeholder s ikonom kamere.
+
+**Navigacija**
+
+Klikom na karticu:
+
+* Navigira se na `/hotels/{idUnit}`
+* Scroll se vraća na vrh stranice
+
+**Sažetak**
+
+`Featuredproperties` komponenta omogućuje isticanje najbolje ocijenjenih smještajnih jedinica, poboljšava korisničko iskustvo kroz loading stanja i fallbacke te služi kao brza poveznica prema detaljima pojedine jedinice.
 
 ---
 
 ## Header
 
-Upravljanje parametrima pretrage: Komponenta prati tri ključna unosa: destination (tekst), date (raspon datuma) i options (broj gostiju i soba).
+**Opis**
 
-Integracija Kalendara: Koristi react-date-range za vizualni odabir datuma, uz ugrađenu zaštitu (minDate) koja sprječava odabir datuma u prošlosti.
+`Header` je React komponenta koja služi kao **glavna pretraživačka sekcija aplikacije**. Omogućuje korisniku unos naziva smještaja, odabir raspona datuma, broja gostiju i soba te pokretanje pretrage.
 
-Validacija noćenja: Implementirana je logika koja provjerava razliku u danima (differenceInCalendarDays). Ako je odabrano 0 dana (isti datum dolaska i odlaska), sustav blokira pretragu i upozorava korisnika.
+**Stanja (state)**
 
-Perzistencija podataka: Prije navigacije, svi parametri pretrage spremaju se u sessionStorage pod ključem lastSearch, što omogućuje aplikaciji da "zapamti" što je korisnik tražio čak i nakon osvježavanja stranice.
+Komponenta koristi više state varijabli za upravljanje korisničkim unosom i UI-jem:
 
-Dinamički UI (Conditional Rendering): Header ima dva načina rada (type="list"). Ako je u "list" modu, sakriva veliki pretraživač kako bi oslobodio prostor za rezultate, što je standardna praksa u booking aplikacijama.
+* `destination` – tekstualni unos za pretragu po nazivu smještaja
+* `date` – raspon datuma dolaska i odlaska
+* `options` – broj odraslih, djece i soba
+* `opendate` – kontrola vidljivosti kalendara
+* `openOptions` – kontrola prikaza opcija (gosti/sobe)
+* `user` – korisnik dohvaćen iz `localStorage` (ako postoji)
 
-Upravljanje stanjem opcija: Koristi kompleksni objekt unutar useState za istovremeno praćenje više brojača (odrasli, djeca, sobe) s ugrađenim limitima (npr. minimalno 1 odrasla osoba).
+**Pretraga i validacija**
+
+Glavna funkcija `handleSearch`:
+
+* Izračunava broj noćenja na temelju odabranih datuma
+* Provjerava je li odabrano barem jedno noćenje
+* Sprema podatke pretrage u `sessionStorage`
+* Navigira korisnika na `/hotels` uz prosljeđivanje parametara kroz `state`
+
+Ako korisnik pokuša pretraživati bez valjanog raspona datuma, prikazuje se upozorenje.
+
+**Odabir datuma**
+
+* Koristi se kalendar za odabir raspona datuma
+* Minimalni datum je današnji dan
+* Odabrani raspon se prikazuje u čitljivom formatu (`dd/MM/yyyy`)
+
+**Opcije (gosti i sobe)**
+
+Korisnik može:
+
+* Povećavati i smanjivati broj odraslih, djece i soba
+* Smanjenje je ograničeno na minimalne vrijednosti (npr. barem 1 odrasla osoba i 1 soba)
+
+**Uvjetno renderiranje**
+
+* Ako je `type === "list"`, header se prikazuje u pojednostavljenom načinu rada
+* Ako nije, prikazuje se puni naslov, opis i pretraživačka forma
+
+**UX značajke**
+
+* Dinamičko otvaranje/zatvaranje kalendara i opcija
+* Validacija unosa prije pretrage
+* Pamćenje zadnje pretrage tijekom sesije
+
+**Sažetak**
+
+`Header` komponenta predstavlja centralno mjesto za pretragu smještaja u aplikaciji, kombinirajući validaciju, dobar UX i jasno strukturiran unos podataka za filtriranje rezultata.
 
 ---
 
 ## Maillist
 
-Brendiranje i marketing: Prikazuje ključnu poruku ("Save time, save money") i kratki opis platforme, služeći kao informativni završetak stranice ili sekcije.
+**Opis**
 
-Dinamički Copyright: Koristi JavaScript Date objekt za automatsko dohvaćanje trenutne godine, čime se eliminira potreba za ručnim ažuriranjem informacija o autorskim pravima svakog 1. siječnja.
+`Maillist` je jednostavna prezentacijska React komponenta koja služi za prikaz **informativne i promotivne sekcije** na dnu stranice. Komponenta naglašava glavnu poruku aplikacije te prikazuje informacije o autorskim pravima.
 
-Modularni dizajn: Komponenta je jednostavna i statična, što je čini idealnom za ponovnu upotrebu na dnu različitih stranica (Home, List, Hotel details).
+**Sadržaj komponente**
+
+Komponenta prikazuje:
+
+* Glavni naslov s promotivnom porukom
+* Kratki opis svrhe platforme
+* Informaciju o autorskim pravima
+
+Godina u copyright poruci generira se dinamički pomoću JavaScript-a, čime se osigurava da je uvijek aktualna.
+
+**UX napomena**
+
+Komponenta je statična, bez korisničke interakcije, te se koristi isključivo u informativne i estetske svrhe kao dio layouta aplikacije.
 
 ---
 
 ## Navbar
+# Navbar komponenta – sažeta dokumentacija
 
-Google OAuth integracija: Upravlja kompletnim ciklusom prijave putem Google-a, uključujući dekodiranje JWT tokena i sinkronizaciju s vlastitom bazom podataka (/addPerson, /me).
+**Opis**
 
-RBAC (Role-Based Access Control): Dinamički prikazuje gumbe za navigaciju (Admin Panel, Owner Dashboard, Reservations) na temelju korisničkih prava (is_admin, is_owner).
+`Navbar` je glavna navigacijska komponenta aplikacije koja upravlja **autentikacijom korisnika**, prikazom navigacijskih opcija prema ulozi te prikupljanjem osnovnih podataka o lokaciji korisnika (država i grad).
 
-Prisilna dopuna profila (Location Guard): Implementira mehanizam koji prepoznaje nepotpune profile i blokira sučelje modalnim prozorom dok korisnik ne unese državu i grad.
+**Autentikacija i korisnik**
 
-Pametni Dropdown sustav: Sadrži logiku ovisnih polja (gradovi se mijenjaju ovisno o odabranoj državi) te podržava ručni unos ("Other") ako lokacija nije na popisu.
+* Omogućuje prijavu putem Google OAuth-a
+* JWT token se dekodira i kombinira s podacima iz baze
+* Podaci o korisniku i token spremaju se u `localStorage`
+* Prilikom ponovnog učitavanja provjerava se valjanost sesije
 
-Upravljanje sesijom: Koristi localStorage za perzistenciju korisničkih podataka i access_token za autorizaciju API zahtjeva prema backendu.
+Ako je token nevažeći ili je sesija istekla, korisnik se automatski odjavljuje.
+
+**Uloge i navigacija**
+
+Ovisno o ulozi korisnika, prikazuju se različite opcije:
+
+* **Admin** – pristup Admin Panelu
+* **Owner** – pristup Owner Dashboardu
+* **Korisnik** – pristup vlastitim rezervacijama
+
+Svaki prijavljeni korisnik ima mogućnost odjave.
+
+**Modal za lokaciju korisnika**
+
+Ako korisnik nema definiranu državu ili grad, automatski se prikazuje modal za unos lokacije.
+
+Modal omogućuje:
+
+* Odabir države i grada iz unaprijed definiranih opcija
+* Ručni unos države ili grada ako je odabrano "Other"
+* Validaciju unosa prije spremanja
+
+Podaci se spremaju na backend i ažuriraju u lokalnom stanju korisnika.
+
+**Upravljanje stanjem (state)**
+
+Komponenta koristi state za:
+
+* Trenutnog korisnika
+* Vidljivost modala za lokaciju
+* Odabranu državu i grad
+* Vrijednosti ručnog unosa lokacije
+
+Promjenom države automatski se resetira odabir grada.
+
+**UX ponašanje**
+
+* Automatska provjera profila pri loginu
+* Prisilni unos lokacije ako podaci nedostaju
+* Dinamički prikaz navigacijskih gumbi prema ulozi
+* Brzi logout uz čišćenje lokalnih podataka
+
+**Sažetak**
+
+`Navbar` komponenta centralizira autentikaciju, navigaciju i inicijalnu konfiguraciju korisničkog profila te osigurava da aplikacija uvijek raspolaže osnovnim podacima potrebnim za personalizirano korisničko iskustvo.
+
+---
 
 ## OwnerDashboard 
 
-Napredna Analitika (BI): Koristi Chart.js za vizualizaciju poslovnih indikatora:
+**Opis komponente**
 
-Yearly Traffic: Praćenje broja gostiju kroz mjesece.
+`OwnerDashboard` je centralno upravljačko sučelje za vlasnike smještajnih jedinica. Omogućuje pregled poslovne statistike, upravljanje rezervacijama te izvoz analitičkih i tabličnih podataka.
 
-Unit Popularity: Pie chart koji pokazuje koji apartmani donose najviše rezervacija.
+**Kontrola pristupa**
 
-Amenities: Analiza koji su dodatni zahtjevi (npr. doručak, parking) najpopularniji.
+Komponenta je dostupna isključivo korisnicima s ulogom vlasnika. Prilikom učitavanja provjerava se korisnik iz lokalne pohrane, a neautorizirani korisnici se automatski preusmjeravaju.
 
-Sustav za generiranje izvještaja:
+**Navigacija i kartice**
 
-PDF: Generira profesionalne izvještaje koji kombiniraju tekstualne tablice i slike grafikona.
+Sučelje je podijeljeno u dvije glavne kartice:
 
-Excel/XML: Omogućuje izvoz sirovih podataka za daljnju obradu u računovodstvenim programima.
+* *Statistics* – analitički pregled poslovanja
+* *Reservations* – upravljanje rezervacijama
 
-Upravljanje životnim ciklusom rezervacije:
+Aktivna kartica se pamti u lokalnoj pohrani i vraća pri ponovnom učitavanju stranice.
 
-Vlasnik može potvrditi (Confirm) ili odbiti (Reject) nove zahtjeve.
+**Filteri po vremenu**
 
-Sigurnosna logika: Gumb Complete je onemogućen dok god datum prijave ne prođe (sprječava prerano zatvaranje rezervacije).
+Podaci se mogu filtrirati po godini i mjesecu. Dostupne godine se automatski izračunavaju na temelju postojećih rezervacija, a promjena filtera resetira paginaciju.
 
-UX optimizacije:
+**Statistika i analitika**
 
-localStorage pamti na kojem je tabu vlasnik stao.
+U statističkom dijelu prikazuju se grafovi koji uključuju:
 
-Automatsko detektiranje dostupnih godina u bazi podataka za filtriranje.
+* broj gostiju po mjesecima
+* najviše ocijenjene smještajne jedinice
+* najčešće tražene pogodnosti
+* popularnost jedinica
+* raspodjelu gostiju po državama i gradovima
 
-Responzivni dizajn (tablica se na mobitelu pretvara u kartice).
+Svi statistički izračuni su optimizirani i automatski se ažuriraju pri promjeni filtera.
+
+**Upravljanje rezervacijama**
+
+U kartici *Reservations* vlasnik može:
+
+* pregledavati rezervacije u tabličnom i kartičnom prikazu
+* filtrirati rezervacije po vremenskom razdoblju
+* mijenjati status rezervacije (Confirm, Reject, Complete, Cancel)
+
+Određene akcije su vremenski ograničene (npr. završetak rezervacije je moguć tek nakon početka boravka).
+
+**Paginacija**
+
+Rezervacije su podijeljene na stranice radi bolje preglednosti. Broj stavki po stranici je fiksan, a navigacija je dostupna samo ako postoji više stranica.
+
+**Popup potvrde**
+
+Sve osjetljive radnje nad rezervacijama zahtijevaju dodatnu potvrdu kroz popup dijalog kako bi se spriječile nenamjerne promjene.
+
+**Korisničko iskustvo**
+
+Dashboard je prilagođen i za desktop i mobilni prikaz, s automatskim prebacivanjem između tablice i kartica te jasnim vizualnim oznakama statusa rezervacija.
 
 ---
 
 ## PropertyList
 
-Hibridni pristup slikama: Komponenta je dovoljno pametna da prepozna radi li se o vanjskom linku (npr. Cloudinary/S3) ili relativnoj putanji s tvog API-ja, uz dodatan onError osigurač.
+Ova komponenta prikazuje kategorije smještajnih jedinica prema broju kreveta i omogućuje brzu pretragu klikom na odabranu kategoriju.
 
-Dinamička statistika: Umjesto da pišeš "50 units" fiksno, korisnik vidi stvarno stanje iz baze, što povećava povjerenje u platformu.
+**Dohvat podataka**
 
-UX - Pametna navigacija: Korištenje Maps s state objektom omogućuje da stranica s hotelima (/hotels) odmah primi parametar kreveta bez dugačkih URL upita (Query params).
+Pri učitavanju komponente šalje se GET zahtjev prema backendu (`/unit/counts-by-beds`) koji vraća statistiku o broju jedinica po broju kreveta, zajedno s pripadajućim slikama.
+
+**Upravljanje stanjem**
+
+Podaci s backenda pohranjuju se u lokalni state (`bedData`) i koriste se za dinamički prikaz broja dostupnih jedinica i slika.
+
+**Kategorije kreveta**
+
+Komponenta koristi unaprijed definirane kategorije (1–5 kreveta). Ako backend ne vrati sliku za određenu kategoriju, koristi se zadana lokalna slika.
+
+**Navigacija i pretraga**
+
+Klikom na kategoriju korisnik se preusmjerava na stranicu s rezultatima (`/hotels`), pri čemu se broj kreveta automatski postavlja kao filter pretrage.
+
+**Prikaz i fallback logika**
+
+Ako slika s backenda nije dostupna ili se ne može učitati, automatski se prikazuje zadana slika kako bi se osigurao stabilan UI.
+
+**Namjena**
+
+Komponenta služi kao vizualni i funkcionalni ulaz u pretragu smještaja, s fokusom na jednostavnost korištenja i preglednost.
 
 ---
 
 ## Reserve modal
 
-Ona omogućuje korisnicima odabir datuma putem interaktivnog kalendara, upravljanje brojem gostiju te odabir dostupnih pogodnosti (amenities).
+**Opis komponente**
 
-Upravljanje zauzetim datumima: Koristi useEffect za dohvaćanje podataka s backend-a (occupied-dates). Posebno je bitna logika days.slice(0, -1) – ona omogućuje tzv. "hotel check-out" sustav, gdje je zadnji dan nečije rezervacije slobodan za check-in novog gosta.
+`ReserveModal` je modalna komponenta koja omogućava korisniku da rezervira odabranu smještajnu jedinicu. Komponenta prikazuje kalendar za odabir datuma, broj gostiju te dodatne opcije koje je moguće odabrati za rezervaciju.
 
-Dinamičke pogodnosti: Umjesto prikazivanja svih mogućih opcija, komponenta filtrira listu (availableAmenities) i prikazuje samo one koje specifična jedinica (unit) nudi (npr. ako jedinica nema klimu, taj se checkbox neće pojaviti).
+**Kontrola pristupa**
 
-Validacija kapaciteta: Funkcija modifyGuests sprječava korisnika da odabere više odraslih ili djece nego što je definirano u bazi podataka za tu jedinicu.
+Komponenta zahtijeva da korisnik bude prijavljen. Provjerava se postoji li `access_token` u `localStorage`. Ako korisnik nije prijavljen, prikazuje se poruka "Access Denied" i gumb za preusmjeravanje na prijavu.
 
-## Searchitem
+**Upravljanje datumima**
+
+Komponenta koristi `react-date-range` biblioteku za odabir raspona datuma. Datumi se pohranjuju u stanje `dates`. Također, dohvaćaju se zauzeti datumi s servera kako bi se onemogućio odabir već rezerviranih datuma. Logika je prilagođena hotelijerstvu: zadnji dan (check-out) se ne smatra zauzetim.
+
+**Upravljanje gostima**
+
+Korisnik može odabrati broj odraslih i djece. Postoje ograničenja za svaku kategoriju (definirana u `unit` objektu) te ukupni kapacitet. Brojači omogućuju povećanje i smanjenje broja gostiju, uz automatsku provjeru ograničenja.
+
+**Dodatne opcije**
+
+Prikazuju se samo one opcije koje su dostupne za određenu jedinicu (prema `unit` objektu). Korisnik ih može odabrati putem checkboxova.
+
+**Proces rezervacije**
+
+Kada korisnik pritisne "Confirm Reservation", podaci se šalju na server. U slučaju uspjeha, prikazuje se potvrda. U slučaju greške, prikazuje se odgovarajuća poruka.
+
+**Struktura podataka**
+
+Komponenta prima sljedeće props:
+
+- `setOpenReserve`: funkcija za zatvaranje modala
+- `unit`: objekt koji sadrži podatke o smještajnoj jedinici
+
+**Stanje komponente**
+
+- `options`: objekt s boolean vrijednostima za svaku dodatnu opciju
+- `dates`: niz s jednim objektom koji sadrži `startDate`, `endDate` i `key`
+- `guests`: objekt s brojem odraslih i djece
+- `showThanks`: boolean koji određuje prikazuje li se potvrda rezervacije
+- `disabledDates`: niz datuma koji su već zauzeti
+
+**Metode i funkcije**
+
+- `useEffect` za dohvat zauzetih datuma prilikom učitavanja komponente
+- `modifyGuests` za ažuriranje broja gostiju
+- `handleConfirm` za slanje podataka o rezervaciji na server
 
 ---
+## searchitem
 
-Napredno upravljanje slikama: Koristi kombinaciju stanja (imageLoaded, isError) i useRef kako bi osigurala glatko učitavanje. Ako slika ne postoji ili dođe do greške pri učitavanju, automatski se prikazuje "No Photo Found" placeholder, izbjegavajući ružne "broken image" ikone u pregledniku.
+# Searchitem komponenta – sažeta dokumentacija
 
-Dinamičke oznake (Rating Labels): Funkcija getRatingLabel pretvara numeričku ocjenu (npr. 9.2) u opisnu kategoriju (npr. "Superb"), što je standard u industriji putovanja (poput Booking.com-a).
+**Opis**
 
-Geolokacijski Fallback: Ako jedinica nema definiranu točnu lokaciju, komponenta pokušava dohvatiti globalnu adresu s API-ja ili postavlja zadani "Zagreb, Croatia".
+`Searchitem` je React komponenta zadužena za prikaz pojedinačne smještajne jedinice u rezultatima pretrage. Ona vizualizira ključne informacije o objektu, upravlja prikazom slika s ugrađenim "fallback" mehanizmom te upravlja prikazom lokacije i ocjena.
+
+**Prikaz medija i upravljanje greškama**
+
+Komponenta koristi naprednu logiku za prikaz naslovne slike (`coverImage`):
+
+* **Pametni URL:** Prepoznaje radi li se o vanjskom linku (`http`) ili lokalnoj putanji s backenda koju spaja s `API_URL`.
+* **Fallback sustav:** Ako slika ne postoji u bazi ili se dogodi greška pri učitavanju, prikazuje se poseban `siNoPhoto` blok s porukom "No Photo Found".
+* **Vizualna stabilnost:** Koristi prozirni pixel (`transparentPixel`) kako bi spriječila beskonačne petlje kod grešaka i `opacity` tranziciju za glađi prikaz nakon učitavanja.
+
+**Dohvaćanje lokacije**
+
+* **API poziv:** Ako objekt nema definiranu fiksnu lokaciju, komponenta pokušava dohvatiti globalnu adresu s backenda putem `/api/location`.
+* **Fallback lokacija:** U slučaju neuspjeha API poziva, automatski se postavlja zadana vrijednost "Zagreb, Croatia".
+* **Optimizacija:** Koristi `useRef` (`isFetching`) kako bi se spriječilo višestruko pozivanje API-ja prilikom ponovnog renderiranja.
+
+**Logika ocjenjivanja (Rating)**
+
+Ovisno o brojčanoj ocjeni (`averageRating`), komponenta dinamički dodjeljuje tekstualnu labelu:
+
+* **9.5+** – Exceptional
+* **9.0+** – Superb
+* **8.5+** – Excellent
+* **8.0+** – Very Good
+* Inače – Good (ili "No reviews yet" ako ocjena ne postoji)
+
+**Informacije o jedinici i pogodnosti**
+
+Komponenta dinamički renderira detalje o smještaju koristeći kondicionalni prikaz:
+
+* **Tip i kapacitet:** Razlikuje "Entire Apartment" i "Private Room" te pravilno ispisuje jedninu/množinu za sobe, krevete i osobe.
+* **Tagovi pogodnosti:** Prikazuje oznake za WiFi, Parking i Klimu (AC) samo ako su te vrijednosti istinite (`true`) u `unit` objektu.
+* **Otkazivanje:** Ističe informaciju o besplatnom otkazivanju radi poticanja konverzije.
+
+**UX i Navigacija**
+
+* **Interaktivnost:** Cijela kartica je klikabilna i vodi korisnika na detaljan pregled jedinice (`/hotels/:idUnit`).
+* **Loading stanje:** Dok se slika učitava, prikazuje se `siImgPlaceholder` kako bi se izbjeglo skakanje sadržaja (layout shift).
+* **Poziv na akciju:** Sadrži jasno istaknutu cijenu i gumb "See availability".
+
+**Sažetak**
+
+`Searchitem` komponenta osigurava robustan i vizualno atraktivan prikaz rezultata pretrage, pametno upravljajući nedostajućim podacima i pružajući korisniku sve relevantne informacije o smještaju na jednom mjestu.
 
 ---
 
