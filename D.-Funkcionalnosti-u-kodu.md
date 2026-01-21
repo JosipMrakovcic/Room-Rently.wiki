@@ -4,14 +4,15 @@
 
 ### Javne rute (Za sve posjetitelje):
 
+- / (Landing Page): Ulazna stranica aplikacije (LandingScreen). Služi za prvi dojam i usmjeravanje korisnika na glavnu tražilicu. Kod se nalazi na ´/screens/Landingscren.jsx´
 
-/ (Landing Page): Ulazna stranica aplikacije (LandingScreen). Služi za prvi dojam i usmjeravanje korisnika na glavnu tražilicu.
+- /main (Početna stranica): Glavni ekran (Home.jsx - ´pages/hotel/Home.jsx´) s prikazom smjestajnih jedinica po pogledu(´´/components/featired/featured.jsx´´), kapacitetu(´´/components/propertylist/propertylist.jsx´´) i najbolje ocjenjenim jedinicama(´´/components/featuredproperties/featuredproperties.jsx´´).
 
-/main (Početna stranica): Glavni ekran (Home) s istaknutim ponudama, kategorijama i primarnom tražilicom.
+- /hotels (Rezultati pretrage): Stranica (List) koja prikazuje popis svih dostupnih jedinica nakon što korisnik unese parametre pretrage.
 
-/hotels (Rezultati pretrage): Stranica (List) koja prikazuje popis svih dostupnih jedinica nakon što korisnik unese parametre pretrage.
+- /hotels/:id (Detalji smještaja): Dinamička ruta (Hotel) koja prikazuje sve detalje, galeriju i mogućnost rezervacije za točno određenu jedinicu (identificiranu preko id).
 
-/hotels/:id (Detalji smještaja): Dinamička ruta (Hotel) koja prikazuje sve detalje, galeriju i mogućnost rezervacije za točno određenu jedinicu (identificiranu preko id).
+---
 
 ### Korisničke rute (Za prijavljene goste)
 Rute namijenjene onima koji koriste sustav za rezervacije:
