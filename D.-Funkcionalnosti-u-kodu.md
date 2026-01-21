@@ -6,45 +6,125 @@
 
 - / (Landing Page): Ulazna stranica aplikacije (LandingScreen). Služi za prvi dojam i usmjeravanje korisnika na glavnu tražilicu. Kod se nalazi na `/screens/Landingscren.jsx`
 
-- /main (Početna stranica): Glavni ekran (Home.jsx - `pages/home/Home.jsx`) s prikazom smjestajnih jedinica po pogledu(`/components/featired/featured.jsx`), kapacitetu(`/components/propertylist/propertylist.jsx`) i najbolje ocjenjenim jedinicama(`/components/featuredproperties/featuredproperties.jsx`).
+- /main (Početna stranica): Glavni ekran (Home.jsx - `pages/home/Home.jsx`) s prikazom smjestajnih jedinica po pogledu(`/components/featired/featured.jsx`), kapacitetu(`/components/propertylist/propertylist.jsx`) i najbolje ocjenjenim jedinicama(`/components/featuredproperties/featuredproperties.jsx`). Takoder sadrži navigacijsku traku sa google sign-inom (`/components/navbar/navbar.jsx`) i početnu tražilicu za smještajne jedinice (/components/header/Header.jsx`).
 
-- /hotels (Rezultati pretrage): Stranica (List) koja prikazuje popis svih dostupnih jedinica nakon što korisnik unese parametre pretrage.
+- /hotels (Rezultati pretrage): Stranica (List - `pages/list/List.jsx`) koja prikazuje popis svih dostupnih jedinica nakon što korisnik unese parametre pretrage.
 
-- /hotels/:id (Detalji smještaja): Dinamička ruta (Hotel) koja prikazuje sve detalje, galeriju i mogućnost rezervacije za točno određenu jedinicu (identificiranu preko id).
+- /hotels/:id (Detalji smještaja): Dinamička ruta (Hotel - `pages/hotel/Hotel.jsx`) koja prikazuje sve detalje, galeriju i mogućnost rezervacije za točno određenu jedinicu (identificiranu preko id).
 
 ---
 
 ### Korisničke rute (Za prijavljene goste)
 Rute namijenjene onima koji koriste sustav za rezervacije:
 
-/booked-reservations (Moje rezervacije): Prikaz svih rezervacija koje je trenutno prijavljeni korisnik napravio (UserReservations).
+- /booked-reservations (Moje rezervacije): Prikaz svih rezervacija koje je trenutno prijavljeni korisnik napravio (UserReservations- `components/userreservations/userReservations.jsx`).
+
+---
 
 ### Administrativne rute (Za vlasnike i admine)
 Rute za upravljanje objektima i poslovanjem:
 
-/admin (Upravljanje jedinicama): Pregled svih smještajnih jedinica u sustavu (RentalUnits) gdje ih admin može brisati ili odabirati za uređivanje.
+- /admin (Upravljanje jedinicama): Pregled svih smještajnih jedinica i korisnika u sustavu (RentalUnits - `pages/administration/RebtalUnits.jsx`) gdje ih admin može brisati ili odabirati za uređivanje. Takoder može mijenjati adresu hotela.
 
-/form (Dodavanje novog): Prazna forma (ApartmentForm) za unos potpuno novog apartmana ili sobe.
+- /form (Dodavanje novog): Prazna forma (from - `pages/form/form-jsx`) za unos potpuno novog apartmana ili sobe.
 
-/form/:id (Uređivanje postojećeg): Ista forma (ApartmentForm), ali se učitava s podacima postojeće jedinice (putem id) radi izmjena.
+- /form/:id (Uređivanje postojećeg): Ista forma (from - `pages/form/form-jsx`), ali se učitava s podacima postojeće jedinice (putem id) radi izmjena.
 
-/owner-dashboard (Vlasnička ploča): Centralno mjesto za statistiku i pregled poslovanja iz perspektive iznajmljivača (OwnerDashboard).
+- /owner-dashboard (Vlasnička ploča): Centralno mjesto za statistiku i pregled poslovanja iz perspektive iznajmljivača (OwnerDashboard - `components/OwnerDashboard/ownerdashboard.jsx`). Izvoz podataka u datoteke i potvrđivanje ili odbijanje rezervacija.
 
-## Objašnjenja komponenti Frontenda
+---
 
-
+# Objašnjenja komponenti Frontenda
 
 ## Featured
 
-Dohvaćanje podataka (Fetch): Koristi axios za asinkrono dohvaćanje statistike smještajnih jedinica grupiranih po tipu pogleda (sea, village, lake) s backend API-ja.
+# Featured komponenta – sažeta dokumentacija
 
-Upravljanje stanjem (State Management): Pohranjuje podatke o broju jedinica i URL-ovima slika u viewData state.
+### Opis
 
-Dinamički prikaz slika: Implementira logiku koja automatski prepoznaje je li slika pohranjena eksterno (S3/Cloud) ili lokalno na serveru, uz "fallback" sustav koji prikazuje zadanu sliku u slučaju greške.
+`Featured` je React funkcionalna komponenta koja prikazuje istaknute kategorije smještajnih jedinica prema **tipu pogleda** (Sea, Village, Lake). Podaci (broj jedinica i slike) dohvaćaju se s backend API-ja, a klik na kategoriju vodi na stranicu s hotelima uz primjenu odgovarajućeg filtera.
 
-Navigacija i filtriranje: Omogućuje korisniku klik na kategoriju, što ga preusmjerava na listu hotela s već postavljenim filterom za odabrani tip pogleda pomoću react-router-dom stanja.
+### Tehnologije
 
-Mapiranje UI komponenti: Koristi fiksnu listu kategorija koju uparuje s dinamičkim podacima, osiguravajući konzistentan raspored na sučelju čak i ako backend vrati nepotpune podatke.
+* React (`useState`, `useEffect`)
+* React Router DOM (`useNavigate`)
+* Axios
+* CSS (`featured.css`)
+
+### Konfiguracija
+
+Komponenta koristi varijablu okruženja:
+
+```env
+REACT_APP_API_URL=<backend_api_url>
+```
+
+### Dohvat podataka
+
+Prilikom učitavanja komponente šalje se `GET` zahtjev na:
+
+```
+GET /unit/counts-by-view
+```
+
+Rezultat se sprema u stanje `viewData` i koristi za prikaz broja jedinica i slika po tipu pogleda.
+
+### Navigacija i filtriranje
+
+Klik na pojedinu kategoriju:
+
+* Navigira na `/hotels`
+* Prosljeđuje filter prema pogledu (npr. `seaView: true`)
+* Resetira scroll na vrh stranice
+
+### Kategorije pogleda
+
+Kategorije su definirane statički i povezane s backend podacima preko `label` vrijednosti:
+
+* Sea view (`sea`)
+* Village view (`village`)
+* Lake view (`lake`)
+
+Ako API ne vrati sliku ili dođe do greške, koristi se **default slika**.
+
+### Izvoz
+
+```js
+export default Featured;
+```
+
+### Sažetak
+
+`Featured` komponenta omogućuje jednostavan i dinamičan prikaz istaknutih tipova pogleda te služi kao ulazna točka za filtrirano pretraživanje smještajnih jedinica.
+
+
+---
+
+## Kategorije pogleda
+
+Kategorije su definirane statički i povezane s backend podacima preko `label` vrijednosti:
+
+* Sea view (`sea`)
+* Village view (`village`)
+* Lake view (`lake`)
+
+Ako API ne vrati sliku ili dođe do greške, koristi se **default slika**.
+
+---
+
+## Izvoz
+
+```js
+export default Featured;
+```
+
+---
+
+## Sažetak
+
+`Featured` komponenta omogućuje jednostavan i dinamičan prikaz istaknutih tipova pogleda te služi kao ulazna točka za filtrirano pretraživanje smještajnih jedinica.
+
+---
 
 ## Featured properties
 
@@ -57,6 +137,8 @@ Inteligentna obrada slika: Koristi logiku koja detektira je li putanja slike aps
 Korisničko iskustvo (UX): Sadrži stanja za učitavanje (loading) i prazne rezultate, čime se izbjegava "skakanje" elemenata na ekranu dok podaci pristižu.
 
 Dinamičko ocjenjivanje: Automatski formatira numeričke ocjene na jednu decimalu i dodaje tekstualne opise (npr. "Excellent") ovisno o visini ocjene, uz podršku za nove objekte bez recenzija.
+
+---
 
 ## Header
 
@@ -72,6 +154,8 @@ Dinamički UI (Conditional Rendering): Header ima dva načina rada (type="list")
 
 Upravljanje stanjem opcija: Koristi kompleksni objekt unutar useState za istovremeno praćenje više brojača (odrasli, djeca, sobe) s ugrađenim limitima (npr. minimalno 1 odrasla osoba).
 
+---
+
 ## Maillist
 
 Brendiranje i marketing: Prikazuje ključnu poruku ("Save time, save money") i kratki opis platforme, služeći kao informativni završetak stranice ili sekcije.
@@ -79,6 +163,8 @@ Brendiranje i marketing: Prikazuje ključnu poruku ("Save time, save money") i k
 Dinamički Copyright: Koristi JavaScript Date objekt za automatsko dohvaćanje trenutne godine, čime se eliminira potreba za ručnim ažuriranjem informacija o autorskim pravima svakog 1. siječnja.
 
 Modularni dizajn: Komponenta je jednostavna i statična, što je čini idealnom za ponovnu upotrebu na dnu različitih stranica (Home, List, Hotel details).
+
+---
 
 ## Navbar
 
@@ -122,6 +208,8 @@ Automatsko detektiranje dostupnih godina u bazi podataka za filtriranje.
 
 Responzivni dizajn (tablica se na mobitelu pretvara u kartice).
 
+---
+
 ## PropertyList
 
 Hibridni pristup slikama: Komponenta je dovoljno pametna da prepozna radi li se o vanjskom linku (npr. Cloudinary/S3) ili relativnoj putanji s tvog API-ja, uz dodatan onError osigurač.
@@ -129,6 +217,8 @@ Hibridni pristup slikama: Komponenta je dovoljno pametna da prepozna radi li se 
 Dinamička statistika: Umjesto da pišeš "50 units" fiksno, korisnik vidi stvarno stanje iz baze, što povećava povjerenje u platformu.
 
 UX - Pametna navigacija: Korištenje Maps s state objektom omogućuje da stranica s hotelima (/hotels) odmah primi parametar kreveta bez dugačkih URL upita (Query params).
+
+---
 
 ## Reserve modal
 
@@ -142,11 +232,15 @@ Validacija kapaciteta: Funkcija modifyGuests sprječava korisnika da odabere vi�
 
 ## Searchitem
 
+---
+
 Napredno upravljanje slikama: Koristi kombinaciju stanja (imageLoaded, isError) i useRef kako bi osigurala glatko učitavanje. Ako slika ne postoji ili dođe do greške pri učitavanju, automatski se prikazuje "No Photo Found" placeholder, izbjegavajući ružne "broken image" ikone u pregledniku.
 
 Dinamičke oznake (Rating Labels): Funkcija getRatingLabel pretvara numeričku ocjenu (npr. 9.2) u opisnu kategoriju (npr. "Superb"), što je standard u industriji putovanja (poput Booking.com-a).
 
 Geolokacijski Fallback: Ako jedinica nema definiranu točnu lokaciju, komponenta pokušava dohvatiti globalnu adresu s API-ja ili postavlja zadani "Zagreb, Croatia".
+
+---
 
 ## userreservations
 
@@ -156,6 +250,8 @@ Vremenski ograničeno ocjenjivanje: Funkcija canUserRate provodi strogu poslovnu
 
 Upravljanje stanjima (Modali): Komponenta koristi ugrađene modale za potvrdu otkazivanja, sprječavajući slučajne klikove koji bi mogli rezultirati gubitkom rezervacije.
 
+---
+
 ## Rental units 
 
 Upravljanje ulogama (Role Management): Administrator može promijeniti ulogu bilo kojeg korisnika (User, Owner, Admin) putem select izbornika. Sustav ima ugrađenu zaštitu koja onemogućuje administratoru da obriše samog sebe ili promijeni vlastitu ulogu, čime se sprječava gubitak pristupa panelu.
@@ -163,6 +259,8 @@ Upravljanje ulogama (Role Management): Administrator može promijeniti ulogu bil
 Globalna lokacija objekta: Poseban dio panela omogućuje postavljanje adrese cijelog objekta. Ova adresa se koristi kao fallback u Searchitem komponenti ako pojedinačna jedinica nema definiranu lokaciju. Ugrađen je i Google Maps iframe za vizualnu potvrdu adrese.
 
 Perzistencija stanja (Sidebar): Korištenjem localStorage, aplikacija pamti koji je tab (units ili users) bio otvoren, pa čak i nakon osvježavanja stranice administrator ostaje na istom mjestu.
+
+---
 
 ## Form
 
@@ -173,6 +271,8 @@ Hibridno upravljanje slikama: Komponenta istovremeno upravlja slikama koje su ve
 Pametno brisanje: Slike označene za uklanjanje dodaju se u imagesToDelete niz. Tek nakon uspješnog slanja cijele forme, šalju se pojedinačni DELETE zahtjevi za svaku od tih slika, čime se izbjegava slučajno brisanje podataka.
 
 Dinamički tipovi jedinica: Forma se prilagođava ovisno o tome je li odabran "Apartment" (prikazuje broj soba unutar jedinice) ili "Room" (prikazuje broj identičnih jedinica dostupnih za najam).
+
+---
 
 ## Home
 
@@ -190,6 +290,8 @@ Propertylist: Kategorizacija (ovdje po kapacitetu).
 
 Featuredproperties: Najbolje ocijenjeni smještaji.
 
+---
+
 ## Hotel
 
 ni "lightbox" preglednik slika. Posebna pažnja posvećena je logici učitavanja: sustav prepoznaje jesu li slike pohranjene na vanjskom servisu (poput AWS S3) ili su relativni putovi na lokalnom serveru, osiguravajući da se svaki vizual ispravno renderira.
@@ -199,6 +301,8 @@ Vizualni sustav pogodnosti (Amenities): Umjesto običnog popisa teksta, koristi 
 Dinamička lokacija (Google Maps): Stranica integrira interaktivnu kartu. Ako jedinica nema specifično definiranu lokaciju, sustav automatski povlači "globalnu adresu" objekta (npr. glavnu adresu hotela/zgrade), osiguravajući da karta nikada ne ostane prazna.
 
 Modularni proces rezervacije: Gumb "Reserve or Book Now!" otvara ReserveModal. Ovakav pristup omogućuje korisniku da započne proces rezervacije bez napuštanja stranice, što značajno povećava stopu konverzije.
+
+---
 
 ## List
 
@@ -214,11 +318,15 @@ Dinamički sustav filtriranja: Za razliku od jednostavnih tražilica, ovdje se k
 
 Interaktivni kalendar (react-date-range): Koristi se za odabir termina, a uključena je i validacija koja spriječava pretragu ako je datum odlaska prije datuma dolaska (pomoću differenceInCalendarDays).
 
+---
+
 ## Landingscreen
 
 Jednostavna navigacija: Koristi useNavigate kuku iz react-router-dom biblioteke. Funkcija Mapsmain preusmjerava korisnika na rutu /main, što je u vašem slučaju početna stranica s tražilicom.
 
 Strateški marketing: Naslov (h1) sadrži "Value Proposition" – jasno objašnjava što korisnik dobiva: od malih soba do modernih apartmana, uz naglasak na jednostavnost pretraživanja.
+
+---
 
 # Backend sažetak
 
