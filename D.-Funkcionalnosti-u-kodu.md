@@ -628,9 +628,6 @@ Stranica je organizirana u jasne sekcije radi postizanja maksimalne preglednosti
 * **Google Maps integracija:** Na dnu stranice nalazi se interaktivni `iframe` koji prikazuje točnu lokaciju objekta na temelju adrese iz sustava.
 * **Navigacija:** Uključuje "Back" gumb koji vraća korisnika na prethodnu stranicu (obično listu rezultata pretrage) zadržavajući kontekst.
 
-**Sažetak**
-
-`Hotel` komponenta je ključna dodirna točka korisnika s proizvodom (smještajem). Ona objedinjuje vizualne dokaze, tehničke specifikacije i funkcionalnost rezervacije, pružajući korisniku sve potrebne informacije za donošenje odluke o kupnji na jednom mjestu.
 ---
 
 ## List
@@ -664,9 +661,6 @@ Stranica je organizirana u jasne sekcije radi postizanja maksimalne preglednosti
 * **Biblioteke:** `axios` (mrežni zahtjevi), `date-fns` (manipulacija datumima), `react-date-range` (kalendar).
 * **Navigacija:** Koristi `useNavigate` za povratak na početnu stranicu te za prosljeđivanje stanja između ruta.
 
-**Sažetak**
-
-`List` komponenta predstavlja "mozak" pretraživanja aplikacije. Ona uspješno pretvara opsežne korisničke zahtjeve u precizne API upite, istovremeno osiguravajući da su svi odabrani filteri postojani tijekom cijele korisničke sesije.
 ---
 
 ## Landingscreen
