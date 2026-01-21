@@ -36,6 +36,8 @@ Rute za upravljanje objektima i poslovanjem:
 
 # Objašnjenja komponenti Frontenda
 
+---
+
 ## Featured
 
 **Opis**
@@ -69,16 +71,6 @@ Kategorije su definirane statički i povezane s backend podacima preko `label` v
 * Lake view (`lake`)
 
 Ako API ne vrati sliku ili dođe do greške, koristi se **default slika**.
-
-**Izvoz**
-
-```js
-export default Featured;
-```
-
-**Sažetak**
-
-`Featured` komponenta omogućuje jednostavan i dinamičan prikaz istaknutih tipova pogleda te služi kao ulazna točka za filtrirano pretraživanje smještajnih jedinica.
 
 ---
 
@@ -120,10 +112,6 @@ Klikom na karticu:
 
 * Navigira se na `/hotels/{idUnit}`
 * Scroll se vraća na vrh stranice
-
-**Sažetak**
-
-`Featuredproperties` komponenta omogućuje isticanje najbolje ocijenjenih smještajnih jedinica, poboljšava korisničko iskustvo kroz loading stanja i fallbacke te služi kao brza poveznica prema detaljima pojedine jedinice.
 
 ---
 
@@ -178,10 +166,6 @@ Korisnik može:
 * Dinamičko otvaranje/zatvaranje kalendara i opcija
 * Validacija unosa prije pretrage
 * Pamćenje zadnje pretrage tijekom sesije
-
-**Sažetak**
-
-`Header` komponenta predstavlja centralno mjesto za pretragu smještaja u aplikaciji, kombinirajući validaciju, dobar UX i jasno strukturiran unos podataka za filtriranje rezultata.
 
 ---
 
@@ -261,10 +245,6 @@ Promjenom države automatski se resetira odabir grada.
 * Prisilni unos lokacije ako podaci nedostaju
 * Dinamički prikaz navigacijskih gumbi prema ulozi
 * Brzi logout uz čišćenje lokalnih podataka
-
-**Sažetak**
-
-`Navbar` komponenta centralizira autentikaciju, navigaciju i inicijalnu konfiguraciju korisničkog profila te osigurava da aplikacija uvijek raspolaže osnovnim podacima potrebnim za personalizirano korisničko iskustvo.
 
 ---
 
@@ -397,7 +377,8 @@ Komponenta prima sljedeće props:
 - `handleConfirm` za slanje podataka o rezervaciji na server
 
 ---
-## searchitem
+
+## Searchitem
 
 **Opis**
 
@@ -441,13 +422,9 @@ Komponenta dinamički renderira detalje o smještaju koristeći kondicionalni pr
 * **Loading stanje:** Dok se slika učitava, prikazuje se `siImgPlaceholder` kako bi se izbjeglo skakanje sadržaja (layout shift).
 * **Poziv na akciju:** Sadrži jasno istaknutu cijenu i gumb "See availability".
 
-**Sažetak**
-
-`Searchitem` komponenta osigurava robustan i vizualno atraktivan prikaz rezultata pretrage, pametno upravljajući nedostajućim podacima i pružajući korisniku sve relevantne informacije o smještaju na jednom mjestu.
-
 ---
 
-## userreservations
+## Userreservations
 
 **Opis**
 
@@ -479,10 +456,6 @@ Komponenta uključuje specifičnu poslovnu logiku za ocjenjivanje boravka:
 * **Indikatori stanja:** Koristi se vizualni indikator učitavanja (`loading`) i različite boje za statuse rezervacija.
 * **Empty State:** Ako korisnik nema rezervacija, prikazuje se prigodna poruka s gumbom za brzi povratak na pretragu i rezervaciju.
 * **Povratna informacija:** Implementirane su poruke o uspjehu (npr. nakon slanja ocjene ili otkazivanja) kako bi korisnik bio siguran u ishod akcije.
-
-**Sažetak**
-
-`UserReservations` komponenta pruža potpunu kontrolu korisniku nad njegovim rezervacijama, osiguravajući integritet podataka kroz stroge validacije rokova za ocjenjivanje i jasnu vizualnu hijerarhiju statusa rezervacija.
 
 ---
 
@@ -520,10 +493,6 @@ Komponenta uključuje specifičnu poslovnu logiku za ocjenjivanje boravka:
 * **Persistentni Tabovi:** Koristi `localStorage` za spremanje aktivnog taba (`units` ili `users`), tako da korisnik ostaje na istom mjestu nakon osvježavanja stranice.
 * **Sidebar navigacija:** Jasno odvojene sekcije u bočnom izborniku za brzi prijelaz između različitih administrativnih zadataka.
 * **Instant feedback:** Lokalno stanje (state) se ažurira odmah nakon uspješnog API odgovora kako bi sučelje bilo responzivno bez potrebe za ponovnim učitavanjem cijele stranice.
-
-**Sažetak**
-
-`AdminDashboard` služi kao kontrolni centar aplikacije koji osigurava visoku razinu kontrole nad podacima, korisničkim pravima i globalnim postavkama, uz ugrađene sigurnosne mehanizme za zaštitu integriteta sustava.
 
 ---
 
@@ -568,10 +537,6 @@ Slanje obrasca se odvija u tri kritična koraka:
 * **Vizualni indikatori:** "Cover" značka (badge) i plavi okvir jasno signaliziraju koja je slika trenutno glavna.
 * **Sigurnosne potvrde:** `window.confirm` dijalog sprječava slučajan gubitak podataka prilikom odustajanja (Cancel).
 * **Automatska navigacija:** Nakon uspješne operacije, korisnik se vraća na `AdminDashboard`.
-
-**Sažetak**
-
-`ApartmentForm` predstavlja robustan alat za upravljanje sadržajem (CMS) koji osigurava integritet podataka kroz strogu validaciju i koordinaciju višestrukih API poziva potrebnih za istovremeno ažuriranje metapodataka i medijskih datoteka.
 
 ---
 
