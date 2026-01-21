@@ -711,7 +711,7 @@ Ovaj dokument pruža dubinski pregled arhitekture, sigurnosnih postavki i poslov
 
 ---
 ## Config
-### Sigurnosna Konfiguracija (`SecurityConfig.java`)
+### SecurityConfig.java
 Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
 
 * **CORS (Cross-Origin Resource Sharing):** Konfiguriran je da dopušta pristup isključivo s URL-a frontenda. Dozvoljava metode `GET`, `POST`, `PUT`, `DELETE` te nužna zaglavlja poput `Authorization`.
@@ -771,7 +771,7 @@ Upravlja cijelim životnim ciklusom boravka gosta.
 
 ---
 
-### 5. LocationController.java
+### 6. LocationController.java
 * Upravlja jednom globalnom adresom za cijeli objekt (npr. sjedište ili glavna recepcija) koja se koristi kao zadana lokacija ako specifična jedinica nema unesenu adresu.
 
 ---
@@ -792,11 +792,11 @@ Nazivi tablica u bazi podataka koriste **snake_case** (npr. `unit_reservation`, 
 
 ### 1. Rezervacije i Termini
 
-#### `ReservationRequest.java`
+#### 1.1. ReservationRequest.java
 Koristi se za slanje novih zahtjeva za rezervaciju s frontenda na backend.
 - **Ključna polja**: `startDate`, `endDate`, `personId`, `unitId`, broj gostiju i popis dodatnih pogodnosti (`amenities`).
 
-#### `OccupiedDateDTO.java`
+#### 1.2. OccupiedDateDTO.java
 Služi za slanje informacija o zauzetim terminima određenog smještaja.
 - **Svrha**: Omogućuje kalendaru na klijentskoj strani da vizualno onemogući odabir već zauzetih datuma.
 
@@ -804,11 +804,11 @@ Služi za slanje informacija o zauzetim terminima određenog smještaja.
 
 ### 2. Pretraga i Filtriranje
 
-#### `SearchParams.java`
+#### 2.1. SearchParams.java
 Objedinjuje sve parametre pretrage koje korisnik može unijeti.
 - **Sadržaj**: Tekstualni upit (`q`), lokacija, raspon cijena, minimalna ocjena, broj kreveta, te parametri za paginaciju (`page`, `size`) i sortiranje.
 
-#### `UnitFilterDTO.java`
+#### 2.2. UnitFilterDTO.java`
 Glavni objekt koji se vraća kao rezultat pretrage. 
 - **Sadržaj**: Sadrži sve bitne informacije za prikaz kartice smještaja: naziv, cijenu, prosječnu ocjenu, naslovnu sliku, lokaciju i ključne pogodnosti (WiFi, parking, klima).
 
@@ -816,11 +816,11 @@ Glavni objekt koji se vraća kao rezultat pretrage.
 
 ### 3. Statistika i Specijalizirani Prikazi
 
-#### `UnitCountDTO.java` (Record)
+#### 3.1. UnitCountDTO.java
 Koristi se za prikaz broja smještajnih jedinica po određenoj kategoriji (npr. po gradovima).
 - **Polja**: `label` (naziv kategorije), `count` (broj jedinica) i `image` (URL slike kategorije).
 
-#### `UnitTopRatedDTO.java` (Record)
+#### 3.2. UnitTopRatedDTO.java
 Optimiziran za "Highlight" sekcije na web stranici.
 - **Polja**: `idUnit`, `unitName`, `price`, `imageUrl` i `rating`. Fokusiran je isključivo na najbolje ocijenjene objekte.
 
@@ -828,7 +828,7 @@ Optimiziran za "Highlight" sekcije na web stranici.
 
 ### 4. Pomoćni Objekti
 
-#### `UnitSummaryDTO.java`
+#### 4.1. UnitSummaryDTO.java
 Skraćena verzija informacija o smještaju.
 - **Upotreba**: Koristi se u administrativnim sučeljima ili padajućim izbornicima gdje su potrebni samo osnovni podaci poput ID-a, naziva i tipa smještaja.
 
@@ -847,7 +847,7 @@ Ovaj modul definira strukturu baze podataka pomoću **JPA (Java Persistence API)
 
 ### 1. Korisnici i Uloge
 
-#### `Person.java`
+#### 1.1. Person.java
 Predstavlja korisnika sustava s definiranim ulogama i lokacijskim podacima.
 - **Uloge**: Razlikuje korisnike putem polja `isAdmin`, `isUser` i `isOwner`.
 - **Podaci**: Sadrži email (unique), ime, te podatke o državi i gradu.
@@ -857,13 +857,13 @@ Predstavlja korisnika sustava s definiranim ulogama i lokacijskim podacima.
 
 ### 2. Smještajne Jedinice i Slike
 
-#### `Unit.java`
+#### 2.1. Unit.java
 Središnji entitet koji opisuje smještajni objekt (apartman ili sobu).
 - **Hijerarhija**: Podržava "Parent-Child" strukturu (npr. zgrada -> apartman -> soba).
 - **Pogodnosti**: Sadrži brojna boolean polja za filtriranje (npr. `seaView`, `hasWifi`, `hasParking`, `hasAirConditioning`).
 - **Ocjenjivanje**: Polje `averageRating` se koristi za prikaz srednje ocjene jedinice klijentu.
 
-#### `UnitImg.java`
+#### 2.2. UnitImg.java
 Model za upravljanje galerijom fotografija smještaja.
 - **Poveznica**: Svaka slika sadrži URL i vezana je za roditeljsku jedinicu putem `id_unit` ključa.
 
@@ -871,13 +871,13 @@ Model za upravljanje galerijom fotografija smještaja.
 
 ### 3. Rezervacije i Postavke
 
-#### `UnitReservation.java`
+#### 3.1. UnitReservation.java
 Upravlja procesom zakupa jedinica i povratnim informacijama.
 - **Detalji boravka**: Pohranjuje datume (`startDate`, `endDate`), broj gostiju i odabrane dodatne usluge (`selectedAmenities`).
 - **Status**: Svaka rezervacija ima definirano stanje (default: "Pending").
 - **Recenzije**: Sadrži polja za `rating` i `ratingDate` nakon završenog boravka.
 
-#### `LocationSettings.java`
+#### 3.2. LocationSettings.java
 Služi za pohranu globalnih informacija o lokaciji objekta (adresa i Google Maps URL).
 - **Specifičnost**: Koristi fiksni ID (1L) jer je predviđen samo jedan unos u bazi.
 
@@ -899,28 +899,28 @@ Ovaj modul sadrži definicije repozitorija koji upravljaju komunikacijom između
 
 ---
 
-### 1. `UnitRepo.java`
+### 1. UnitRepo.java
 Glavni repozitorij za upravljanje smještajnim jedinicama. Sadrži najkompleksniju logiku pretrage u sustavu.
 - **Napredno filtriranje**: Metoda `filterUnitsDTO` koristi masivni JPQL upit koji provjerava dostupnost, kapacitet, cijenu i brojne pogodnosti (Wi-Fi, parking, pogled).
 - **Logika dostupnosti**: Upit provjerava preklapanje datuma s postojećim rezervacijama te podržava logiku za jedinice s više soba.
 - **Statistika**: Sadrži metode za prebrojavanje slobodnih jedinica prema broju kreveta ili vrsti pogleda.
 - **Osvježavanje ocjena**: Sadrži `@Modifying` query koji sinkronizira prosječnu ocjenu (`averageRating`) jedinice na temelju svih završenih rezervacija.
 
-### 2. `UnitReservationRepo.java`
+### 2. UnitReservationRepo.java
 Upravlja svim podacima vezanim uz rezervacije i termine.
 - **Dohvat s grafom**: Koristi `@EntityGraph` kako bi učinkovito učitao jedinice, slike i podatke o osobama u jednom upitu, izbjegavajući `LazyInitializationException`.
 - **Provjera preklapanja**: Metode poput `existsOverlapping` i `isUnitOccupied` osiguravaju da se ista jedinica ne može rezervirati dva puta u istom terminu.
 - **Zauzeti datumi**: Pruža podatke o zauzetosti za prikaz na kalendaru frontenda.
 
-### 3. `PersonRepo.java`
+### 3. PersonRepo.java
 Upravlja korisničkim računima i podacima.
 - **Autentifikacija**: Sadrži metodu `findByEmail` koja služi kao primarni način identifikacije korisnika pri prijavi.
 
-### 4. `UnitImgRepo.java`
+### 4. UnitImgRepo.java
 Specijalizirani repozitorij za upravljanje slikama.
 - **Dohvat po jedinici**: Omogućuje brzo listanje svih slika koje pripadaju određenom smještaju pomoću `findByUnitIdUnit`.
 
-### 5. `LocationRepo.java`
+### 5. LocationRepo.java
 Jednostavno sučelje za upravljanje postavkama lokacije.
 - Omogućuje dohvat i ažuriranje globalnih adresa i URL-ova za mape.
 
@@ -945,7 +945,7 @@ Servisi su dizajnirani da budu "stateless" i koriste `RestTemplate` za vanjske A
 
 ### 1. Upravljanje Jedinicama i Pretraga
 
-#### `UnitService.java`
+#### 1.1. UnitService.java
 Služi kao most prema `UnitRepo` za složeno filtriranje smještaja.
 - **Optimizirana pretraga**: Prima opsežne parametre (kapacitet, pogled, cijena, datumi) i poziva optimizirane DTO upite iz baze.
 - **Logika pretraživanja**: Osigurava da se pretraga vrši samo nad glavnim jedinicama (gdje je `parentUnit` null) kako bi se izbjeglo duplanje soba u rezultatima.
@@ -954,12 +954,12 @@ Služi kao most prema `UnitRepo` za složeno filtriranje smještaja.
 
 ### 2. Upravljanje Datotekama i Cloud Pohrana
 
-#### `FileService.java`
+#### 2.1. FileService.java
 Centralno mjesto za rad sa S3/Supabase pohranom.
 - **Upload i Brisanje**: Omogućuje prijenos (`putObject`) i uklanjanje datoteka s clouda.
 - **Manipulacija**: Sadrži logiku za premještanje datoteka (`moveFile`) i listanje sadržaja foldera.
 
-#### `FileCleanupService.java`
+#### 2.2. FileCleanupService.java
 Automatski servis za održavanje integriteta pohrane.
 - **Startup Cleanup**: Prilikom pokretanja aplikacije, u zasebnoj dretvi provjerava cloud pohranu i briše datoteke onih jedinica koje više ne postoje u bazi podataka.
 
@@ -967,12 +967,12 @@ Automatski servis za održavanje integriteta pohrane.
 
 ### 3. Dokumentacija i Komunikacija
 
-#### `PdfService.java`
+#### 3.1. PdfService.java
 Generira službene potvrde o rezervaciji u PDF formatu.
 - **Struktura dokumenta**: Automatski kreira zaglavlja, popise odabranih pogodnosti i financijski pregled (izračun ukupne cijene na temelju noćenja).
 - **Dinamički podaci**: Koristi `LocationSettings` za ispis adrese i kontakt podataka na dnu dokumenta.
 
-#### `EmailService.java`
+#### 3.2. EmailService.java
 Upravlja slanjem obavijesti korisnicima putem Brevo API-ja.
 - **Potvrde rezervacija**: Šalje e-mailove s priloženim PDF dokumentom nakon primitka upita.
 - **Asinkronost**: Koristi `@Async` kako slanje e-maila ne bi usporilo proces same rezervacije na sučelju.
