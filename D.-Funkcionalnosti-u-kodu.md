@@ -635,11 +635,13 @@ Stranica je organizirana u jasne sekcije radi postizanja maksimalne preglednosti
 
 # Backend sažetak
 
-## Sigurnosna konfiguracija (SecurityConfig)
+Ovaj dokument pruža dubinski pregled arhitekture, sigurnosnih postavki i poslovne logike backend dijela aplikacije za rezervaciju smještaja. Sustav je dizajniran kao REST API koji komunicira s React frontendom i koristi OAuth2/JWT za autentifikaciju.
 
-### Glavne rute (API Security Policy):
+## Rute
 
-### Javne rute (Dostupne svim posjetiteljima):
+### 1. Javne rute
+
+Dostupne svim posjetiteljima.
 Rute koje omogućuju osnovno pregledavanje sadržaja, pretragu i rad kalendara bez potrebe za prijavom:
 
 * **/unit/all**, **/unit/filter**, **/unit/top-rated**: Osnovno dohvaćanje i filtriranje smještajnih jedinica.
@@ -648,7 +650,9 @@ Rute koje omogućuju osnovno pregledavanje sadržaja, pretragu i rad kalendara b
 * **/unitReservation/occupied-dates/**: Ključna ruta za kalendar koja omogućuje prikaz zauzetosti.
 * **/api/location**: Javni pristup općim informacijama o lokaciji objekta (GET metoda).
 
-### Korisničke rute (Zahtijevaju validan JWT / Login)
+### 2. Korisničke rute
+
+Zahtijevaju validan JWT / Login.
 Rute namijenjene prijavljenim gostima za interakciju sa sustavom rezervacija:
 
 * **/addPerson**, **/me**, **/updateCountry**: Inicijalna registracija nakon Google prijave i upravljanje profilom korisnika.
@@ -656,7 +660,9 @@ Rute namijenjene prijavljenim gostima za interakciju sa sustavom rezervacija:
 * **/unitReservation/my-reservations**: Pregled povijesti i trenutno aktivnih rezervacija korisnika.
 * **/unitReservation/cancel/** & **/unitReservation/rate/**: Akcije otkazivanja i ocjenjivanja vlastitih rezervacija.
 
-### Administrativne i Vlasničke rute (Login + RBAC kontrola)
+### 3. Administrativne i Vlasničke rute
+
+Login + RBAC kontrola
 Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjeravaju uloge (Admin/Owner):
 
 * **/unit/add**, **/unit/update/**: Upravljanje (dodavanje i uređivanje) smještajnim jedinicama i njihovim opisima.
@@ -669,7 +675,7 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 ## Objašnjenja Security komponenti
 
-## SecurityFilterChain (Centralna zaštita)
+### SecurityFilterChain (Centralna zaštita)
 
 **Izolacija resursa**: Koristi `requestMatchers` za precizno definiranje tko može pristupiti kojem dijelu sustava. Ovo osigurava da kritične funkcije, poput promjene uloga ili brisanja jedinica, budu nedostupne običnim posjetiteljima.
 
@@ -677,7 +683,9 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 **Regex validacija rute**: Putanja `/unit/{id:[0-9]+}` koristi regularne izraze kako bi osigurala da se API poziva isključivo s brojčanim identifikatorima, čime se automatski odbacuju neispravni upiti već na razini sigurnosnog filtra.
 
-## CORS Configuration (Cross-Origin Resource Sharing)
+---
+
+### CORS Configuration (Cross-Origin Resource Sharing)
 
 **Dinamička sigurnost podrijetla**: Backend strogo kontrolira pristup i dopušta komunikaciju isključivo s adrese definirane u `${frontend.url}` varijabli, sprječavajući zahtjeve s neovlaštenih domena.
 
@@ -685,7 +693,9 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 **Optimizacija performansi (MaxAge)**: Postavljanjem `setMaxAge(3600L)`, preglednik sprema dopuštenja (preflight odgovore) na jedan sat. To ubrzava rad frontenda jer se smanjuje broj ponovljenih provjera sigurnosnih polica pri svakom kliku.
 
-## OAuth2 & JWT Integracija
+---
+
+### OAuth2 & JWT Integracija
 
 **Google OAuth kompatibilnost**: Integracija s `jwt(Customizer.withDefaults())` omogućuje backendu da automatski prepozna, dekodira i validira tokene koje korisnik dobije nakon prijave putem Google-a na frontend aplikaciji.
 
@@ -696,20 +706,7 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 **Onemogućavanje zaštite**: CSRF zaštita je isključena (`csrf.disable()`) jer se aplikacija oslanja na JWT tokene u `Authorization` headeru. Budući da se autentifikacija ne vrši putem automatskih kolačića (cookies) preglednika, rizik od CSRF napada je eliminiran samim dizajnom komunikacije.
 
 ---
----
 
-## Kontroleri poslovne logike
-
-Ovaj dio sustava upravlja komunikacijom između frontenda i baze podataka, provodi sigurnosne provjere te izvršava kompleksne poslovne procese poput obrade slika i automatizacije rezervacija.
-
----
-
-
-# Dokumentacija Backend Sustava: Room-Rently (Spring Boot)
-
-Ovaj dokument pruža dubinski pregled arhitekture, sigurnosnih postavki i poslovne logike backend dijela aplikacije za rezervaciju smještaja. Sustav je dizajniran kao REST API koji komunicira s React frontendom i koristi OAuth2/JWT za autentifikaciju.
-
----
 ## Config
 ### SecurityConfig.java
 Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
@@ -724,6 +721,14 @@ Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
 ---
 
 ## Controller 
+
+Ovaj modul predstavlja ulaznu točku u aplikaciju. Controlleri su odgovorni za primanje HTTP zahtjeva s frontenda, njihovu obradu putem servisa te vraćanje odgovarajućih HTTP odgovora klijentu.
+
+**Tehnologije**
+- **Spring RestController**: Definira klase kao RESTful web servise.
+- **Request Mapping**: Korištenje anotacija poput `@GetMapping`, `@PostMapping`, `@PutMapping` i `@DeleteMapping` za usmjeravanje ruta.
+- **ResponseEntity**: Omogućuje preciznu kontrolu nad HTTP statusnim kodovima (200 OK, 201 Created, 404 Not Found, itd.).
+- **Cross-Origin Resource Sharing (CORS)**: Konfiguriran za sigurnu komunikaciju s frontend klijentom.
 
 ---
 
