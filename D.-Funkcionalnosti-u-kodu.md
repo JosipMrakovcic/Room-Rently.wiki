@@ -106,12 +106,7 @@ Za svaku jedinicu prikazuju se:
 
 Ako slika ne postoji, prikazuje se placeholder s ikonom kamere.
 
-**Navigacija**
-
-Klikom na karticu:
-
-* Navigira se na `/hotels/{idUnit}`
-* Scroll se vraća na vrh stranice
+**Klikom na karticu navigira se na `/hotels/{idUnit}`**
 
 ---
 
@@ -216,11 +211,11 @@ Ovisno o ulozi korisnika, prikazuju se različite opcije:
 
 Svaki prijavljeni korisnik ima mogućnost odjave.
 
-**Modal za lokaciju korisnika**
+**Lokacija korisnika**
 
-Ako korisnik nema definiranu državu ili grad, automatski se prikazuje modal za unos lokacije.
+Ako korisnik nema definiranu državu ili grad, automatski se prikazuje prozor za unos lokacije.
 
-Modal omogućuje:
+Prozor omogućuje:
 
 * Odabir države i grada iz unaprijed definiranih opcija
 * Ručni unos države ili grada ako je odabrano "Other"
@@ -323,13 +318,9 @@ Klikom na kategoriju korisnik se preusmjerava na stranicu s rezultatima (`/hotel
 
 Ako slika s backenda nije dostupna ili se ne može učitati, automatski se prikazuje zadana slika kako bi se osigurao stabilan UI.
 
-**Namjena**
-
-Komponenta služi kao vizualni i funkcionalni ulaz u pretragu smještaja, s fokusom na jednostavnost korištenja i preglednost.
-
 ---
 
-## Reserve modal
+## ReserveModal
 
 **Opis komponente**
 
@@ -360,7 +351,7 @@ Kada korisnik pritisne "Confirm Reservation", podaci se šalju na server. U slu�
 Komponenta prima sljedeće props:
 
 - `setOpenReserve`: funkcija za zatvaranje modala
-- `unit`: objekt koji sadrži podatke o smještajnoj jedinici
+- `unit`: objekt koji sadrži podake o smještajnoj jedinici
 
 **Stanje komponente**
 
@@ -447,7 +438,7 @@ Komponenta dinamički renderira detalje o smještaju koristeći kondicionalni pr
 Komponenta uključuje specifičnu poslovnu logiku za ocjenjivanje boravka:
 
 * **Vremensko ograničenje:** Korisnik može ocijeniti smještaj samo ako je status rezervacije `Completed` i ako nije prošlo više od **3 dana** od završetka boravka (`endDate`).
-* **Jednokratna ocjena:** Jednom dana ocjena se sprema i prikazuje (npr. "8/10 ⭐"), onemogućujući ponovno ocjenjivanje iste rezervacije.
+* **Jednokratna ocjena:** Jednom dana ocjena se sprema i prikazuje (npr. "8/10"), onemogućujući ponovno ocjenjivanje iste rezervacije.
 * **Skala ocjena:** Korisnik bira ocjenu od 1 do 10 putem interaktivnih gumba.
 
 **Korisničko iskustvo (UX)**
@@ -621,11 +612,6 @@ Stranica je organizirana u jasne sekcije radi postizanja maksimalne preglednosti
 * **Searchitem:** Svaki rezultat pretrage prikazuje se putem modularne `Searchitem` komponente koja prima podatke o jedinici.
 * **Loading & Empty states:** Jasno komunicira stanje procesa ("Loading...") ili situaciju kada nema rezultata ("No results found").
 
-**Tehničke specifikacije**
-
-* **Biblioteke:** `axios` (mrežni zahtjevi), `date-fns` (manipulacija datumima), `react-date-range` (kalendar).
-* **Navigacija:** Koristi `useNavigate` za povratak na početnu stranicu te za prosljeđivanje stanja između ruta.
-
 ---
 
 ## Landingscreen
@@ -644,11 +630,6 @@ Stranica je organizirana u jasne sekcije radi postizanja maksimalne preglednosti
 * **Branding:** Ističe naziv platforme ("Room-Rently") i kratki, upečatljivi slogan koji objašnjava vrijednost usluge (od soba do modernih apartmana).
 * **Layout:** Koristi standardnu `row/col` mrežnu strukturu (vjerojatno baziranu na Bootstrapu ili sličnom sustavu) kako bi se osiguralo centralizirano i responzivno prikazivanje sadržaja.
 * **Stilizacija:** Stilovi su izolirani u `Landingscreen.css`, što omogućuje specifično vizualno oblikovanje pozadine (često preko cijelog zaslona) bez utjecaja na ostatak aplikacije.
-
-**Tehničke specifikacije**
-
-* **Routing:** Oslanja se na React Router za klijentsku navigaciju bez osvježavanja stranice.
-* **Component Type:** Funkcionalna React komponenta.
 
 ---
 
