@@ -208,7 +208,6 @@ Komponenta je statična, bez korisničke interakcije, te se koristi isključivo 
 ---
 
 ## Navbar
-# Navbar komponenta – sažeta dokumentacija
 
 **Opis**
 
