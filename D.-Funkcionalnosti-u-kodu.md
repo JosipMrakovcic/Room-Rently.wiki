@@ -727,7 +727,7 @@ Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
 
 ---
 
-### Upravljanje Korisnicima i Rolama (`PersonController.java`)
+### PersonController.java
 Upravlja profilima korisnika i sustavom dozvola.
 
 * **Automatska registracija (`/addPerson`):** Pri prvoj prijavi korisnika, sustav ga sprema u bazu podataka. 
@@ -737,7 +737,7 @@ Upravlja profilima korisnika i sustavom dozvola.
 
 ---
 
-### Logika Smještajnih Jedinica (`UnitController.java`)
+### UnitController.java
 Upravlja objektima (apartmani, sobe) i njihovom sinkronizacijom.
 
 * **Automatizacija soba:** Ako se kreira objekt koji nije apartman (npr. Hostel), sustav na temelju unesenog broja soba automatski generira pod-jedinice ("Soba 01", "Soba 02", itd.).
@@ -746,7 +746,7 @@ Upravlja objektima (apartmani, sobe) i njihovom sinkronizacijom.
 
 ---
 
-### Multimedija i Slike (`UnitImgController.java`)
+### UnitImgController.java
 Upravlja vizualnim identitetom smještaja.
 
 * **Sustav mapa:** Slike su organizirane u `cover` (naslovna) i `other` (ostale) mape. 
@@ -755,7 +755,7 @@ Upravlja vizualnim identitetom smještaja.
 
 ---
 
-### Sustav Rezervacija (`UnitReservationController.java`)
+### UnitReservationController.java
 Upravlja cijelim životnim ciklusom boravka gosta.
 
 * **Automatska dodjela soba:** Ako korisnik rezervira sobu u objektu s više jedinica, sustav automatski pronalazi i dodjeljuje prvu slobodnu sobu za te datume.
@@ -765,7 +765,7 @@ Upravlja cijelim životnim ciklusom boravka gosta.
 
 ---
 
-### Automatizacija i Pozadinski Zadaci (`ReservationTask.java`)
+### ReservationTask.java
 * **Cron Job:** Svaki dan u ponoć (`0 0 0 * * *`), sustav pokreće automatsku provjeru.
 * **Auto-Complete:** Rezervacije koje su u statusu "Confirmed", a čiji je datum završetka prošao, automatski se prebacuju u status "Completed", omogućujući korisnicima da ostave recenziju.
 
