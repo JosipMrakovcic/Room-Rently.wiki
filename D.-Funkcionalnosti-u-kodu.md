@@ -48,9 +48,7 @@ Rute za upravljanje objektima i poslovanjem:
 
 Prilikom učitavanja komponente šalje se `GET` zahtjev na:
 
-```
-GET /unit/counts-by-view
-```
+`GET /unit/counts-by-view`
 
 Rezultat se sprema u stanje `viewData` i koristi za prikaz broja jedinica i slika po tipu pogleda.
 
@@ -758,7 +756,7 @@ Upravlja cijelim životnim ciklusom boravka gosta.
 ---
 
 ### 5. ReservationTask.java
-* **Cron Job:** Svaki dan u ponoć (`0 0 0 * * *`), sustav pokreće automatsku provjeru.
+* **Cron Job:** Svaki dan u ponoć, sustav pokreće automatsku provjeru.
 * **Auto-Complete:** Rezervacije koje su u statusu "Confirmed", a čiji je datum završetka prošao, automatski se prebacuju u status "Completed", omogućujući korisnicima da ostave recenziju.
 
 ---
@@ -930,9 +928,6 @@ Ovaj modul sadrži poslovnu logiku aplikacije. Servisi djeluju kao posrednici iz
 - **Brevo API**: Slanje transakcijskih e-mailova putem REST klijenta.
 - **@Async**: Omogućuje asinkrono izvršavanje dugotrajnih radnji (e-mail, PDF) bez blokiranja korisnika.
 
-**Arhitektonska Napomena**
-Servisi su dizajnirani da budu "stateless" i koriste `RestTemplate` za vanjske API pozive. Svi procesi koji uključuju vanjske servise (S3, Brevo) imaju ugrađeno logiranje pogrešaka kako bi se olakšao debug na produkcijskom okruženju (npr. Render/Supabase).
-
 ---
 
 ### 1. Upravljanje Jedinicama i Pretraga
@@ -971,8 +966,6 @@ Upravlja slanjem obavijesti korisnicima putem Brevo API-ja.
 - **Fleksibilnost**: Podržava slanje HTML sadržaja i različite statuse (Confirmed, Rejected).
 
 ---
-
-
 
 ## Garbage Collection (Cloud Edition)
 
