@@ -38,20 +38,18 @@ Rute za upravljanje objektima i poslovanjem:
 
 ## Featured
 
-# Featured komponenta – sažeta dokumentacija
-
-### Opis
+**Opis**
 
 `Featured` je React funkcionalna komponenta koja prikazuje istaknute kategorije smještajnih jedinica prema **tipu pogleda** (Sea, Village, Lake). Podaci (broj jedinica i slike) dohvaćaju se s backend API-ja, a klik na kategoriju vodi na stranicu s hotelima uz primjenu odgovarajućeg filtera.
 
-### Tehnologije
+**Tehnologije**
 
 * React (`useState`, `useEffect`)
 * React Router DOM (`useNavigate`)
 * Axios
 * CSS (`featured.css`)
 
-### Konfiguracija
+**Konfiguracija**
 
 Komponenta koristi varijablu okruženja:
 
@@ -59,7 +57,7 @@ Komponenta koristi varijablu okruženja:
 REACT_APP_API_URL=<backend_api_url>
 ```
 
-### Dohvat podataka
+**Dohvat podataka**
 
 Prilikom učitavanja komponente šalje se `GET` zahtjev na:
 
@@ -69,7 +67,7 @@ GET /unit/counts-by-view
 
 Rezultat se sprema u stanje `viewData` i koristi za prikaz broja jedinica i slika po tipu pogleda.
 
-### Navigacija i filtriranje
+**Navigacija i filtriranje**
 
 Klik na pojedinu kategoriju:
 
@@ -77,7 +75,7 @@ Klik na pojedinu kategoriju:
 * Prosljeđuje filter prema pogledu (npr. `seaView: true`)
 * Resetira scroll na vrh stranice
 
-### Kategorije pogleda
+**Kategorije pogleda**
 
 Kategorije su definirane statički i povezane s backend podacima preko `label` vrijednosti:
 
@@ -87,16 +85,15 @@ Kategorije su definirane statički i povezane s backend podacima preko `label` v
 
 Ako API ne vrati sliku ili dođe do greške, koristi se **default slika**.
 
-### Izvoz
+**Izvoz**
 
 ```js
 export default Featured;
 ```
 
-### Sažetak
+**Sažetak**
 
 `Featured` komponenta omogućuje jednostavan i dinamičan prikaz istaknutih tipova pogleda te služi kao ulazna točka za filtrirano pretraživanje smještajnih jedinica.
-
 
 ---
 
