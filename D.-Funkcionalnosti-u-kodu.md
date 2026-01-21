@@ -701,22 +701,9 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 **Defaultna zaštita (AnyRequest)**: Svaka ruta koja nije izričito navedena u javnoj sekciji automatski se postavlja u `authenticated()` mod, primjenjujući sigurnosni princip "Zero Trust" – sve je zaključano dok se ne dokaže identitet.
 
-## CSRF (Cross-Site Request Forgery)
+### CSRF (Cross-Site Request Forgery)
 
 **Onemogućavanje zaštite**: CSRF zaštita je isključena (`csrf.disable()`) jer se aplikacija oslanja na JWT tokene u `Authorization` headeru. Budući da se autentifikacija ne vrši putem automatskih kolačića (cookies) preglednika, rizik od CSRF napada je eliminiran samim dizajnom komunikacije.
-
----
-
-## Config
-### SecurityConfig.java
-Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
-
-* **CORS (Cross-Origin Resource Sharing):** Konfiguriran je da dopušta pristup isključivo s URL-a frontenda. Dozvoljava metode `GET`, `POST`, `PUT`, `DELETE` te nužna zaglavlja poput `Authorization`.
-* **OAuth2 Resource Server:** Backend djeluje kao resursni poslužitelj koji validira JWT tokene.
-* **Autorizacijska pravila:**
-    * **Javne rute:** Pregled smještaja, filtriranje, statistike i zauzeti datumi dostupni su svima bez prijave.
-    * **Korisničke rute:** Rezervacija smještaja, otkazivanje vlastitih rezervacija, ocjenjivanje i ažuriranje profila zahtijevaju autentifikaciju.
-    * **Admin/Owner rute:** Dodavanje/uređivanje jedinica, upravljanje slikama, promjena uloga korisnika i potvrđivanje rezervacija zaštićeni su i zahtijevaju posebne privilegije.
 
 ---
 
