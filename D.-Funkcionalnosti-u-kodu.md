@@ -702,257 +702,282 @@ Iako su zaštićene osnovnom autentifikacijom, ove rute u kontrolerima provjerav
 
 Ovaj dio sustava upravlja komunikacijom između frontenda i baze podataka, provodi sigurnosne provjere te izvršava kompleksne poslovne procese poput obrade slika i automatizacije rezervacija.
 
-### Glavne rute :
+---
 
-### Javne rute (Dostupne svim posjetiteljima):
-* **/unit/all**, **/unit/filter**, **/unit/summary**: Pregledavanje i napredna pretraga smještaja.
-* **/unit/top-rated**, **/unit/counts-by-beds/view**: Statistike za početnu stranicu.
-* **/unitReservation/occupied-dates/{unitId}**: Provjera dostupnosti (kalendar).
-* **/api/location (GET)**: Dohvaćanje službene adrese objekta.
 
-### Korisničke rute (Za prijavljene goste):
-* **/addPerson**, **/me**, **/updateCountry**: Upravljanje korisničkim profilom i registracija.
-* **/unitReservation/add**: Slanje zahtjeva za rezervaciju (Inquiry).
-* **/unitReservation/my-reservations**: Pregled vlastitih putovanja.
-* **/unitReservation/cancel/{id}** & **/rate/{id}**: Otkazivanje i ocjenjivanje završenih boravaka.
+# Dokumentacija Backend Sustava: Room-Rently (Spring Boot)
 
-### Administrativne rute (Admin / Owner privilegije):
-* **/unit/add** & **/unit/update/{id}**: Kreiranje i kompleksna sinkronizacija apartmana/soba.
-* **/unitImg/upload**, **/delete**, **/set-cover**: Upravljanje galerijama i Cloud pohranom.
-* **/unitImg/delete-full/{id}**: Potpuno uklanjanje objekta i pripadajućih rezervacija.
-* **/unitReservation/all**: Centralni pregled poslovanja za vlasnike.
-* **/unitReservation/update-status/{id}**: Odobravanje ili odbijanje zahtjeva gostiju.
-* **/allPersons**, **/deletePerson**, **/updateRole**: Upravljanje korisničkim pravima.
+Ovaj dokument pruža dubinski pregled arhitekture, sigurnosnih postavki i poslovne logike backend dijela aplikacije za rezervaciju smještaja. Sustav je dizajniran kao REST API koji komunicira s React frontendom i koristi OAuth2/JWT za autentifikaciju.
+
+---
+## Config
+### Sigurnosna Konfiguracija (`SecurityConfig.java`)
+Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
+
+* **CORS (Cross-Origin Resource Sharing):** Konfiguriran je da dopušta pristup isključivo s URL-a frontenda. Dozvoljava metode `GET`, `POST`, `PUT`, `DELETE` te nužna zaglavlja poput `Authorization`.
+* **OAuth2 Resource Server:** Backend djeluje kao resursni poslužitelj koji validira JWT tokene.
+* **Autorizacijska pravila:**
+    * **Javne rute:** Pregled smještaja, filtriranje, statistike i zauzeti datumi dostupni su svima bez prijave.
+    * **Korisničke rute:** Rezervacija smještaja, otkazivanje vlastitih rezervacija, ocjenjivanje i ažuriranje profila zahtijevaju autentifikaciju.
+    * **Admin/Owner rute:** Dodavanje/uređivanje jedinica, upravljanje slikama, promjena uloga korisnika i potvrđivanje rezervacija zaštićeni su i zahtijevaju posebne privilegije.
 
 ---
 
-## Objašnjenja komponenti Backenda
-
-## UnitController & UnitImgController (Upravljanje objektima)
-
-**Hibridna struktura (Apartman vs. Soba)**: Sustav prepoznaje razliku u tipu smještaja. Ako se dodaje "Soba" s više jedinica, backend automatski generira pod-entitete (npr. "Soba 01", "Soba 02"). Prilikom ažuriranja (`update`), sustav inteligentno provjerava buduće rezervacije prije nego dopusti smanjenje broja soba.
-
-
-
-**Cloud Storage & Media Management**: Slike se ne spremaju na server, već na S3 Cloud. 
-* **Folder Logic**: Slike su strogo odvojene u `/cover/` i `/other/` foldere. 
-* **Atomic Updates**: Promjena naslovne slike (`set-cover`) fizički premješta datoteku na Cloudu i istovremeno ažurira bazu, osiguravajući da frontend uvijek povlači ispravan URL.
-* **Full Cleanup**: Brisanje objekta (`delete-full`) pokreće lančanu reakciju: brišu se podaci iz baze, brišu se sve slike s Clouda i šalju se email obavijesti gostima čije su rezervacije otkazane.
-
-## UnitReservationController (Booking Engine)
-
-**Algoritam slobodnih soba**: Prilikom rezervacije, sustav ne traži samo "postoji li smještaj", već aktivno traži prvu slobodnu pod-jedinicu koja nema preklapanje datuma (`datesOverlap`). Koristi se sortiranje po ID-u kako bi se osigurala konzistentna dodjela soba.
-
-**Logika zauzetosti (Occupied Dates)**: 
-Backend izračunava zauzetost u realnom vremenu:
-1. Mapira sve rezervacije po danima u `HashMap`.
-2. Uspoređuje broj rezervacija s ukupnim kapacitetom objekta.
-3. Tek kada su *sve* sobe istog tipa zauzete, taj dan se šalje frontendu kao blokiran.
-
-**Automatizacija ocjena**: Metoda `rate` vrši strogu validaciju (korisnik mora biti vlasnik rezervacije, status mora biti `Completed`). Nakon uspješnog ocjenjivanja, pokreće se nativni SQL upit koji trenutno osvježava prosječnu ocjenu cijelog objekta.
-
-## PersonController & Security Logic
-
-**Google OAuth Sinkronizacija**: Prilikom prve prijave, `/addPerson` izvlači email i ime iz JWT-a. Implementiran je **First User Admin** sustav – prvi korisnik u bazi automatski postaje administrator, dok svi ostali dobivaju `User` ulogu.
-
-**Location Guard**: Putem `LocationController`-a i `updateCountry` metode, sustav osigurava integritet podataka. Globalna adresa objekta je fiksirana na `ID 1`, što olakšava frontendu dohvaćanje podataka bez pretraživanja cijele tablice.
-
-## ReservationTask (Background Workers)
-
-**Cron Automatizacija**: Sustav svaku ponoć pokreće `autoCloseReservations`. 
-* Pronalazi sve potvrđene rezervacije kojima je prošao datum odlaska.
-* Automatski postavlja status na `Completed`.
-* Ovime se omogućuje korisnicima da daju recenzije bez ručne intervencije vlasnika, čime se održava dinamika platforme.
-
----
----
-
-## DTO sloj (Data Transfer Objects)
-
-DTO komponente služe kao lagani omotači za podatke koji se šalju između frontenda i backenda. Njihova glavna svrha je optimizacija prometa (slanje samo potrebnih polja) i sigurnost (skrivanje internih struktura baze podataka).
-
-### Glavne strukture :
-
-### Rezervacijski i kalendarski DTO-ovi:
-* **OccupiedDateDTO**: Koristi se za slanje zauzetih termina frontendu. Šalje se kao par `startDate` i `endDate`, što omogućuje React kalendaru da vizualno blokira cijele raspone datuma.
-* **ReservationRequest**: Objekt koji prima podatke s "Reserve" modala. Sadrži sve potrebne informacije za kreiranje rezervacije, uključujući listu pogodnosti (`amenities`) koje je korisnik odabrao (npr. doručak, parking).
-
-### Pretraga i filtriranje:
-* **SearchParams**: Kompleksni objekt koji objedinjuje sve moguće parametre pretrage (datume, kapacitet, cijene, sortiranje i paginaciju). Omogućuje čišći kod u kontroleru jer ne zahtijeva desetke pojedinačnih `@RequestParam` deklaracija.
-* **UnitFilterDTO**: Specifično dizajniran za listu rezultata pretrage (`/hotels`). Sadrži ključne informacije poput naslovne slike, prosječne ocjene i osnovnih pogodnosti, čime se izbjegava učitavanje teških povezanih objekata iz baze.
-
-### Statistika i prikaz:
-* **UnitCountDTO**: Koristi Java `record` (za nepromjenjivost i brzinu). Služi za prikaz kategorija na početnoj stranici (npr. "Sea view: 5 units"), noseći labelu, broj jedinica i URL reprezentativne slike.
-* **UnitTopRatedDTO**: Optimizirani record za "Featured" sekciju. Prenosi samo 5 ključnih polja (ID, ime, cijena, slika, ocjena) za najbrže moguće renderiranje najbolje ocijenjenih objekata.
-* **UnitSummaryDTO**: Najlakši DTO u sustavu. Sadrži samo osnovnu identifikaciju i tip jedinice, a koristi se za brze "dropdown" izbornike ili administrativne liste gdje detaljni opisi nisu potrebni.
+## Controller 
 
 ---
 
-## Objašnjenja komponenti Backenda
+### Upravljanje Korisnicima i Rolama (`PersonController.java`)
+Upravlja profilima korisnika i sustavom dozvola.
 
-## Arhitektonska optimizacija
-
-**Smanjenje mrežnog opterećenja**: Umjesto slanja cijelog `Unit` modela (koji sadrži dugačke opise, liste svih slika i sve povijesne rezervacije), DTO-ovi poput `UnitSummaryDTO` smanjuju veličinu JSON odgovora i do 90%. To je ključno za brzi odziv aplikacije na mobilnim mrežama.
-
-**Korištenje Java Record-a**: Za objekte poput `UnitCountDTO` i `UnitTopRatedDTO` korišten je moderni Java `record` tip. Zapisi su po dizajnu nepromjenjivi (`immutable`), što ih čini savršenim za "read-only" operacije prikaza statistika i najbolje ocijenjenih jedinica.
-
-
-
-## Integracija s Frontend logikom
-
-**Mapiranje na UI komponente**: 
-* Polja u `UnitFilterDTO` (npr. `hasWifi`, `hasParking`) izravno odgovaraju ikonama koje se prikazuju na karticama smještaja u rezultatima pretrage. 
-* `numRooms` i `numBeds` su dodani u ovaj DTO kako bi frontend mogao odmah prikazati specifikacije bez dodatnog API poziva.
-
-**Fleksibilnost pretrage**: `SearchParams` podržava napredne značajke poput paginacije (`page`, `size`) i sortiranja (`sort`, `order`), što omogućuje frontendu da implementira "Beskonačni scroll" ili sortiranje po cijeni bez promjene backend logike.
-
-## Sigurnost i validacija
-
-**Enkapsulacija logike**: `ReservationRequest` prima listu stringova za pogodnosti, koju backend kasnije u kontroleru spaja (`String.join`) i sprema u bazu. Ovakav pristup odvaja način na koji frontend šalje podatke (kao niz) od načina na koji ih baza pohranjuje (kao tekstualni niz).
-
-**Dosljednost imenovanja**: Iako Java koristi standardno imenovanje (npr. `isApartment`), DTO-ovi su prilagođeni (`apartment`) kako bi serijalizacija u JSON bila što prirodnija za JavaScript i React na frontendu, izbjegavajući potencijalne probleme s "is" prefiksima u nekim JSON parserima.
-
----
----
-
-## Modeli podataka (Database Entities)
-
-Modeli predstavljaju srce aplikacije i preslikavaju se izravno u tablice baze podataka putem Hibernate-a (ORM). Oni definiraju strukturu informacija, od korisničkih profila do kompleksnih veza između smještajnih jedinica i njihovih slika.
-
-### Glavne entitetske grupe :
-
-### Smještaj i mediji (Unit & UnitImg):
-* **Unit (Smještaj)**: Centralni entitet s preko 20 polja. Podržava rekurzivnu vezu (Self-reference) preko `parent_unit_id`, što omogućuje hijerarhiju gdje jedan "Hotel" može imati više "Soba". Sadrži sve tehničke specifikacije (pogled na more, WiFi, klima) i prosječnu ocjenu koja se sinkronizira s recenzijama.
-* **UnitImg (Galerija)**: Povezan s jedinicom putem `ManyToOne` veze. Pohranjuje URL-ove slika s Clouda, osiguravajući da podaci o medijima budu odvojeni od same logike smještaja radi boljih performansi.
-
-### Korisnici i Sigurnost (Person):
-* **Person (Korisnik)**: Definira uloge putem tri Boolean zastavice (`is_admin`, `is_user`, `is_owner`). Koristi `@JsonProperty` kako bi se osiguralo da JSON ključevi na frontendu budu u snake_case formatu, dok su u Javi camelCase. Čuva podatke o lokaciji korisnika (`country`, `city`) potrebne za zakonsku evidenciju gostiju.
-
-### Poslovanje i Rezervacije (UnitReservation):
-* **UnitReservation (Rezervacija)**: Ključni transakcijski model. Povezuje osobu (`Person`) i smještaj (`Unit`). Sadrži statuse (`Pending`, `Confirmed`, `Cancelled`, `Completed`), detalje o broju gostiju, odabrane dodatne usluge (`selectedAmenities`) te sustav za naknadno ocjenjivanje boravka.
-
-### Konfiguracija (LocationSettings):
-* **LocationSettings**: Singleton tablica (uvijek `id = 1L`). Čuva globalne kontakt podatke objekta i Google Maps URL koji se koristi kao fallback na cijeloj platformi.
+* **Automatska registracija (`/addPerson`):** Pri prvoj prijavi korisnika, sustav ga sprema u bazu podataka. 
+    * *Logika prvog korisnika:* Ako je baza prazna, prvi registrirani korisnik automatski postaje **Admin**. Svi ostali postaju **Useri**.
+* **Upravljanje ulogama:** Admini mogu dodjeljivati uloge `Admin`, `Owner` ili `User` drugim korisnicima te brisati profile (osim vlastitog).
+* **Perzistencija lokacije:** Korisnici mogu spremiti svoju državu i grad radi brže izrade rezervacija u budućnosti.
 
 ---
 
-## Objašnjenja komponenti Backenda
+### Logika Smještajnih Jedinica (`UnitController.java`)
+Upravlja objektima (apartmani, sobe) i njihovom sinkronizacijom.
 
-## Relacijska logika i Integritet
-
-**Self-Referencing Relationship**: Model `Unit` koristi polje `parentUnit` i listu `listOfRooms`. Ova struktura omogućuje da sustav tretira "Apartman" kao samostalnu jedinicu, dok "Hotel" tretira kao roditelja koji u sebi sadrži više identičnih ili različitih soba. Koristi se `@OrderBy("unitName ASC")` kako bi sobe uvijek bile prikazane kronološki (Soba 01, 02...).
-
-
-
-**Lazy Loading & JSON kružne reference**: 
-* Kako bi se spriječilo beskonačno ponavljanje podataka u JSON-u (npr. Unit vuče slike, slika vuče Unit natrag), korišteni su `@JsonManagedReference` i `@JsonBackReference`.
-* Korištenje `FetchType.LAZY` osigurava da baza ne povlači teške podatke (poput cijele povijesti rezervacija) osim ako to programski kod izričito ne zatraži, što drastično ubrzava odziv API-ja.
-
-## Napredne značajke modela
-
-**Dinamički Rating sustav**: Unutar `Unit` modela nalazi se polje `averageRating`, ali i metoda `@JsonProperty("rating")`. Ova metoda pri serijalizaciji automatski zaokružuje ocjenu na jednu decimalu (npr. s 9.222 na 9.2), osiguravajući čist prikaz na frontendu bez potrebe za dodatnim formatiranjem u Reactu.
-
-**Hibernate Proxy Guard**: Dodavanjem `@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})`, modeli su osigurani od čestih grešaka pri serijalizaciji proxy objekata koje Hibernate koristi za "lijeno" učitavanje podataka iz baze.
-
-## Poslovna pravila u bazi
-
-**Orphan Removal**: Kod veza sa slikama i rezervacijama postavljen je `orphanRemoval = true`. To znači da ako admin ukloni sliku iz liste unutar koda, Hibernate će je automatski obrisati i iz tablice u bazi podataka, održavajući bazu čistom od nepotrebnih podataka.
-
-**Custom Column Definitions**: Polja poput `mainDescContent` ili `selectedAmenities` koriste `columnDefinition = "text"`. To omogućuje spremanje dugačkih tekstova i opisa koji nadilaze standardno ograničenje od 255 znakova koje nudi obični `String` tip u bazama podataka.
-
----
----
-
-## Repozitorij sloj (Data Access Layer)
-
-Repozitoriji su "mozak" baze podataka. Ovdje se definiraju kompleksni SQL i JPQL upiti koji omogućuju da sustav bude brz i efikasan, čak i kod zahtjevnih operacija poput filtriranja dostupnosti po datumima.
-
-### Glavne funkcionalnosti :
-
-### UnitRepo (Napredno filtriranje i statistika):
-* **filterUnitsDTO**: Najkompleksniji upit u sustavu. On u jednom koraku provjerava desetke parametara (cijena, oprema, broj kreveta) i istovremeno provjerava dostupnost. Upit je inteligentan: ako je objekt "Hotel", on provjerava postoji li *bilo koja* slobodna soba unutar njega za odabrane datume.
-* **Rating Engine**: Sadrži `refreshUnitRating`, nativni SQL upit koji automatski preračunava prosjek ocjena uzimajući u obzir sve recenzije za roditeljsku jedinicu i sve njezine pod-sobe.
-* **Dynamic Content**: Upiti poput `findFirstImageUrlByBeds` automatski pronalaze najljepšu sliku (iz najbolje ocijenjenog apartmana) za određenu kategoriju na početnoj stranici.
-
-### UnitReservationRepo (Upravljanje zauzetošću):
-* **existsByUnitAndDatesOverlap**: Ključna provjera koja sprječava dvostruke rezervacije (Double Booking) uspoređujući vremenske raspon raspone u bazi.
-* **EntityGraph optimizacija**: Koristi `@EntityGraph` kako bi u jednom pozivu bazi dohvatio rezervaciju, osobu, smještaj i slike. Bez ovoga, sustav bi slao stotine malih upita (tzv. N+1 problem), što bi usporilo aplikaciju.
-* **Occupied Dates Lookup**: Dohvaća sve relevantne rezervacije za specifičan objekt kako bi React kalendar mogao ispravno prikazati sive (zauzete) dane.
-
-### PersonRepo & UnitImgRepo:
-* **findByEmail**: Brzo dohvaćanje korisnika iz Google tokena.
-* **findByUnitIdUnit**: Dohvaćanje cijele galerije slika za specifičan apartman.
+* **Automatizacija soba:** Ako se kreira objekt koji nije apartman (npr. Hostel), sustav na temelju unesenog broja soba automatski generira pod-jedinice ("Soba 01", "Soba 02", itd.).
+* **Pametno ažuriranje:** Prilikom smanjivanja broja soba, sustav provjerava postoje li aktivne rezervacije za te sobe. Ako postoje, sprječava brisanje kako bi zaštitio podatke gostiju.
+* **Filtriranje i pretraga:** Napredna logika koja kombinira termine, kapacitet, cijenu, poglede (more, jezero, selo) i pogodnosti (WiFi, parking, klima).
 
 ---
 
-## Objašnjenja komponenti Backenda
+### Multimedija i Slike (`UnitImgController.java`)
+Upravlja vizualnim identitetom smještaja.
 
-## Optimizacija performansi (Query Level)
-
-**DTO Projection**: Umjesto da upiti vraćaju teške entitete, upiti u `UnitRepo` koriste `SELECT new UnitFilterDTO(...)`. To znači da baza direktno konstruira lagane objekte, prenoseći samo nužne bajtove (npr. samo URL prve slike umjesto cijele liste slika).
-
-
-
-**Subquery Logic**: Unutar `filterUnitsDTO` koristi se podupit (`SELECT img.url ... LIMIT 1`) za dohvaćanje naslovne slike. Ovo eliminira potrebu da frontend radi naknadne pozive za svaku karticu apartmana u rezultatima pretrage.
-
-## Logika dostupnosti (Availability Logic)
-
-**Double-Booking Zaštita**: Upit za preklapanje datuma koristi logiku `(r.startDate < :endDate AND r.endDate > :startDate)`. Ovo je matematički najsigurniji način za provjeru preklapanja dva vremenska intervala, osiguravajući da gost ne može rezervirati sobu koja se čisti ili je već zauzeta.
-
-**Hijerarhijska provjera**: Za objekte koji imaju sobe, sustav ne provjerava roditelja, već koristi `EXISTS` upit nad djecom (`listOfRooms`). Ako barem jedna soba istog tipa nema rezervaciju u tom periodu, cijeli objekt se prikazuje kao "Dostupan".
-
-## Integritet i automatizacija
-
-**Native SQL za statistiku**: Upit `refreshUnitRating` je napisan u nativnom SQL-u (`nativeQuery = true`) jer mora raditi s agregacijskim funkcijama (`AVG`, `COALESCE`) i `DOUBLE PRECISION` tipovima podataka, što osigurava maksimalnu preciznost ocjena od 1.0 do 10.0.
-
-**Transactional Safety**: Sve operacije koje mijenjaju podatke (poput `refreshUnitRating`) označene su s `@Modifying` i `@Transactional`, što garantira da će baza ostati u konzistentnom stanju čak i ako dođe do prekida u mreži tijekom izvođenja upita.
-
----
----
-
-## Servisni sloj (Business Logic & External Integrations)
-
-Servisi izoliraju kompleksnu logiku i vanjske integracije (S3, Brevo API, PDF generiranje) od ostatka aplikacije, osiguravajući stabilnost i asinkrono izvršavanje zadataka.
-
-### Glavne komponente :
-
-### EmailService (Komunikacijski centar):
-* **Brevo API integracija**: Sustav više ne koristi zastarjeli SMTP, već komunicira putem modernog REST API-ja s Brevo servisom. 
-* **Asinkrono slanje (@Async)**: Slanje e-maila može potrajati nekoliko sekundi. Zahvaljujući `@Async` anotaciji, korisnik na frontendu dobiva odgovor trenutno, dok se e-mail šalje u pozadinskoj dretvi.
-* **Dinamički HTML**: Automatski generira profesionalne e-mailove s detaljima rezervacije, statusom i brendiranim dizajnom.
-
-### PdfService (Službena dokumentacija):
-* **iText/OpenPDF generiranje**: Kreira službene potvrde rezervacije u PDF formatu. 
-* **Automatski izračun**: Samostalno računa broj noćenja (`ChronoUnit.DAYS`) i ukupnu cijenu na temelju podataka iz baze, uključujući popis svih odabranih pogodnosti.
-
-### FileService & FileCleanupService (Cloud Storage):
-* **Supabase S3 integracija**: Upravlja uploadom, brisanjem i premještanjem slika. Koristi napredni SSL debugging i TLS protokole za sigurnu komunikaciju.
-* **Smart Folder Cleanup**: `FileCleanupService` se pokreće 10 sekundi nakon starta aplikacije i provjerava konzistentnost. Ako na Cloudu postoji folder za jedinicu koja je obrisana iz baze, servis automatski čisti sav "otpad" s Clouda.
-
-### UnitService (Poslovna logika pretrage):
-* **Bridge komponenta**: Služi kao most između kontrolera i kompleksnih SQL upita u repozitoriju, osiguravajući da su svi ulazni parametri (poput cijena i datuma) ispravno formatirani prije slanja bazi podataka.
+* **Sustav mapa:** Slike su organizirane u `cover` (naslovna) i `other` (ostale) mape. 
+* **Logika naslovne slike:** Postavljanje nove naslovne slike automatski premješta staru naslovnu sliku u mapu s ostalim slikama, osiguravajući da svaki objekt ima točno jedan "cover".
+* **Potpuno brisanje (Full Cleanup):** Prilikom brisanja jedinice, sustav automatski otkazuje sve aktivne rezervacije uz obavijest korisnicima putem emaila te briše sve povezane datoteke s Clouda.
 
 ---
 
-## Objašnjenja komponenti Backenda
+### Sustav Rezervacija (`UnitReservationController.java`)
+Upravlja cijelim životnim ciklusom boravka gosta.
 
-## Arhitektura asinkronih procesa
+* **Automatska dodjela soba:** Ako korisnik rezervira sobu u objektu s više jedinica, sustav automatski pronalazi i dodjeljuje prvu slobodnu sobu za te datume.
+* **Provjera zauzetosti:** Izračunava "Occupied Dates" na temelju ukupnog kapaciteta soba. Datum je zauzet samo ako su sve sobe unutar tog objekta popunjene.
+* **PDF i Email integracija:** Nakon uspješne rezervacije, sustav generira PDF potvrdu i šalje je gostu na email.
+* **Ocjenjivanje:** Nakon završetka boravka ("Completed"), korisnik može ostaviti ocjenu koja automatski ažurira prosječni rejting objekta.
 
-**Korisničko iskustvo bez čekanja**: Kada gost klikne "Reserve", backend istovremeno sprema podatke u bazu, pokreće generiranje PDF-a i inicira slanje e-maila. Korištenjem `@Async`, korisnik vidi poruku "Uspješno" dok se teški procesi još vrte u pozadini.
+---
+
+### Automatizacija i Pozadinski Zadaci (`ReservationTask.java`)
+* **Cron Job:** Svaki dan u ponoć (`0 0 0 * * *`), sustav pokreće automatsku provjeru.
+* **Auto-Complete:** Rezervacije koje su u statusu "Confirmed", a čiji je datum završetka prošao, automatski se prebacuju u status "Completed", omogućujući korisnicima da ostave recenziju.
+
+---
+
+### Globalne Postavke Lokacije (`LocationController.java`)
+* Upravlja jednom globalnom adresom za cijeli objekt (npr. sjedište ili glavna recepcija) koja se koristi kao zadana lokacija ako specifična jedinica nema unesenu adresu.
+
+---
+
+## Dto
+
+Ovaj modul sadrži definicije objekata za prijenos podataka (DTO) unutar Spring Boot aplikacije. Ovi objekti služe kao posrednici između baze podataka (entiteta) i krajnjeg korisnika (frontend klijenta), osiguravajući optimiziranu i sigurnu komunikaciju.
+
+**Tehnologije:**
+- **Java 17+**
+- **Lombok**: Korišten za smanjenje boilerplate koda (`@Data`, `@AllArgsConstructor`).
+- **Java Records**: Korišteni za nepromjenjive (immutable) nositelje podataka.
+
+Svi DTO-ovi su dizajnirani tako da budu lagani za serijalizaciju u **JSON** format, što omogućuje brzu i efikasnu komunikaciju s REST API klijentima.
+Nazivi tablica u bazi podataka koriste **snake_case** (npr. `unit_reservation`, `unit_img`), dok Java kod prati **CamelCase** standard.
+---
+
+### 1. Rezervacije i Termini
+
+#### `ReservationRequest.java`
+Koristi se za slanje novih zahtjeva za rezervaciju s frontenda na backend.
+- **Ključna polja**: `startDate`, `endDate`, `personId`, `unitId`, broj gostiju i popis dodatnih pogodnosti (`amenities`).
+
+#### `OccupiedDateDTO.java`
+Služi za slanje informacija o zauzetim terminima određenog smještaja.
+- **Svrha**: Omogućuje kalendaru na klijentskoj strani da vizualno onemogući odabir već zauzetih datuma.
+
+---
+
+### 2. Pretraga i Filtriranje
+
+#### `SearchParams.java`
+Objedinjuje sve parametre pretrage koje korisnik može unijeti.
+- **Sadržaj**: Tekstualni upit (`q`), lokacija, raspon cijena, minimalna ocjena, broj kreveta, te parametri za paginaciju (`page`, `size`) i sortiranje.
+
+#### `UnitFilterDTO.java`
+Glavni objekt koji se vraća kao rezultat pretrage. 
+- **Sadržaj**: Sadrži sve bitne informacije za prikaz kartice smještaja: naziv, cijenu, prosječnu ocjenu, naslovnu sliku, lokaciju i ključne pogodnosti (WiFi, parking, klima).
+
+---
+
+### 3. Statistika i Specijalizirani Prikazi
+
+#### `UnitCountDTO.java` (Record)
+Koristi se za prikaz broja smještajnih jedinica po određenoj kategoriji (npr. po gradovima).
+- **Polja**: `label` (naziv kategorije), `count` (broj jedinica) i `image` (URL slike kategorije).
+
+#### `UnitTopRatedDTO.java` (Record)
+Optimiziran za "Highlight" sekcije na web stranici.
+- **Polja**: `idUnit`, `unitName`, `price`, `imageUrl` i `rating`. Fokusiran je isključivo na najbolje ocijenjene objekte.
+
+---
+
+### 4. Pomoćni Objekti
+
+#### `UnitSummaryDTO.java`
+Skraćena verzija informacija o smještaju.
+- **Upotreba**: Koristi se u administrativnim sučeljima ili padajućim izbornicima gdje su potrebni samo osnovni podaci poput ID-a, naziva i tipa smještaja.
+
+---
+
+## Model
+
+Ovaj modul definira strukturu baze podataka pomoću **JPA (Java Persistence API)** entiteta. Modeli su dizajnirani da podrže sustav rezervacija, upravljanje smještajnim jedinicama i korisničke profile.
+
+**Tehnologije**
+- **Java Persistence API (JPA)**: Mapiranje Java objekata u relacijske tablice.
+- **Lombok**: Korišten za automatsko generiranje getter, setter i konstruktor metoda (`@Data`, `@NoArgsConstructor`).
+- **Jackson**: Kontrola JSON serijalizacije radi sprječavanja rekurzije i optimizacije API odgovora.
+
+---
+
+### 1. Korisnici i Uloge
+
+#### `Person.java`
+Predstavlja korisnika sustava s definiranim ulogama i lokacijskim podacima.
+- **Uloge**: Razlikuje korisnike putem polja `isAdmin`, `isUser` i `isOwner`.
+- **Podaci**: Sadrži email (unique), ime, te podatke o državi i gradu.
+- **Relacije**: Povezan s rezervacijama putem `OneToMany` veze.
+
+---
+
+### 2. Smještajne Jedinice i Slike
+
+#### `Unit.java`
+Središnji entitet koji opisuje smještajni objekt (apartman ili sobu).
+- **Hijerarhija**: Podržava "Parent-Child" strukturu (npr. zgrada -> apartman -> soba).
+- **Pogodnosti**: Sadrži brojna boolean polja za filtriranje (npr. `seaView`, `hasWifi`, `hasParking`, `hasAirConditioning`).
+- **Ocjenjivanje**: Polje `averageRating` se koristi za prikaz srednje ocjene jedinice klijentu.
+
+#### `UnitImg.java`
+Model za upravljanje galerijom fotografija smještaja.
+- **Poveznica**: Svaka slika sadrži URL i vezana je za roditeljsku jedinicu putem `id_unit` ključa.
+
+---
+
+### 3. Rezervacije i Postavke
+
+#### `UnitReservation.java`
+Upravlja procesom zakupa jedinica i povratnim informacijama.
+- **Detalji boravka**: Pohranjuje datume (`startDate`, `endDate`), broj gostiju i odabrane dodatne usluge (`selectedAmenities`).
+- **Status**: Svaka rezervacija ima definirano stanje (default: "Pending").
+- **Recenzije**: Sadrži polja za `rating` i `ratingDate` nakon završenog boravka.
+
+#### `LocationSettings.java`
+Služi za pohranu globalnih informacija o lokaciji objekta (adresa i Google Maps URL).
+- **Specifičnost**: Koristi fiksni ID (1L) jer je predviđen samo jedan unos u bazi.
+
+---
+
+## Repository
+
+Ovaj modul sadrži definicije repozitorija koji upravljaju komunikacijom između aplikacije i baze podataka koristeći **Spring Data JPA**. Repozitoriji su odgovorni za izvršavanje CRUD operacija te kompleksnih upita nad entitetima.
+
+**Tehnologije**
+- **Spring Data JPA**: Omogućuje apstrakciju nad bazom podataka putem sučelja.
+- **JPQL & Native SQL**: Korišteni za napredno filtriranje i statističke izračune.
+- **EntityGraph**: Korišten za rješavanje *N+1 SELECT* problema i optimizaciju performansi pri dohvaćanju povezanih podataka.
+
+**Ključne Značajke**
+- **DTO Projekcije**: Većina upita za pretragu izravno mapira rezultate u DTO objekte (`UnitFilterDTO`, `UnitTopRatedDTO`) unutar same baze radi boljih performansi.
+- **Case-Insensitive Pretraga**: Svi tekstualni upiti koriste `LOWER()` funkciju za konzistentne rezultate pretrage bez obzira na velika/mala slova.
+- **Transakcijska Sigurnost**: Koristi se `@Transactional` kod ažuriranja rejtinga kako bi se osigurao integritet podataka.
+
+---
+
+### 1. `UnitRepo.java`
+Glavni repozitorij za upravljanje smještajnim jedinicama. Sadrži najkompleksniju logiku pretrage u sustavu.
+- **Napredno filtriranje**: Metoda `filterUnitsDTO` koristi masivni JPQL upit koji provjerava dostupnost, kapacitet, cijenu i brojne pogodnosti (Wi-Fi, parking, pogled).
+- **Logika dostupnosti**: Upit provjerava preklapanje datuma s postojećim rezervacijama te podržava logiku za jedinice s više soba.
+- **Statistika**: Sadrži metode za prebrojavanje slobodnih jedinica prema broju kreveta ili vrsti pogleda.
+- **Osvježavanje ocjena**: Sadrži `@Modifying` query koji sinkronizira prosječnu ocjenu (`averageRating`) jedinice na temelju svih završenih rezervacija.
+
+### 2. `UnitReservationRepo.java`
+Upravlja svim podacima vezanim uz rezervacije i termine.
+- **Dohvat s grafom**: Koristi `@EntityGraph` kako bi učinkovito učitao jedinice, slike i podatke o osobama u jednom upitu, izbjegavajući `LazyInitializationException`.
+- **Provjera preklapanja**: Metode poput `existsOverlapping` i `isUnitOccupied` osiguravaju da se ista jedinica ne može rezervirati dva puta u istom terminu.
+- **Zauzeti datumi**: Pruža podatke o zauzetosti za prikaz na kalendaru frontenda.
+
+### 3. `PersonRepo.java`
+Upravlja korisničkim računima i podacima.
+- **Autentifikacija**: Sadrži metodu `findByEmail` koja služi kao primarni način identifikacije korisnika pri prijavi.
+
+### 4. `UnitImgRepo.java`
+Specijalizirani repozitorij za upravljanje slikama.
+- **Dohvat po jedinici**: Omogućuje brzo listanje svih slika koje pripadaju određenom smještaju pomoću `findByUnitIdUnit`.
+
+### 5. `LocationRepo.java`
+Jednostavno sučelje za upravljanje postavkama lokacije.
+- Omogućuje dohvat i ažuriranje globalnih adresa i URL-ova za mape.
+
+---
 
 
+## Service
 
-## Upravljanje datotekama i sigurnost
+Ovaj modul sadrži poslovnu logiku aplikacije. Servisi djeluju kao posrednici između kontrolera i repozitorija, obrađujući podatke, upravljajući datotekama, generirajući dokumente i šaljući obavijesti.
 
-**S3 Copy-and-Delete Pattern**: Prilikom promjene naslovne slike, `FileService` koristi `moveFile` logiku. S3 ne poznaje klasični "Rename", pa servis prvo kopira datoteku na novu lokaciju (`/cover/`), a zatim briše staru, čime se simulira premještanje bez gubitka podataka.
+**Tehnologije**
+- **Spring Service**: Osnovna anotacija za definiranje servisnog sloja.
+- **Apache PDFBox / OpenPDF**: Korišteni za dinamičko generiranje PDF dokumenata.
+- **AWS SDK (S3)**: Integracija sa Supabase/S3 pohranom za upravljanje datotekama.
+- **Brevo API**: Slanje transakcijskih e-mailova putem REST klijenta.
+- **@Async**: Omogućuje asinkrono izvršavanje dugotrajnih radnji (e-mail, PDF) bez blokiranja korisnika.
 
-**SSL Truststore Debugging**: U `FileService` je implementiran robusni sustav za provjeru certifikata (`javax.net.ssl.trustStore`). Ovo je ključno za rad na cloud platformama poput Rendera ili Railwaya, gdje sustav mora potvrditi SSL certifikate Supabase API-ja.
+**Arhitektonska Napomena**
+Servisi su dizajnirani da budu "stateless" i koriste `RestTemplate` za vanjske API pozive. Svi procesi koji uključuju vanjske servise (S3, Brevo) imaju ugrađeno logiranje pogrešaka kako bi se olakšao debug na produkcijskom okruženju (npr. Render/Supabase).
 
-## Generiranje dokumenata u realnom vremenu
+---
 
-**Financijski integritet**: `PdfService` ne koristi podatke koje šalje korisnik, već podatke izvlači izravno iz baze (preko `UnitReservation` entiteta) u trenutku generiranja. To sprječava bilo kakve pokušaje manipulacije cijenom na PDF potvrdi.
+### 1. Upravljanje Jedinicama i Pretraga
 
-**Resursna efikasnost**: Svaki PDF se generira u memoriji (`ByteArrayOutputStream`) i šalje kao Base64 string kroz API, što znači da se na disku servera nikada ne spremaju privremene datoteke, čime se štedi prostor i povećava privatnost korisnika.
+#### `UnitService.java`
+Služi kao most prema `UnitRepo` za složeno filtriranje smještaja.
+- **Optimizirana pretraga**: Prima opsežne parametre (kapacitet, pogled, cijena, datumi) i poziva optimizirane DTO upite iz baze.
+- **Logika pretraživanja**: Osigurava da se pretraga vrši samo nad glavnim jedinicama (gdje je `parentUnit` null) kako bi se izbjeglo duplanje soba u rezultatima.
+
+---
+
+### 2. Upravljanje Datotekama i Cloud Pohrana
+
+#### `FileService.java`
+Centralno mjesto za rad sa S3/Supabase pohranom.
+- **Upload i Brisanje**: Omogućuje prijenos (`putObject`) i uklanjanje datoteka s clouda.
+- **Manipulacija**: Sadrži logiku za premještanje datoteka (`moveFile`) i listanje sadržaja foldera.
+
+#### `FileCleanupService.java`
+Automatski servis za održavanje integriteta pohrane.
+- **Startup Cleanup**: Prilikom pokretanja aplikacije, u zasebnoj dretvi provjerava cloud pohranu i briše datoteke onih jedinica koje više ne postoje u bazi podataka.
+
+---
+
+### 3. Dokumentacija i Komunikacija
+
+#### `PdfService.java`
+Generira službene potvrde o rezervaciji u PDF formatu.
+- **Struktura dokumenta**: Automatski kreira zaglavlja, popise odabranih pogodnosti i financijski pregled (izračun ukupne cijene na temelju noćenja).
+- **Dinamički podaci**: Koristi `LocationSettings` za ispis adrese i kontakt podataka na dnu dokumenta.
+
+#### `EmailService.java`
+Upravlja slanjem obavijesti korisnicima putem Brevo API-ja.
+- **Potvrde rezervacija**: Šalje e-mailove s priloženim PDF dokumentom nakon primitka upita.
+- **Asinkronost**: Koristi `@Async` kako slanje e-maila ne bi usporilo proces same rezervacije na sučelju.
+- **Fleksibilnost**: Podržava slanje HTML sadržaja i različite statuse (Confirmed, Rejected).
+
+---
 
 
 
