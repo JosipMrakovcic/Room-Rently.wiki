@@ -727,7 +727,7 @@ Centralna točka sustava koja definira pristup resursima i sigurnosne protokole.
 
 ---
 
-### PersonController.java
+### 1. PersonController.java
 Upravlja profilima korisnika i sustavom dozvola.
 
 * **Automatska registracija (`/addPerson`):** Pri prvoj prijavi korisnika, sustav ga sprema u bazu podataka. 
@@ -737,7 +737,7 @@ Upravlja profilima korisnika i sustavom dozvola.
 
 ---
 
-### UnitController.java
+### 2. UnitController.java
 Upravlja objektima (apartmani, sobe) i njihovom sinkronizacijom.
 
 * **Automatizacija soba:** Ako se kreira objekt koji nije apartman (npr. Hostel), sustav na temelju unesenog broja soba automatski generira pod-jedinice ("Soba 01", "Soba 02", itd.).
@@ -746,7 +746,7 @@ Upravlja objektima (apartmani, sobe) i njihovom sinkronizacijom.
 
 ---
 
-### UnitImgController.java
+### 3. UnitImgController.java
 Upravlja vizualnim identitetom smještaja.
 
 * **Sustav mapa:** Slike su organizirane u `cover` (naslovna) i `other` (ostale) mape. 
@@ -755,7 +755,7 @@ Upravlja vizualnim identitetom smještaja.
 
 ---
 
-### UnitReservationController.java
+### 4. UnitReservationController.java
 Upravlja cijelim životnim ciklusom boravka gosta.
 
 * **Automatska dodjela soba:** Ako korisnik rezervira sobu u objektu s više jedinica, sustav automatski pronalazi i dodjeljuje prvu slobodnu sobu za te datume.
@@ -765,13 +765,13 @@ Upravlja cijelim životnim ciklusom boravka gosta.
 
 ---
 
-### ReservationTask.java
+### 5. ReservationTask.java
 * **Cron Job:** Svaki dan u ponoć (`0 0 0 * * *`), sustav pokreće automatsku provjeru.
 * **Auto-Complete:** Rezervacije koje su u statusu "Confirmed", a čiji je datum završetka prošao, automatski se prebacuju u status "Completed", omogućujući korisnicima da ostave recenziju.
 
 ---
 
-### Globalne Postavke Lokacije (`LocationController.java`)
+### 5. LocationController.java
 * Upravlja jednom globalnom adresom za cijeli objekt (npr. sjedište ili glavna recepcija) koja se koristi kao zadana lokacija ako specifična jedinica nema unesenu adresu.
 
 ---
@@ -787,6 +787,7 @@ Ovaj modul sadrži definicije objekata za prijenos podataka (DTO) unutar Spring 
 
 Svi DTO-ovi su dizajnirani tako da budu lagani za serijalizaciju u **JSON** format, što omogućuje brzu i efikasnu komunikaciju s REST API klijentima.
 Nazivi tablica u bazi podataka koriste **snake_case** (npr. `unit_reservation`, `unit_img`), dok Java kod prati **CamelCase** standard.
+
 ---
 
 ### 1. Rezervacije i Termini
