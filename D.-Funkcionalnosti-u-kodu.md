@@ -488,8 +488,6 @@ Komponenta uključuje specifičnu poslovnu logiku za ocjenjivanje boravka:
 
 ## Rental units 
 
-# RentalUnits komponenta – sažeta dokumentacija
-
 **Opis**
 
 `RentalUnits ` je centralna administrativna ploča koja omogućuje upravljanje cjelokupnim sustavom. Komponenta je podijeljena na upravljanje smještajnim jedinicama, korisničkim računima i globalnim postavkama lokacije objekta.
